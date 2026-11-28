@@ -23,13 +23,21 @@ I['tabla']   = _ic('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3
 I['llave']   = _ic('<circle cx="8" cy="8.4" r="4.4"/><path d="m11.2 11.6 8.3 8.3"/><path d="m16.3 16.7 2-2"/><path d="m18.6 19 1.8-1.8"/>')
 I['privado'] = _ic('<rect x="4.5" y="10.5" width="15" height="10.5" rx="2.4"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.6v2.4"/>')
 I['uva']     = _ic('<circle cx="9.1" cy="12" r="2.1"/><circle cx="14.9" cy="12" r="2.1"/><circle cx="12" cy="16" r="2.1"/><circle cx="7.4" cy="16" r="2.1"/><circle cx="16.6" cy="16" r="2.1"/><circle cx="12" cy="20" r="2.1"/><path d="M12 9.6V4M12 4c1.7 0 3.2-.9 3.2-.9"/>')
+# iconos del pie y del formulario: uno por tipo de enlace
+I['mail']    = _ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>')
+I['tel']     = _ic('<path d="M5 3.5h3.2l1.6 4.3-2.2 1.4a11 11 0 0 0 5.2 5.2l1.4-2.2 4.3 1.6V17a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 3 5.7 2 2 0 0 1 5 3.5Z"/>')
+I['pin']     = _ic('<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/>')
+I['play']    = _ic('<circle cx="12" cy="12" r="9"/><path d="m10 8.6 5.2 3.4-5.2 3.4V8.6Z"/>')
+I['flecha']  = _ic('<path d="M5 12h14M13 6l6 6-6 6"/>')
+I['cookie']  = _ic('<path d="M12 3a9 9 0 1 0 9 9 3 3 0 0 1-3.4-3.4A3 3 0 0 1 14.4 5 3 3 0 0 1 12 3Z"/><circle cx="8.5" cy="11" r=".9"/><circle cx="12" cy="15.5" r=".9"/><circle cx="15.5" cy="13" r=".9"/>')
+I['camara']  = _ic('<path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.2" r="3.4"/>')
 
 # ───────────────────────── estructura ─────────────────────────
 SECTORES = [
- ('Vinos','vino','uva','/cata-de-vinos/','Ficha de 100 o 20 puntos, por categorías y añadas. Tintos, blancos, rosados, espumosos y generosos.'),
- ('Aceite · AOVE','aove','oliva','/cata-de-aceite/','Frutado, amargo y picante, con sus defectos. Para concursos y para paneles que catan todo el año.'),
- ('Espirituosos','esp','copa','/cata-de-espirituosos/','Destilados, licores y vinos generosos, con sus escalas y sus descriptores propios.'),
- ('Otros productos','cerv','mas','/#solucion','Cerveza, café, queso, conservas o agua. Cualquier producto con ficha sensorial.')]
+ ('Cata de vinos','vino','uva','/cata-de-vinos/','Ficha de 100 o 20 puntos, por categorías y añadas. Tintos, blancos, rosados, espumosos y generosos.'),
+ ('Cata de aceites','aove','oliva','/cata-de-aceite/','Frutado, amargo y picante, con sus defectos. Para concursos y para paneles que catan todo el año.'),
+ ('Cata de espirituosos','esp','copa','/cata-de-espirituosos/','Destilados, licores y vinos generosos, con sus escalas y sus descriptores propios.'),
+ ('Cata de otros productos','cerv','mas','/#solucion','Cerveza, café, queso, conservas o agua. Cualquier producto con ficha sensorial.')]
 
 CASOS = [
  ('Concursos de cata','trofeo','/concursos-de-cata/','Consejos reguladores, denominaciones de origen, asociaciones de catadores y certámenes internacionales.'),
@@ -86,6 +94,7 @@ SOLUCIONES = [
   'no_incluye': ['Mesas y tandas', 'Ficha a medida de un reglamento', 'Marca blanca',
                  'Funcionamiento sin internet'],
   'cta': ('Ver precios', '/precios/'),
+  'foto': 'Aula de una escuela de cata: alumnos con copas de vino y el móvil en la mano. Luz natural lateral, plano medio.',
  },
  {
   'id': 'pro', 'nombre': 'Cataris Pro', 'eslogan': 'A medida de tu reglamento',
@@ -104,6 +113,7 @@ SOLUCIONES = [
   ],
   'no_incluye': ['Equipamiento', 'Servidor local en sala', 'Nuestra presencia en el concurso'],
   'cta': ('Pedir presupuesto', '/#contacto'),
+  'foto': 'Mesa de jurado de un concurso: presidente de mesa revisando una tablet, copas alineadas con su código ciego.',
  },
  {
   'id': 'premium', 'nombre': 'Cataris Pro Premium', 'eslogan': 'El concurso entero, con nosotros dentro',
@@ -121,6 +131,7 @@ SOLUCIONES = [
   ],
   'no_incluye': [],
   'cta': ('Hablemos', '/#contacto'),
+  'foto': 'Sala de un certamen con varias mesas, tablets y personal técnico. Plano general, luz cálida, gente trabajando.',
   'nota': 'Disponible en España y Portugal.',
  },
 ]

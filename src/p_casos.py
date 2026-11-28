@@ -46,6 +46,8 @@ def concursos():
        'Desde el certamen con jurado internacional hasta la cata de una asociación con treinta muestras. Mesas, '
        'tandas, cata a ciegas, medallas según vuestras bases y resultados el mismo día.','Casos de uso')
      + defi
+     + banda_foto('Del primer código ciego<br>a la última medalla',
+        'Mesa de jurado en un concurso: catadores de perfil puntuando en tablet, copas en fila con etiqueta de código. Plano medio.')
      + '<section><div class="wrap center">'
        '<p class="eyebrow">El problema</p><h2>El concurso sale bien; el recuento, regular</h2>'
        '<p class="lead">La cata está resuelta: el jurado sabe catar. Lo que se atasca siempre es lo de después, '
@@ -148,6 +150,8 @@ def escuelas():
        'Los alumnos puntúan desde su móvil, comparan su nota con la media del grupo y ven dónde se desvían. '
        'Licencia anual con sesiones ilimitadas, no pago por evento.','Casos de uso')
      + defi
+     + banda_foto('Cada alumno puntúa<br>desde su móvil',
+        'Clase de cata: formador de pie y alumnos sentados con copas y móvil en mano. Plano general, luz natural.')
      + '<section><div class="wrap center">'
        '<p class="eyebrow">Para qué sirve en clase</p><h2>Catar y, acto seguido, entender por qué</h2>'
        '<p class="lead">La parte que enseña no es puntuar: es ver tu nota al lado de la del resto y descubrir '
@@ -258,6 +262,8 @@ def privadas():
        'Bodegas, almazaras, distribuidores y vinotecas que necesitan decidir con criterio y dejar constancia '
        'de por qué. Sin ranking público y sin que nadie más lo vea.','Casos de uso')
      + defi
+     + banda_foto('Tus muestras,<br>evaluadas y con constancia',
+        'Bodega o almazara: técnico catando muestras propias en una mesa de laboratorio, botellas sin etiqueta. Luz fría.')
      + '<section><div class="wrap center">'
        '<p class="eyebrow">Para qué</p><h2>Decidir en equipo y que quede escrito</h2>'
        '<p class="lead">La cata interna suele acabar en una conversación de pasillo y una nota en el móvil de '

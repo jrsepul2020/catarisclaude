@@ -71,31 +71,23 @@ def nav_en():
       '</nav></div></header>') % MARK
 
 def footer_en():
-    return ('<footer><div class="wrap"><div class="fcols">'
-     '<div class="fbrand"><a class="brand" href="/en/">'
-     '<svg class="mk" viewBox="0 0 100 100" aria-hidden="true">%s</svg>'
-     '<span><b>CATARIS</b><small>TASTING SOFTWARE</small></span></a>'
-     '<p style="margin:0">Software for wine, olive oil and spirits tasting competitions. '
-     'Built and proven in the judging room.</p></div>'
-     '<div><h4>Cataris</h4><ul>'
-     '<li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li>'
-     '<li><a href="#schools">For schools</a></li><li><a href="#virtus">Case study</a></li>'
-     '<li><a href="#pricing">Pricing</a></li>'
-     '<li><a href="/demo/">Try the demo</a></li></ul></div>'
-     '<div><h4>En español</h4><ul>'
-     '<li><a href="/">Inicio</a></li><li><a href="/cata-de-vinos/">Cata de vinos</a></li>'
-     '<li><a href="/cata-de-aceite/">Cata de aceite</a></li>'
-     '<li><a href="/precios/">Precios</a></li></ul></div>'
-     '<div><h4>Contact</h4><ul><li><a href="mailto:%s">%s</a></li>'
-     '<li><a href="tel:%s">+34 %s</a></li>'
-     '<li><a href="https://wa.me/%s" target="_blank" rel="noopener">WhatsApp</a></li>'
-     '<li>Seville, Spain</li></ul></div></div>'
-     '<div class="fbot"><span>&copy; <span id="y">2026</span> Cataris</span>'
-     '<span><a href="/aviso-legal.html">Legal notice</a><a href="/privacidad.html">Privacy</a></span>'
-     '</div></div></footer>'
-     '<a class="wa" href="https://wa.me/%s?text=%s" target="_blank" rel="noopener" aria-label="WhatsApp">%s</a>'
-     ) % (MARK, MAIL, MAIL, TELR, TEL, WA, WA,
-          'Hello%2C%20I%20am%20interested%20in%20Cataris.', __import__('layout').WGL)
+    L = __import__('layout')
+    marca = ('<a class="brand" href="/en/"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true">%s</svg>'
+             '<span><b>CATARIS</b><small>TASTING SOFTWARE</small></span></a>') % MARK
+    return L.footer_gen(
+      marca, 'Software for wine, olive oil and spirits tasting competitions. Built and proven in the judging room.',
+      'Running a competition<br>this year?', 'Get in touch',
+      [('btn-p', '#contact', 'Request a demo &rarr;'), ('btn-gh', '/demo/', 'Try the demo')],
+      [('Cataris', [('#what', 'doc', 'What it is'), ('#how', 'lista', 'How it works'),
+                    ('#schools', 'birrete', 'For schools'), ('#virtus', 'trofeo', 'Case study'),
+                    ('#pricing', 'euro', 'Pricing'), ('/demo/', 'play', 'Try the demo')]),
+       ('En español', [('/', 'globo', 'Inicio'), ('/cata-de-vinos/', 'uva', 'Cata de vinos'),
+                       ('/cata-de-aceite/', 'oliva', 'Cata de aceite'), ('/precios/', 'euro', 'Precios')])],
+      'Contact',
+      [('mailto:'+MAIL, 'mail', MAIL), ('tel:'+TELR, 'tel', '+34 '+TEL),
+       ('https://wa.me/'+WA, 'wa', 'WhatsApp', True), ('#contact', 'pin', 'Seville, Spain')],
+      [('/aviso-legal.html', 'Legal notice'), ('/privacidad.html', 'Privacy')],
+      'Hello%2C%20I%20am%20interested%20in%20Cataris.', 'WhatsApp')
 
 
 TITLE = 'Wine tasting competition software | Cataris'
@@ -296,7 +288,8 @@ def build():
       '<p><b>Phone</b><a href="tel:%s">+34 %s</a></p>'
       '<p><b>WhatsApp</b><a href="https://wa.me/%s?text=%s" target="_blank" rel="noopener">Message us</a></p>'
       '</div></div>'
-      '<form id="f"><div class="f2">'
+      '<form id="f"><p class="fhead">Call <a href="tel:%s">+34 %s</a> for a no-obligation chat.</p>'
+      '<p class="fsub">Or fill in the form and we will reply within one working day.</p><div class="f2">'
       '<div><label for="n">Name</label><input id="n" name="nombre" autocomplete="name" required></div>'
       '<div><label for="o">Competition or organisation</label><input id="o" name="organizacion" '
       'autocomplete="organization"></div></div>'
@@ -321,7 +314,7 @@ def build():
       '<a href="/privacidad.html" target="_blank">privacy policy</a>.</label>'
       '<button class="btn btn-p" type="submit" style="width:100%%">Send enquiry &rarr;</button>'
       '<p id="fmsg" class="form-msg" hidden></p></form>'
-      '</div></section>' % (MAIL, MAIL, TELR, TEL, WA, 'Hello%2C%20I%20am%20interested%20in%20Cataris.'))
+      '</div></section>' % (MAIL, MAIL, TELR, TEL, WA, 'Hello%2C%20I%20am%20interested%20in%20Cataris.', TELR, TEL))
     )
 
     ld = geo.grafo(
@@ -350,7 +343,7 @@ def build():
      '<meta name="twitter:card" content="summary_large_image">\n'
      '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
      '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-     '<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">\n'
+     '<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">\n'
      '<link rel="stylesheet" href="/css/cataris.css">\n'
      '<script type="application/ld+json">%s</script>\n'
      '</head><body>\n<a class="skip" href="#main">Skip to content</a>\n'

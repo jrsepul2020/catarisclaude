@@ -121,34 +121,37 @@ def interior(url, titulo, desc, crumb_nombre, crumb_padre, servicio_nombre, serv
 
 # ───────────────── bloques de solución ─────────────────
 
-def tarjeta_solucion(s, destacada=False):
+def tarjeta_solucion(s, destacada=False, n=1):
+    """Una fila por solución: foto a un lado, panel oscuro al otro (alternando)."""
+    import layout
     inc = ''.join('<li>%s</li>' % x for x in s['incluye'])
-    no  = ''
+    no = ''
     if s.get('no_incluye'):
-        no = ('<div class="no"><b>No incluye</b>%s</div>'
-              % ''.join('<span>%s</span>' % x for x in s['no_incluye']))
+        no = '<p class="sr-no"><b>No incluye</b>%s</p>' % ' · '.join(s['no_incluye'])
     tag = '<span class="tag">Lo más vendido</span>' if destacada else ''
-    nota = ('<p style="font-size:.78rem;color:var(--muted);margin:-8px 0 16px">%s</p>' % s['nota']) \
-           if s.get('nota') else ''
+    nota = '<p class="sr-nota">%s</p>' % s['nota'] if s.get('nota') else ''
     cta_t, cta_u = s['cta']
-    cls = 'btn btn-p' if destacada else 'btn btn-o'
-    return ('<div class="sol%s">%s<h3>%s</h3><p class="slg">%s</p>'
-            '<p class="para"><b>Para</b>%s</p>'
-            '<p class="res">%s</p>'
-            '<p class="pr">%s<small>%s</small></p>%s'
-            '<ul>%s</ul>%s'
-            '<a class="%s" href="%s">%s &rarr;</a></div>'
-            ) % (' feat' if destacada else '', tag, s['nombre'], s['eslogan'], s['para'], s['resumen'],
-                 s['precio'], s['precio_nota'], nota, inc, no, cls, cta_u, cta_t)
+    return ('<article class="solrow%s%s">'
+            '<div class="sr-ph">%s<div class="sr-cap">%s<span class="sr-n">%02d</span>'
+            '<div><p class="eyebrow">Para</p><p class="sr-para">%s</p></div></div></div>'
+            '<div class="sr-pn"><p class="eyebrow">%s</p><h3>%s</h3>'
+            '<p class="sr-res">%s</p>'
+            '<p class="sr-pr">%s<small>%s</small></p>%s'
+            '<hr class="sr-hr"><ul class="sr-li">%s</ul>%s'
+            '<a class="btn btn-sq" href="%s">%s</a></div></article>'
+            ) % (' feat' if destacada else '', ' rev' if n % 2 == 0 else '',
+                 layout.foto(s['foto']), tag, n, s['para'],
+                 s['eslogan'], s['nombre'], s['resumen'], s['precio'], s['precio_nota'], nota,
+                 inc, no, cta_u, cta_t)
 
 def bloque_soluciones(titulo='Tres soluciones, no una',
                       lead='El mismo motor de cata, con tres alcances distintos. Lo que lleva cada una está '
                            'escrito abajo, sin letra pequeña: si algo no aparece en tu columna, no lo tienes.',
                       destacar='cataris'):
-    cards = ''.join(tarjeta_solucion(s, s['id'] == destacar) for s in SOLUCIONES)
-    return ('<section id="soluciones" class="alt"><div class="wrap"><div class="center">'
-      '<p class="eyebrow">Qué se compra</p><h2>%s</h2><p class="lead">%s</p></div>'
-      '<div class="sols">%s</div></div></section>') % (titulo, lead, cards)
+    rows = ''.join(tarjeta_solucion(s, s['id'] == destacar, i + 1) for i, s in enumerate(SOLUCIONES))
+    return ('<section id="soluciones" class="fijo sols-sec"><div class="wrap"><div class="center">'
+      '<p class="eyebrow">Qué se compra</p><h2>%s</h2><p class="lead">%s</p></div></div>'
+      '<div class="solrows">%s</div></section>') % (titulo, lead, rows)
 
 def bloque_comun(dark=False):
     cards = ''.join('<div class="card">%s<h3>%s</h3><p>%s</p></div>' % (I[ic], t, d) for ic, t, d in COMUN)

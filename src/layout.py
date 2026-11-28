@@ -51,7 +51,8 @@ def contacto(titulo, lead, sel=None):
      '<p><b>Teléfono</b><a href="tel:%s">%s</a></p>'
      '<p><b>WhatsApp</b><a href="https://wa.me/%s?text=%s" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>'
      '</div></div>'
-     '<form id="f"><div class="f2">'
+     '<form id="f"><p class="fhead">Llama al <a href="tel:%s">%s</a> y te informamos sin compromiso.</p>'
+     '<p class="fsub">O rellena el formulario y te respondemos en 24 horas laborables.</p><div class="f2">'
      '<div><label for="n">Nombre</label><input id="n" name="nombre" autocomplete="name" required></div>'
      '<div><label for="o">Organización</label><input id="o" name="organizacion" autocomplete="organization"></div></div>'
      '<div class="f2">'
@@ -67,31 +68,71 @@ def contacto(titulo, lead, sel=None):
      '<a href="/privacidad.html" target="_blank">política de privacidad</a>.</label>'
      '<button class="btn btn-p" type="submit" style="width:100%%">Enviar solicitud &rarr;</button>'
      '<p id="fmsg" class="form-msg" hidden></p></form>'
-     '</div></section>') % (titulo, lead, MAIL, MAIL, TELR, TEL, WA, WAM, ops)
+     '</div></section>') % (titulo, lead, MAIL, MAIL, TELR, TEL, WA, WAM, TELR, TEL, ops)
 
 def cta(t='¿Quieres ver Cataris en acción?', s='Te enseñamos cómo se adapta a tu cata, a tu escuela o a tu concurso.'):
     return ('<section class="wine center" style="padding:62px 0"><div class="wrap">'
       '<h2 style="margin-bottom:.3em">%s</h2><p class="lead center" style="margin-bottom:26px">%s</p>'
       '<a class="btn btn-w" href="/#contacto">Solicita una demo &rarr;</a></div></section>') % (t, s)
 
+# ───────────────────────── fotos ─────────────────────────
+# Mientras no haya fotografía real, cada hueco dice qué foto va ahí.
+# Para poner la foto: pasar img='/img/loquesea.webp' y desaparece el aviso.
+
+def foto(desc, img=None, cls='ph-foto'):
+    if img:
+        return '<div class="%s" style="background-image:url(\'%s\')" role="img" aria-label="%s"></div>' % (cls, img, desc)
+    return ('<div class="%s is-ph" aria-hidden="true"><span class="ph-tag">%s<b>Foto</b>%s</span></div>'
+            % (cls, I['camara'], desc))
+
+def banda_foto(titulo, desc, img=None, eyebrow=''):
+    """Banda a sangre con fotografía y titular encima, abajo a la izquierda."""
+    eb = '<p class="eyebrow">%s</p>' % eyebrow if eyebrow else ''
+    return ('<section class="foto">%s<div class="wrap"><div class="foto-tx">%s<p class="foto-h">%s</p>'
+            '</div></div></section>') % (foto(desc, img, 'foto-bg'), eb, titulo)
+
+
+# ───────────────────────── pie ─────────────────────────
+# Un pie para los tres idiomas: cada enlace lleva el icono de lo que es.
+
+def fl(href, ic, texto, ext=False):
+    ico = WGL.replace('<svg ', '<svg class="wa-ic" ') if ic == 'wa' else I[ic]
+    x = ' target="_blank" rel="noopener"' if ext else ''
+    return '<li><a href="%s"%s>%s<span>%s</span></a></li>' % (href, x, ico, texto)
+
+def footer_gen(marca, desc, frase, eyebrow, botones, cols, contacto_t, contactos, legal, wa_msg, wa_lbl):
+    redes = ''.join('<a class="fcirc" href="%s"%s aria-label="%s">%s</a>' % (
+        h, ' target="_blank" rel="noopener"' if h.startswith('http') else '', l,
+        WGL if ic == 'wa' else I[ic]) for h, ic, l in [
+        ('mailto:'+MAIL, 'mail', MAIL), ('tel:'+TELR, 'tel', TEL), ('https://wa.me/'+WA, 'wa', 'WhatsApp')])
+    bt = ''.join('<a class="btn %s" href="%s">%s</a>' % b for b in botones)
+    cs = ''.join('<div><p class="fh">%s</p><ul>%s</ul></div>' % (t, ''.join(fl(*x) for x in items))
+                 for t, items in cols)
+    ct = ''.join(fl(*x) for x in contactos)
+    lg = ''.join('<a href="%s">%s</a>' % x for x in legal)
+    return ('<footer><div class="wrap">'
+     '<div class="ftop"><p class="fbig">%s</p><div class="fact"><p class="eyebrow">%s</p>'
+     '<div class="fbtns">%s</div></div></div>'
+     '<div class="fcols"><div class="fbrand">%s<p>%s</p><div class="fsoc">%s</div></div>'
+     '%s<div><p class="fh">%s</p><ul class="fcont">%s</ul></div></div>'
+     '<div class="fbot"><span>&copy; <span id="y">2026</span> Cataris</span><span class="flegal">%s</span></div>'
+     '</div></footer>'
+     '<a class="wa" href="https://wa.me/%s?text=%s" target="_blank" rel="noopener" aria-label="%s">%s</a>'
+     ) % (frase, eyebrow, bt, marca, desc, redes, cs, contacto_t, ct, lg, WA, wa_msg, wa_lbl, WGL)
+
 def footer():
-    fs=''.join('<li><a href="%s">%s</a></li>'%(u,n) for n,c,ic,u,d in SECTORES)
-    fc=''.join('<li><a href="%s">%s</a></li>'%(u,n) for n,ic,u,d in CASOS)
-    return ('<footer><div class="wrap"><div class="fcols">'
-     '<div class="fbrand">%s<p style="margin:0">Software profesional de cata para vino, AOVE y espirituosos. '
-     'Probado en concursos internacionales.</p></div>'
-     '<div><h4>Sectores</h4><ul>%s</ul></div>'
-     '<div><h4>Casos de uso</h4><ul>%s<li><a href="/demo/">Probar la demo</a></li>'
-     '<li><a href="/precios/">Precios</a></li></ul></div>'
-     '<div><h4>Contacto</h4><ul><li><a href="mailto:%s">%s</a></li>'
-     '<li><a href="tel:%s">%s</a></li>'
-     '<li><a href="https://wa.me/%s" target="_blank" rel="noopener">WhatsApp</a></li>'
-     '<li>Sevilla, España</li></ul></div></div>'
-     '<div class="fbot"><span>&copy; <span id="y">2026</span> Cataris</span>'
-     '<span><a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a>'
-     '<a href="/cookies.html">Cookies</a></span></div></div></footer>'
-     '<a class="wa" href="https://wa.me/%s?text=%s" target="_blank" rel="noopener" '
-     'aria-label="Escríbenos por WhatsApp">%s</a>') % (brand(), fs, fc, MAIL, MAIL, TELR, TEL, WA, WA, WAM, WGL)
+    return footer_gen(
+      brand(), 'Software profesional de cata para vino, AOVE y espirituosos. Probado en concursos internacionales.',
+      '¿Montamos tu<br>próxima cata?', 'Empieza hoy',
+      [('btn-p', '/#contacto', 'Solicita una demo &rarr;'), ('btn-gh', '/demo/', 'Probar la demo')],
+      [('Sectores', [(u, ic, n) for n, c, ic, u, d in SECTORES]),
+       ('Casos de uso', [(u, ic, n) for n, ic, u, d in CASOS]
+                       + [('/demo/', 'play', 'Probar la demo'), ('/precios/', 'euro', 'Precios')])],
+      'Contacto',
+      [('mailto:'+MAIL, 'mail', MAIL), ('tel:'+TELR, 'tel', TEL),
+       ('https://wa.me/'+WA, 'wa', 'WhatsApp', True), ('/#contacto', 'pin', 'Sevilla, España')],
+      [('/aviso-legal.html', 'Aviso legal'), ('/privacidad.html', 'Privacidad'), ('/cookies.html', 'Cookies')],
+      WAM, 'Escríbenos por WhatsApp')
 
 def page(url, title, desc, body, jsonld=None, img='/img/og.jpg'):
     ld = ('<script type="application/ld+json">%s</script>' % json.dumps(jsonld, ensure_ascii=False)) if jsonld else ''
@@ -110,7 +151,7 @@ def page(url, title, desc, body, jsonld=None, img='/img/og.jpg'):
      '<meta name="twitter:card" content="summary_large_image">\n'
      '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
      '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-     '<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">\n'
+     '<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">\n'
      '<link rel="stylesheet" href="/css/cataris.css">\n'
      '%s\n'
      '<!-- Analítica · pon tu ID de GA4 y quita los comentarios\n'

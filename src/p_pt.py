@@ -29,23 +29,20 @@ def nav_pt(cur):
       '</nav></div></header>') % (brand_pt(), li)
 
 def footer_pt():
-    li = ''.join('<li><a href="%s">%s</a></li>' % (u, n) for n, u in PAGS_PT)
-    return ('<footer><div class="wrap"><div class="fcols">'
-     '<div class="fbrand">%s<p style="margin:0">Software para concursos e painéis de prova de vinho, '
-     'azeite virgem extra e bebidas espirituosas.</p></div>'
-     '<div><h4>Cataris</h4><ul>%s<li><a href="/demo/">Experimentar</a></li></ul></div>'
-     '<div><h4>Outros idiomas</h4><ul><li><a href="/">Español</a></li>'
-     '<li><a href="/en/">English</a></li></ul></div>'
-     '<div><h4>Contacto</h4><ul><li><a href="mailto:%s">%s</a></li>'
-     '<li><a href="tel:%s">+34 %s</a></li>'
-     '<li><a href="https://wa.me/%s" target="_blank" rel="noopener">WhatsApp</a></li>'
-     '<li>Sevilha, Espanha</li></ul></div></div>'
-     '<div class="fbot"><span>&copy; <span id="y">2026</span> Cataris</span>'
-     '<span><a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidade</a></span>'
-     '</div></div></footer>'
-     '<a class="wa" href="https://wa.me/%s?text=%s" target="_blank" rel="noopener" aria-label="WhatsApp">%s</a>'
-     ) % (brand_pt(), li, MAIL, MAIL, TELR, TEL, WA, WA,
-          'Ol%C3%A1%2C%20tenho%20interesse%20no%20Cataris.', WGL)
+    L = __import__('layout')
+    ic = {'/pt/': 'globo', '/pt/concursos-de-vinhos/': 'trofeo', '/pt/escolas-de-prova/': 'birrete',
+          '/pt/precos/': 'euro'}
+    return L.footer_gen(
+      brand_pt(), 'Software para concursos e painéis de prova de vinho, azeite virgem extra e bebidas espirituosas.',
+      'Organizamos a sua<br>próxima prova?', 'Comece hoje',
+      [('btn-p', '#contacto', 'Pedir uma demonstração &rarr;'), ('btn-gh', '/demo/', 'Experimentar')],
+      [('Cataris', [(u, ic.get(u, 'flecha'), n) for n, u in PAGS_PT] + [('/demo/', 'play', 'Experimentar')]),
+       ('Outros idiomas', [('/', 'globo', 'Español'), ('/en/', 'globo', 'English')])],
+      'Contacto',
+      [('mailto:'+MAIL, 'mail', MAIL), ('tel:'+TELR, 'tel', '+34 '+TEL),
+       ('https://wa.me/'+WA, 'wa', 'WhatsApp', True), ('#contacto', 'pin', 'Sevilha, Espanha')],
+      [('/aviso-legal.html', 'Aviso legal'), ('/privacidad.html', 'Privacidade')],
+      'Ol%C3%A1%2C%20tenho%20interesse%20no%20Cataris.', 'WhatsApp')
 
 def contacto_pt(titulo, lead, opcoes):
     ops = ''.join('<option>%s</option>' % o for o in opcoes)
@@ -56,7 +53,8 @@ def contacto_pt(titulo, lead, opcoes):
      '<p><b>Telefone</b><a href="tel:%s">+34 %s</a></p>'
      '<p><b>WhatsApp</b><a href="https://wa.me/%s?text=%s" target="_blank" rel="noopener">'
      'Escreva-nos por WhatsApp</a></p></div></div>'
-     '<form id="f"><div class="f2">'
+     '<form id="f"><p class="fhead">Ligue para <a href="tel:%s">+34 %s</a> e informamos sem compromisso.</p>'
+     '<p class="fsub">Ou preencha o formulário e respondemos num dia útil.</p><div class="f2">'
      '<div><label for="n">Nome</label><input id="n" name="nombre" autocomplete="name" required></div>'
      '<div><label for="o">Concurso ou organização</label><input id="o" name="organizacion" '
      'autocomplete="organization"></div></div>'
@@ -79,7 +77,7 @@ def contacto_pt(titulo, lead, opcoes):
      '<button class="btn btn-p" type="submit" style="width:100%%">Enviar pedido &rarr;</button>'
      '<p id="fmsg" class="form-msg" hidden></p></form>'
      '</div></section>') % (titulo, lead, MAIL, MAIL, TELR, TEL, WA,
-                            'Ol%C3%A1%2C%20tenho%20interesse%20no%20Cataris.', ops)
+                            'Ol%C3%A1%2C%20tenho%20interesse%20no%20Cataris.', TELR, TEL, ops)
 
 def cta_pt(t, s):
     return ('<section class="wine center" style="padding:62px 0"><div class="wrap">'
@@ -112,7 +110,7 @@ def page_pt(url, title, desc, body, jsonld=None):
      '<meta name="twitter:card" content="summary_large_image">\n'
      '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
      '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-     '<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">\n'
+     '<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">\n'
      '<link rel="stylesheet" href="/css/cataris.css">\n%s\n'
      '</head><body>\n<a class="skip" href="#main">Saltar para o conteúdo</a>\n'
      '%s\n<main id="main">\n%s\n</main>\n%s\n'

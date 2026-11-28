@@ -68,6 +68,8 @@ def vinos():
        'Ficha de 100 o 20 puntos, cata a ciegas por mesas y tandas, clasificación por categorías y añadas, '
        'y medallas calculadas según tus bases. Tintos, blancos, rosados, espumosos y generosos.')
      + defi
+     + banda_foto('Cada copa,<br>con su ficha y su nota',
+        'Primer plano de una copa de vino tinto inclinada sobre mantel blanco, la mano del catador sujetándola por el tallo. Fondo oscuro desenfocado.')
      + '<section><div class="wrap center">'
        '<p class="eyebrow">Qué resuelve</p><h2>Del jurado al acta, sin hojas de cálculo</h2>'
        '<p class="lead">El concurso de vino tiene sus propias reglas, y casi todas se pierden cuando las notas '
@@ -171,6 +173,8 @@ def aove():
        'Atributos positivos y defectos, cálculo de medianas, clasificación por '
        'categorías y panel de cata que trabaja todo el año, no una vez al año.')
      + defi
+     + banda_foto('El panel cata<br>toda la campaña',
+        'Copa azul de cata de aceite tapada con vidrio de reloj, junto a una cabina de panel. Luz blanca y limpia, plano corto.')
      + '<section><div class="wrap center">'
        '<p class="eyebrow">Qué resuelve</p><h2>El panel cata; el sistema cuenta</h2>'
        '<p class="lead">Un panel de aceite no evalúa igual que un jurado de vino: trabaja con medianas, con '
@@ -259,6 +263,8 @@ def espirituosos():
        'Fichas propias para cada categoría, cata a ciegas por tandas y clasificación independiente por tipo y '
        'graduación. Destilados, licores y vinos generosos.')
      + defi
+     + banda_foto('Destilados con<br>su escala propia',
+        'Copa tulipa con destilado ámbar a contraluz, sobre barra de madera oscura. Fondo negro, luz lateral cálida.')
      + '<section><div class="wrap center">'
        '<p class="eyebrow">Qué resuelve</p><h2>Cada categoría, con su ficha</h2>'
        '<p class="lead">Un ron añejo y una ginebra no se puntúan igual, ni se sirven en el mismo orden. El '

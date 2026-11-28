@@ -156,11 +156,15 @@ def build():
       'sala.')
 
     # ══ USOS ══
-    + ('<section id="usos" class="center"><div class="wrap">'
+    + ('<section id="usos" class="center fijo"><div class="wrap">'
        '<p class="eyebrow">Para qué se usa</p><h2>No solo concursos</h2>'
        '<p class="lead">El concurso es el caso más visible, pero no es el más frecuente. La mayoría de las '
        'catas que se hacen cada año son clases, controles internos y sesiones de panel.</p>'
        '<div class="g4" style="margin-top:46px;text-align:left">%s</div></div></section>' % usos)
+
+    + banda_foto('Tu cata, tus reglas.<br>Sin papel ni hoja de cálculo',
+        'Catador con una copa de vino en una mano y el móvil en la otra, en una sala de cata luminosa. '
+        'Plano medio, fondo desenfocado, tonos neutros.', eyebrow='Cataris')
 
     # ══ LO COMÚN ══
     + geo.bloque_comun()

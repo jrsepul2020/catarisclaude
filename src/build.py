@@ -4,6 +4,7 @@ import os, sys, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from base import D, PAGS
 import p_home, p_sector, p_casos, p_precios, p_demo, p_en, p_pt
+import estilo
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
 
@@ -31,7 +32,7 @@ def main():
         d = os.path.join(OUT, url.strip('/'))
         os.makedirs(d, exist_ok=True)
         p = os.path.join(d, 'index.html')
-        html = fn()
+        html = estilo.aplicar(fn())
         open(p, 'w', encoding='utf-8').write(html)
         print('%-18s %5.1f KB  %s' % (url, len(html.encode())/1024, os.path.relpath(p, OUT)))
 

@@ -31,6 +31,8 @@ src/
   p_en.py      /en/ — una sola página en inglés, a propósito
   p_pt.py      /pt/ y sus tres páginas, en português de Portugal
   demo.html    prototipo interactivo autónomo. Se parchea, no se reescribe.
+  estilo.py    pasada sobre el HTML montado: alterna secciones blanco/oscuro y pone
+               el formulario sin etiquetas visibles (las deja ocultas para lectores)
   build.py     orquestador + sitemap, robots.txt, llms.txt, .htaccess, 404
   preview.py   copia con rutas relativas para ver en local
 site/          salida. ESTO es lo que se sube al hosting.
@@ -50,7 +52,14 @@ preview/       copia local. NO se sube.
   renderiza uno; su H1 real para rastreadores está en el `<noscript>`.
 - **La demo se dibuja con JavaScript.** Sin el `<noscript>` un rastreador ve página vacía.
 - Paleta en `site/css/cataris.css`: granate `#C2003F`, tinta `#14141A`, blanco puro.
-  Nada de crema, beige ni pastel.
+  Nada de crema, beige ni pastel. El CSS se edita a mano ahí (no lo genera build.py).
+- **Blanco y oscuro alternan solos** (`estilo.alternar`). No hace falta poner `alt`/`dark`
+  en cada sección: se recalculan. Para fijar el tono a mano, clase `fijo` (+`dark` si oscura).
+  `.def` va siempre blanca, `.wine` y `.foto` cuentan como oscuras, `#contacto` siempre oscura.
+- **Fotos pendientes**: `layout.foto()` y `layout.banda_foto()` pintan un hueco rayado que
+  dice qué foto va. Para poner la real, pasar `img='/img/x.webp'` y el aviso desaparece.
+  Las de las soluciones están en `SOLUCIONES[...]['foto']` (base.py).
+- Tipografía: Montserrat 900 en títulos, H1 hasta 4.9rem, H2 hasta 3.7rem.
 
 ## Decisiones de contenido ya tomadas
 
