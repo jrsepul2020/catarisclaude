@@ -36,12 +36,12 @@ def vinos():
            ('Boca','Intensidad · Armonía · Persistencia · Calidad','40 puntos'),
            ('Juicio global','Impresión de conjunto','20 puntos')]
     faq=[('¿Qué software se usa para organizar un concurso de cata de vino?',
-      'Cataris es un software para concursos de cata de vino. Carga la ficha OIV de 100 puntos o la escala '
+      'Cataris es un software para concursos de cata de vino. Carga la ficha de 100 puntos o la escala '
       'de 20 puntos, reparte las muestras en mesas y tandas, mantiene la cata a ciegas con códigos de '
       'muestra y calcula la clasificación por categoría y añada con las medallas que fijen las bases. El '
       'jurado puntúa desde el móvil o la tablet, sin instalar nada. Desde 149 € por concurso.'),
      ('¿Qué ficha de cata usa Cataris para el vino?',
-      'La que diga el reglamento de tu concurso. De serie viene la estructura de la ficha OIV de 100 puntos, que '
+      'La que diga el reglamento de tu concurso. De serie viene la estructura de 100 puntos que usan los certámenes internacionales, que '
       'es la que emplean la mayoría de certámenes, y la escala de 20 puntos. Si tus bases tienen criterios, '
       'pesos o descriptores propios, se configuran y listo.'),
      ('¿Puedo poner mis propios umbrales de medalla?',
@@ -60,12 +60,12 @@ def vinos():
     defi = geo.definicion(
       '<b>Un concurso de cata de vino digitalizado con Cataris</b> funciona así: las muestras se dan de '
       'alta con su categoría y su añada, los códigos ciegos se generan solos, el jurado puntúa a ciegas '
-      'desde el móvil o la tablet con la ficha OIV de 100 puntos o la de 20, y al cerrar la última tanda '
+      'desde el móvil o la tablet con la ficha de 100 puntos o la de 20, y al cerrar la última tanda '
       'sale la clasificación por categoría con las medallas que fijen las bases. Sirve igual para una cata '
       'de veinte muestras de una asociación que para un certamen internacional de varias jornadas.')
     body=(
      hero_s('/cata-de-vinos/','Vinos','Software para concursos de cata de vino',
-       'Fichas OIV de 100 o 20 puntos, cata a ciegas por mesas y tandas, clasificación por categorías y añadas, '
+       'Ficha de 100 o 20 puntos, cata a ciegas por mesas y tandas, clasificación por categorías y añadas, '
        'y medallas calculadas según tus bases. Tintos, blancos, rosados, espumosos y generosos.')
      + defi
      + '<section><div class="wrap center">'
@@ -87,7 +87,7 @@ def vinos():
           'cálculo, listas para publicar.')])
        + '</div></section>'
      + '<section class="alt"><div class="wrap split"><div class="tx">'
-       '<p class="eyebrow">La ficha</p><h2>La ficha OIV, criterio a criterio</h2>'
+       '<p class="eyebrow">La ficha</p><h2>La ficha, criterio a criterio</h2>'
        '<p class="lead">La estructura clásica de 100 puntos viene cargada de serie: cuatro bloques, once '
        'criterios y sus ponderaciones. El catador la recorre de arriba abajo en una sola pantalla y ve su '
        'puntuación total mientras puntúa.</p>'
@@ -100,7 +100,7 @@ def vinos():
        'valoración global"></div></section>'
      + ('<section><div class="wrap narrow center">'
         '<p class="eyebrow">Estructura</p><h2>Cómo reparte los 100 puntos</h2>'
-        '<p class="lead">Es la distribución habitual de la ficha OIV. Si tu concurso usa otra, se cambia en '
+        '<p class="lead">Es la distribución habitual en los certámenes internacionales. Si tu concurso usa otra, se cambia en '
         'la configuración.</p><div style="margin-top:38px;text-align:left">%s</div></div></section>'
         % tabla(['Bloque','Criterios','Peso'], ficha,
           'Los pesos y los umbrales de medalla son configurables por concurso.'))
@@ -117,14 +117,14 @@ def vinos():
        ['Concurso de vino puntual','Concurso oficialmente reconocido','Escuela o panel de cata',
         'Catas privadas en bodega','Servicio 360 con equipamiento']))
     return page('/cata-de-vinos/','Software para concursos de cata de vino | Cataris',
-      'Software para concursos de vino: ficha OIV de 100 o 20 puntos, cata a ciegas por mesas y tandas, '
+      'Software para concursos de vino: ficha de 100 o 20 puntos, cata a ciegas por mesas y tandas, '
       'clasificación por categorías y añadas y medallas según tus bases. Desde 149 € por concurso.',
       body, geo.interior('/cata-de-vinos/',
         'Software para concursos de cata de vino',
-        'Ficha OIV, cata a ciegas por mesas y tandas y medallas según tus bases.',
+        'Ficha adaptable, cata a ciegas por mesas y tandas y medallas según tus bases.',
         'Cata de vinos', None,
         'Software para concursos de cata de vino',
-        'Digitalización de concursos de cata de vino: ficha OIV de 100 o 20 puntos, cata a ciegas por '
+        'Digitalización de concursos de cata de vino: ficha de 100 o 20 puntos, cata a ciegas por '
         'mesas y tandas, clasificación por categorías y añadas y medallas según las bases.',
         ld_faq(faq)))
 
@@ -140,12 +140,12 @@ def aove():
            ('Rancio','Defecto','Aceite oxidado por el paso del tiempo, la luz o el calor')]
     faq=[('¿Qué software usan los paneles de cata de aceite de oliva?',
       'Cataris es un software para paneles y concursos de cata de aceite de oliva virgen extra. Recoge los '
-      'atributos positivos (frutado, amargo y picante) y los defectos del método del COI en la escala que '
+      'atributos positivos (frutado, amargo y picante) y los defectos reconocidos, en la escala que '
       'use el panel, calcula la mediana del defecto y la del frutado, propone la categoría y muestra al '
       'jefe de panel el grado de acuerdo entre catadores. Licencia anual desde 390 € para paneles que '
       'catan todo el año.'),
      ('¿Sirve para un panel de cata oficial?',
-      'Sí. El panel trabaja con los atributos del método del COI, cada catador puntúa en su escala sin ver al '
+      'Sí. El panel trabaja con los atributos y defectos de su protocolo, cada catador puntúa sin ver al '
       'resto, y el sistema calcula las medianas y la clasificación. El jefe de panel ve el grado de acuerdo '
       'entre catadores antes de dar la sesión por buena.'),
      ('¿Calcula la mediana del defecto y la del frutado?',
@@ -161,14 +161,14 @@ def aove():
       'Cada puntuación queda guardada con su catador, su muestra y su hora. Puedes exportar la hoja de perfil '
       'de cada catador y la de la sesión completa.')]
     defi = geo.definicion(
-      '<b>Una sesión de cata de aceite de oliva virgen extra con Cataris</b> sigue el método del COI: cada '
+      '<b>Una sesión de cata de aceite de oliva virgen extra con Cataris</b> sigue el protocolo del panel: cada '
       'catador puntúa el frutado, el amargo y el picante y marca los defectos en su propia pantalla, sin '
       'ver lo que puntúan los demás. El sistema calcula la mediana del defecto y la del frutado, propone '
       'la categoría que corresponde y deja la decisión final al jefe de panel. Sirve tanto para el panel '
       'oficial que evalúa cada semana como para un concurso de AOVE con categorías por frutado o variedad.')
     body=(
      hero_s('/cata-de-aceite/','AOVE','Software para catas y concursos de aceite de oliva virgen extra',
-       'Atributos positivos y defectos según el método del COI, cálculo de medianas, clasificación por '
+       'Atributos positivos y defectos, cálculo de medianas, clasificación por '
        'categorías y panel de cata que trabaja todo el año, no una vez al año.')
      + defi
      + '<section><div class="wrap center">'
@@ -176,7 +176,7 @@ def aove():
        '<p class="lead">Un panel de aceite no evalúa igual que un jurado de vino: trabaja con medianas, con '
        'defectos y con repetibilidad. Cataris está montado para eso, no adaptado a eso.</p>'
        + tarjetas([
-         ('oliva','Atributos y defectos','Frutado, amargo y picante, y los defectos del método del COI, en la '
+         ('oliva','Atributos y defectos','Frutado, amargo y picante, y los defectos reconocidos, en la '
           'escala que use tu panel.'),
          ('calc','Medianas automáticas','El sistema calcula la mediana del defecto y la del frutado y propone '
           'la categoría. Decide el jefe de panel.'),
@@ -191,7 +191,7 @@ def aove():
        + '</div></section>'
      + ('<section class="alt"><div class="wrap narrow center">'
         '<p class="eyebrow">La ficha</p><h2>Los atributos que puntúa tu panel</h2>'
-        '<p class="lead">La ficha viene con los atributos del método del COI. Si tu panel añade descriptores '
+        '<p class="lead">La ficha viene con los atributos y defectos habituales. Si tu panel añade descriptores '
         'propios, se configuran sin tocar nada más.</p>'
         '<div style="margin-top:38px;text-align:left">%s</div></div></section>'
         % tabla(['Atributo','Tipo','Descripción'], atrib,
@@ -220,14 +220,14 @@ def aove():
         'Escuela de cata de aceite','Todavía no lo sé']))
     return page('/cata-de-aceite/','Software para catas y concursos de aceite de oliva (AOVE) | Cataris',
       'Software para paneles y concursos de aceite de oliva virgen extra: atributos y defectos según el método '
-      'del COI, cálculo de medianas, acuerdo entre catadores y licencia anual para paneles.',
+      'reconocidos, cálculo de medianas, acuerdo entre catadores y licencia anual para paneles.',
       body, geo.interior('/cata-de-aceite/',
         'Software para catas y concursos de aceite de oliva (AOVE)',
-        'Atributos y defectos del método del COI, medianas y licencia anual para paneles.',
+        'Atributos y defectos, medianas y licencia anual para paneles.',
         'Cata de aceite', None,
         'Software para paneles y concursos de cata de aceite de oliva',
         'Digitalización de paneles de cata y concursos de AOVE: atributos positivos y defectos según el '
-        'método del COI, cálculo de medianas y acuerdo entre catadores.',
+        'protocolo del panel, cálculo de medianas y acuerdo entre catadores.',
         ld_faq(faq)))
 
 # ═════════════════════════════════════════════════════ ESPIRITUOSOS

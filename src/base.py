@@ -26,8 +26,8 @@ I['uva']     = _ic('<circle cx="9.1" cy="12" r="2.1"/><circle cx="14.9" cy="12" 
 
 # ───────────────────────── estructura ─────────────────────────
 SECTORES = [
- ('Vinos','vino','uva','/cata-de-vinos/','Ficha OIV de 100 o 20 puntos, por categorías y añadas. Tintos, blancos, rosados, espumosos y generosos.'),
- ('Aceite · AOVE','aove','oliva','/cata-de-aceite/','Frutado, amargo y picante según el método del COI. Para concursos y para paneles que catan todo el año.'),
+ ('Vinos','vino','uva','/cata-de-vinos/','Ficha de 100 o 20 puntos, por categorías y añadas. Tintos, blancos, rosados, espumosos y generosos.'),
+ ('Aceite · AOVE','aove','oliva','/cata-de-aceite/','Frutado, amargo y picante, con sus defectos. Para concursos y para paneles que catan todo el año.'),
  ('Espirituosos','esp','copa','/cata-de-espirituosos/','Destilados, licores y vinos generosos, con sus escalas y sus descriptores propios.'),
  ('Otros productos','cerv','mas','/#solucion','Cerveza, café, queso, conservas o agua. Cualquier producto con ficha sensorial.')]
 
@@ -60,3 +60,87 @@ def hreflang(url):
     out = ''.join('<link rel="alternate" hreflang="%s" href="%s%s">\n' % (k, D, v)
                   for k, v in m.items())
     return out + '<link rel="alternate" hreflang="x-default" href="%s%s">\n' % (D, m['es-ES'])
+
+
+# ─────────────────────────── LAS TRES SOLUCIONES ───────────────────────────
+# Fuente única. Ninguna característica debe aparecer en la web sin la solución
+# a la que pertenece: lo que solo hace el Premium no puede leerse como si lo
+# hiciera el producto simple.
+
+SOLUCIONES = [
+ {
+  'id': 'cataris', 'nombre': 'Cataris', 'eslogan': 'Simple y rápido',
+  'para': 'Escuelas de cata, catas privadas en bodegas y organismos, concursos pequeños y paneles.',
+  'resumen': 'Creas la sesión tú mismo en dos minutos, los catadores puntúan con su móvil y al cerrar '
+             'tienes los resultados. Nada más, y nada menos.',
+  'precio': 'Desde 149 € por concurso', 'precio_nota': 'Gratis hasta 10 muestras',
+  'incluye': [
+    'Creas la sesión tú, sin hablar con nadie',
+    'Fichas preparadas para vino, aceite y espirituosos',
+    'Códigos ciegos automáticos y etiquetas en PDF',
+    'Los catadores entran por enlace o QR, sin instalar ni registrarse',
+    'Puntuación, clasificación y medallas según los umbrales que pongas',
+    'Comparativa de cada catador con la media del grupo',
+    'Exportación en PDF y en hoja de cálculo',
+  ],
+  'no_incluye': ['Mesas y tandas', 'Ficha a medida de un reglamento', 'Marca blanca',
+                 'Funcionamiento sin internet'],
+  'cta': ('Ver precios', '/precios/'),
+ },
+ {
+  'id': 'pro', 'nombre': 'Cataris Pro', 'eslogan': 'A medida de tu reglamento',
+  'para': 'Concursos con bases propias, consejos reguladores y asociaciones que necesitan mesas y jurado.',
+  'resumen': 'La ficha se construye según tu reglamento y el concurso se organiza en mesas y tandas, '
+             'con presidente de mesa y panel de dirección en directo.',
+  'precio': 'Presupuesto', 'precio_nota': 'Según el reglamento y el número de mesas',
+  'incluye': [
+    'Todo lo de Cataris',
+    'Ficha a medida de las bases del concurso',
+    'Mesas, tandas y presidente de mesa',
+    'Incidencias: recatar, posponer o anular una muestra',
+    'Panel de dirección con el avance de cada mesa en tiempo real',
+    'Marca blanca: tu nombre, tu logotipo y tus colores',
+    'Trazabilidad de cada puntuación con su catador, su mesa y su hora',
+  ],
+  'no_incluye': ['Equipamiento', 'Servidor local en sala', 'Nuestra presencia en el concurso'],
+  'cta': ('Pedir presupuesto', '/#contacto'),
+ },
+ {
+  'id': 'premium', 'nombre': 'Cataris Pro Premium', 'eslogan': 'El concurso entero, con nosotros dentro',
+  'para': 'Certámenes de varias jornadas, con inscripciones, equipamiento y sede sin cobertura.',
+  'resumen': 'La solución completa para un certamen: desde las inscripciones hasta la entrega de premios, '
+             'con equipamiento y con nosotros en la sala durante las jornadas.',
+  'precio': 'Presupuesto', 'precio_nota': 'Según jornadas, sede y alcance',
+  'incluye': [
+    'Todo lo de Cataris Pro',
+    'Web de inscripciones y gestión de muestras recibidas',
+    'Servidor local en sala: funciona sin internet',
+    'Tablets y equipamiento de red',
+    'Nuestra presencia durante las jornadas',
+    'Análisis sensorial, gráficos e informe por muestra para el productor',
+  ],
+  'no_incluye': [],
+  'cta': ('Hablemos', '/#contacto'),
+  'nota': 'Disponible en España y Portugal.',
+ },
+]
+
+def sol(sid):
+    return next(s for s in SOLUCIONES if s['id'] == sid)
+
+# Lo único que es cierto en las tres. Si una frase no cabe aquí, lleva apellido.
+COMUN = [
+ ('doc',    'La ficha que necesites',
+            'Fichas preparadas para vino, aceite y espirituosos, adaptables a las fichas oficiales '
+            'internacionales o a la vuestra.'),
+ ('escudo', 'Cata a ciegas',
+            'Códigos de muestra generados automáticamente y etiquetas en PDF listas para pegar.'),
+ ('movil',  'Sin instalar nada',
+            'El catador abre un enlace o escanea un QR desde su móvil. Ni cuenta, ni contraseña, ni app.'),
+ ('calc',   'Las cuentas, hechas',
+            'Criterios ponderados, puntuación total y media por muestra, sin hojas de cálculo.'),
+ ('medalla','Clasificación y medallas',
+            'Con los umbrales que fije cada organización, y con límite de premiados si hace falta.'),
+ ('desc',   'Resultados exportables',
+            'Clasificaciones y fichas individuales en PDF y en hoja de cálculo.'),
+]

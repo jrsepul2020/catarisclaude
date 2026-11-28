@@ -215,6 +215,44 @@ font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;b
 .plan ul li:before{content:"·";position:absolute;left:6px;color:var(--brand);font-weight:800;font-size:1.3rem;line-height:1}
 .plan .btn{margin-top:auto;width:100%}
 
+/* las tres soluciones */
+.sols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px;align-items:stretch}
+.sols>*{min-width:0}
+.sol{background:#fff;border:1px solid var(--line);border-radius:17px;padding:30px 26px;display:flex;
+flex-direction:column;position:relative}
+.sol.feat{border:2px solid var(--brand);box-shadow:var(--sh)}
+.sol .tag{position:absolute;top:-12px;left:26px;background:var(--brand);color:#fff;font-size:.63rem;
+font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:99px}
+.sol h3{font-size:1.3rem;margin:0 0 3px;letter-spacing:-.025em}
+.sol .slg{font-size:.76rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+color:var(--brand);margin:0 0 16px}
+.sol .para{font-size:.84rem;color:var(--ink);background:var(--soft);border-radius:10px;padding:11px 13px;
+margin:0 0 16px;line-height:1.5}
+.sol .para b{display:block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;
+color:var(--muted);margin-bottom:3px;font-weight:800}
+.sol .res{font-size:.92rem;color:var(--muted);margin:0 0 20px;line-height:1.55}
+.sol .pr{font-size:1.45rem;font-weight:800;letter-spacing:-.03em;margin:0 0 20px;color:var(--ink)}
+.sol .pr small{display:block;font-size:.75rem;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:3px}
+.sol ul{list-style:none;padding:0;margin:0 0 18px;font-size:.88rem}
+.sol ul li{position:relative;padding-left:24px;margin-bottom:9px;line-height:1.45}
+.sol ul li:before{content:"";position:absolute;left:0;top:4px;width:15px;height:15px;border-radius:50%;
+background:var(--ok);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+background-size:10px;background-repeat:no-repeat;background-position:center}
+.sol ul li:first-child{font-weight:700}
+.sol .no{border-top:1px solid var(--line);padding-top:14px;margin:0 0 20px}
+.sol .no b{display:block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+margin-bottom:7px;font-weight:800}
+.sol .no span{display:block;font-size:.83rem;color:var(--muted);padding-left:24px;position:relative;
+margin-bottom:5px}
+.sol .no span:before{content:"\2013";position:absolute;left:6px;color:#AFB3BA;font-weight:700}
+.sol .btn{margin-top:auto;width:100%}
+
+/* etiqueta de solución junto a un bloque de características */
+.enqual{display:inline-flex;align-items:center;gap:7px;font-size:.7rem;font-weight:800;letter-spacing:.09em;
+text-transform:uppercase;color:var(--brand);background:#FDE8EE;border-radius:99px;padding:6px 13px;
+margin:0 0 16px}
+.dark .enqual,.wine .enqual{color:#fff;background:rgba(255,255,255,.15)}
+
 /* faq */
 details{border-bottom:1px solid var(--line);padding:18px 0}
 summary{cursor:pointer;font-weight:700;font-size:.99rem;list-style:none;display:flex;justify-content:space-between;gap:20px}
@@ -276,7 +314,7 @@ max-height:calc(100vh - 74px);overflow:auto}
 .hero-grid,.esc-grid,.split,.caso,.cform{grid-template-columns:1fr}
 .hero-grid{padding:56px 0 54px;gap:36px}
 .split.rev .tx{order:0}
-.g2,.g3,.g4,.esc-cards,.pasos{grid-template-columns:1fr}
+.g2,.g3,.g4,.esc-cards,.pasos,.sols{grid-template-columns:1fr}
 .proc{grid-template-columns:repeat(3,1fr);gap:26px 0}
 .proc div{border:0;padding:0 8px}
 .hero-feats{flex-direction:column;gap:20px}

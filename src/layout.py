@@ -24,6 +24,7 @@ def nav(cur):
     return ('<header><div class="wrap"><nav class="nav" id="nav" aria-label="Principal">%s'
       '<ul class="menu">'
       '<li><a href="/"%s>Inicio</a></li>'
+      '<li><a href="/#soluciones">Soluciones</a></li>'
       '<li><button type="button" data-dd aria-expanded="false">Sectores%s</button><div class="dd">%s</div></li>'
       '<li><button type="button" data-dd aria-expanded="false">Casos de uso%s</button><div class="dd">%s</div></li>'
       '<li><a href="/demo/"%s>Probar la demo</a></li>'

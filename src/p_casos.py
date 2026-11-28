@@ -132,7 +132,7 @@ def escuelas():
      ('¿Puedo contratarla desde fuera de España?',
       'Sí. La licencia anual para escuelas es software y nada más: no hay equipamiento que enviar ni '
       'presencia nuestra que organizar, así que funciona igual desde cualquier país. Los alumnos entran con '
-      'su móvil y la ficha OIV o la del COI son las mismas en todo el mundo. El soporte es en español, en '
+      'su móvil y las fichas oficiales internacionales son las mismas en todo el mundo. El soporte es en español, en '
       'directo en horario peninsular y por correo o WhatsApp fuera de él.'),
      ('¿Vale para formar un panel de cata?',
       'Sí. Es uno de los usos habituales: repetir muestras a ciegas, ver la dispersión del grupo y seguir la '
@@ -200,7 +200,7 @@ def escuelas():
        '<p class="lead">Un concurso presencial nos necesita en la sala. Una clase de cata, no. La licencia '
        'es autoservicio de principio a fin: creas la sesión, proyectas el QR y los alumnos puntúan con su '
        'móvil. No hay nada que enviar ni nadie que viajar. Funciona igual en Sevilla que en Santiago de '
-       'Chile, en Mendoza o en Ciudad de México, con la ficha OIV y el método del COI, que son los mismos '
+       'Chile, en Mendoza o en Ciudad de México, con las fichas oficiales internacionales, que son las mismas '
        'en todas partes.</p>'
        '<p class="lead" style="margin-top:14px;font-size:.92rem">El soporte es en español. En directo lo '
        'damos en horario peninsular; fuera de ese horario, por correo y WhatsApp.</p>'

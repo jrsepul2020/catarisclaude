@@ -28,8 +28,8 @@
 ## Páginas
 
 - [Inicio](https://cataris.pro/): qué es Cataris, cómo funciona y para quién.
-- [Cata de vinos](https://cataris.pro/cata-de-vinos/): ficha OIV de 100 o 20 puntos, mesas y tandas, categorías y añadas, medallas según las bases.
-- [Cata de aceite (AOVE)](https://cataris.pro/cata-de-aceite/): atributos y defectos del método del COI, mediana del defecto y del frutado, acuerdo entre catadores.
+- [Cata de vinos](https://cataris.pro/cata-de-vinos/): ficha de 100 o 20 puntos adaptable a la oficial internacional, mesas y tandas, categorías y añadas.
+- [Cata de aceite (AOVE)](https://cataris.pro/cata-de-aceite/): atributos positivos y defectos, mediana del defecto y del frutado, acuerdo entre catadores.
 - [Cata de espirituosos](https://cataris.pro/cata-de-espirituosos/): ficha propia por categoría, orden de servicio, clasificación por tipo y graduación.
 - [Concursos de cata](https://cataris.pro/concursos-de-cata/): para organizadores de certámenes; modalidades online, a medida y 360.
 - [Escuelas de cata](https://cataris.pro/escuelas-de-cata/): licencia anual, comparativa del alumno con la media del grupo, diplomas.

@@ -19,16 +19,25 @@ def datos(pares, titulo='Cataris de un vistazo'):
             '<dl class="datos">%s</dl></div></section>') % (titulo, dl)
 
 DATOS_BASE = [
- ('Qué es', 'Software para organizar concursos y sesiones de cata a ciegas, en el navegador.'),
- ('Productos', 'Vino, aceite de oliva virgen extra (AOVE), espirituosos y cualquier producto con ficha sensorial.'),
- ('Para quién', 'Concursos de cata, escuelas de cata, paneles de cata oficiales, asociaciones, bodegas y almazaras.'),
- ('Tamaño mínimo', 'Desde 10 muestras y 5 catadores, gratis. Una cata de 20 o 30 muestras es un caso habitual.'),
- ('Precio', 'Desde 149 € por concurso, con catadores ilimitados. Licencias anuales desde 390 €.'),
+ ('Qué es', 'Software de cata: concursos, escuelas de cata, catas privadas en bodegas y organismos, y '
+            'paneles de cata de aceite.'),
+ ('Versiones', 'Tres. Cataris (sencillo, lo montas tú), Cataris Pro (ficha a medida, mesas y tandas) y '
+               'Cataris Pro Premium (el certamen completo, con equipamiento y presencia).'),
+ ('Productos', 'Vino, aceite de oliva virgen extra (AOVE), espirituosos y cualquier producto con ficha '
+               'sensorial.'),
+ ('Fichas de cata', 'Preparadas las estructuras de 100 y de 20 puntos que usan los certámenes '
+                    'internacionales y las de panel de aceite. Adaptables a las de cada organización.'),
+ ('Tamaño', 'Desde 10 muestras y 5 catadores, gratis. Una cata de 20 o 30 muestras es un caso habitual.'),
+ ('Precio', 'Cataris: desde 149 € por concurso, con catadores ilimitados, y licencias anuales desde 390 €. '
+            'Cataris Pro y Pro Premium: presupuesto.'),
  ('Dispositivos', 'Móvil, tablet y ordenador. El catador abre un enlace; no instala nada ni crea cuenta.'),
- ('Sin conexión', 'Sí. En concursos presenciales se monta un servidor local en la sala.'),
- ('Idioma y soporte', 'Español, el mismo día, por teléfono o WhatsApp.'),
- ('Dónde', 'España. Empresa en Sevilla. Datos alojados en la Unión Europea.'),
- ('Experiencia', 'Cuatro años en International Awards Virtus: más de 560 muestras, 35 catadores y 25 tablets por edición.'),
+ ('Sin conexión', 'Solo en Cataris Pro Premium, con servidor local en la sala. Las otras dos versiones '
+                  'funcionan en la nube y necesitan internet.'),
+ ('Presencial', 'Solo en Cataris Pro Premium, y en España y Portugal.'),
+ ('Soporte', 'En español, por correo y WhatsApp. En directo, en horario peninsular.'),
+ ('Dónde', 'Empresa en Sevilla, España. Datos alojados en la Unión Europea.'),
+ ('Experiencia', 'Cuatro años en International Awards Virtus: más de 560 muestras, 35 catadores y 25 '
+                 'tablets por edición, con tres ediciones celebradas en Lisboa.'),
 ]
 
 # ───────────────────────── datos estructurados ─────────────────────────
@@ -70,7 +79,7 @@ def org():
       "description":"Software español para concursos y paneles de cata de vino, aceite de oliva virgen extra y espirituosos.",
       "email":MAIL,"telephone":TELR,"areaServed":{"@type":"Country","name":"España"},
       "address":{"@type":"PostalAddress","addressLocality":"Sevilla","addressRegion":"Andalucía","addressCountry":"ES"},
-      "knowsAbout":["Concursos de cata","Cata a ciegas","Análisis sensorial","Ficha de cata OIV",
+      "knowsAbout":["Concursos de cata","Cata a ciegas","Análisis sensorial","Ficha de cata",
                     "Paneles de cata de aceite de oliva","Aceite de oliva virgen extra","Vino","Espirituosos"]}
 
 def sw():
@@ -108,3 +117,48 @@ def interior(url, titulo, desc, crumb_nombre, crumb_padre, servicio_nombre, serv
       web(url, titulo, desc, crumbs),
       service(servicio_nombre, servicio_desc, url),
       faq)
+
+
+# ───────────────── bloques de solución ─────────────────
+
+def tarjeta_solucion(s, destacada=False):
+    inc = ''.join('<li>%s</li>' % x for x in s['incluye'])
+    no  = ''
+    if s.get('no_incluye'):
+        no = ('<div class="no"><b>No incluye</b>%s</div>'
+              % ''.join('<span>%s</span>' % x for x in s['no_incluye']))
+    tag = '<span class="tag">Lo más vendido</span>' if destacada else ''
+    nota = ('<p style="font-size:.78rem;color:var(--muted);margin:-8px 0 16px">%s</p>' % s['nota']) \
+           if s.get('nota') else ''
+    cta_t, cta_u = s['cta']
+    cls = 'btn btn-p' if destacada else 'btn btn-o'
+    return ('<div class="sol%s">%s<h3>%s</h3><p class="slg">%s</p>'
+            '<p class="para"><b>Para</b>%s</p>'
+            '<p class="res">%s</p>'
+            '<p class="pr">%s<small>%s</small></p>%s'
+            '<ul>%s</ul>%s'
+            '<a class="%s" href="%s">%s &rarr;</a></div>'
+            ) % (' feat' if destacada else '', tag, s['nombre'], s['eslogan'], s['para'], s['resumen'],
+                 s['precio'], s['precio_nota'], nota, inc, no, cls, cta_u, cta_t)
+
+def bloque_soluciones(titulo='Tres soluciones, no una',
+                      lead='El mismo motor de cata, con tres alcances distintos. Lo que lleva cada una está '
+                           'escrito abajo, sin letra pequeña: si algo no aparece en tu columna, no lo tienes.',
+                      destacar='cataris'):
+    cards = ''.join(tarjeta_solucion(s, s['id'] == destacar) for s in SOLUCIONES)
+    return ('<section id="soluciones" class="alt"><div class="wrap"><div class="center">'
+      '<p class="eyebrow">Qué se compra</p><h2>%s</h2><p class="lead">%s</p></div>'
+      '<div class="sols">%s</div></div></section>') % (titulo, lead, cards)
+
+def bloque_comun(dark=False):
+    cards = ''.join('<div class="card">%s<h3>%s</h3><p>%s</p></div>' % (I[ic], t, d) for ic, t, d in COMUN)
+    return ('<section class="center%s"><div class="wrap">'
+      '<p class="eyebrow">La base</p><h2>Lo que hacen las tres</h2>'
+      '<p class="lead">Esto está en cualquier versión de Cataris, incluida la más sencilla. '
+      'Todo lo demás lleva apellido y verás de cuál es.</p>'
+      '<div class="g3" style="margin-top:42px;text-align:left">%s</div></div></section>'
+      ) % (' dark' if dark else '', cards)
+
+def enqual(*nombres):
+    """Etiqueta que dice a qué solución pertenece lo que viene debajo."""
+    return '<span class="enqual">%s</span>' % ' · '.join(nombres)

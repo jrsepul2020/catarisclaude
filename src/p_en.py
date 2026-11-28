@@ -17,8 +17,8 @@ FAQ = [
   'table in real time, and the ranking with its medals is ready when the last flight closes. It runs in the '
   'browser, with nothing to install, and it also works with no internet connection at the venue.'),
  ('Which products can be judged with it?',
-  'Wine is the main one: still, sparkling, fortified and sweet, scored on the 100-point OIV sheet or on a '
-  '20-point scale. It is also used for extra virgin olive oil, following the IOC method with its positive '
+  'Wine is the main one: still, sparkling, fortified and sweet, scored on the 100-point sheet used by '
+  'international competitions or on a 20-point scale. It is also used for extra virgin olive oil, with its positive '
   'attributes and defects, and for spirits and liqueurs. Any product with a structured sensory sheet can be '
   'configured.'),
  ('Can it follow our own competition rules?',
@@ -110,7 +110,7 @@ def build():
     datos = [
      ('What it is', 'Software for running blind tasting competitions and sensory panels, in the browser.'),
      ('Products', 'Wine, extra virgin olive oil, spirits and any product with a structured sensory sheet.'),
-     ('Tasting sheets', '100-point OIV sheet, 20-point scale, IOC olive oil attributes, or your own.'),
+     ('Tasting sheets', 'The 100-point and 20-point structures used by international competitions, olive oil attributes, or your own.'),
      ('Who uses it', 'Wine competitions, regional wine boards, tasting panels, wine schools and producers.'),
      ('Scale', 'From 10 samples to over 500. Up to 10 samples and 5 judges, free.'),
      ('Pricing', 'From 149 € per competition, judges always unlimited. Annual licences from 390 €.'),
@@ -168,7 +168,7 @@ def build():
       '<p class="lead">Not a comment box with a number beside it. Your sheet, with your criteria, your '
       'scales and your weightings, and all of it on a single screen.</p>'
       '<ul class="chk">'
-      '<li>100-point OIV sheet, 20-point scale or your own structure</li>'
+      '<li>100-point or 20-point structures, or your own</li>'
       '<li>Criteria, scales and weightings all configurable</li>'
       '<li>Running total and provisional medal, if your rules allow it</li>'
       '<li>Completion indicator: nobody submits a half-filled sheet</li>'
@@ -205,7 +205,7 @@ def build():
       '<li>Unlimited sessions for a flat yearly fee, from 390 \u20AC</li>'
       '<li>Students need no account, no app and no password</li>'
       '<li>Per-student history across the whole course</li>'
-      '<li>OIV and IOC sheets built in, or load your own</li>'
+      '<li>Wine and olive oil sheets built in, or load your own</li>'
       '<li>Certificates carrying your school\u2019s logo</li>'
       '<li>Nothing to ship, nobody to fly in \u2014 it is software</li>'
       '</ul></div>'
@@ -240,7 +240,7 @@ def build():
     # ── OTROS PRODUCTOS ──
     + '<section class="wine"><div class="wrap center">'
       '<p class="eyebrow">Beyond wine</p><h2>Olive oil and spirits too</h2>'
-      '<p class="lead">Extra virgin olive oil panels work to the IOC method: positive attributes, defects, '
+      '<p class="lead">Extra virgin olive oil panels work to their own protocol: positive attributes, defects, '
       'median of the defect and of the fruitiness, and the agreement between panellists before the session is '
       'signed off. Spirits competitions get a separate sheet for each category, so a 20 % liqueur never '
       'competes against a 43 % whisky. The product is a configuration, not a different programme.</p>'

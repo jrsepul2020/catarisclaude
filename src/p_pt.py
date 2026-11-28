@@ -171,7 +171,7 @@ FAQ_HOME = [
   'trabalhamos há quatro anos, teve três edições em Lisboa.'),
  ('Podemos usar a nossa própria ficha de prova?',
   'Sim. Os critérios, as escalas, as ponderações e os limiares de medalha configuram-se segundo o regulamento '
-  'de cada concurso. Vem preparada a ficha OIV de 100 pontos, que é a referência dos concursos internacionais, '
+  'de cada concurso. Vem preparada a estrutura de 100 pontos usada pelos concursos internacionais, '
   'e a escala de 20 pontos.'),
 ]
 
@@ -245,7 +245,7 @@ def home():
       '<p class="lead">Não é uma caixa de texto com uma nota ao lado. É a sua ficha, com os seus critérios, '
       'as suas escalas e as suas ponderações, e cabe toda num único ecrã.</p>'
       '<ul class="chk">'
-      '<li>Ficha OIV de 100 pontos, escala de 20 pontos ou a sua</li>'
+      '<li>Estrutura de 100 pontos, escala de 20 pontos ou a sua</li>'
       '<li>Critérios, escalas e ponderações configuráveis</li>'
       '<li>Pontuação total e medalha provisória, se o regulamento o permitir</li>'
       '<li>Indicador de critérios por preencher: ninguém envia uma ficha a meio</li>'
@@ -344,9 +344,9 @@ def concursos():
       'É precisamente a dimensão para a qual está pensado. Não é preciso infraestrutura: os provadores usam '
       'o seu próprio telemóvel e a organização cria a sessão em dois minutos. Um concurso até 75 amostras '
       'custa 349 €, com provadores ilimitados.'),
-     ('Funciona com a ficha OIV de 100 pontos?',
+     ('Funciona com a ficha de 100 pontos?',
       'Sim, vem preparada de origem, tal como a escala de 20 pontos. Os regulamentos dos concursos '
-      'portugueses remetem com frequência, a título supletivo, para a norma da OIV sobre concursos '
+      'portugueses remetem com frequência, a título supletivo, para a norma internacional sobre concursos '
       'internacionais de vinhos e bebidas espirituosas, e é essa a estrutura que o Cataris traz.'),
      ('Podemos limitar a percentagem de amostras premiadas?',
       'Sim. O limite de medalhas por categoria é um parâmetro de configuração, não um desenvolvimento à '
@@ -452,7 +452,7 @@ def escolas():
       'por aluno e diplomas com o logótipo da escola. Desde 390 € por ano.'),
      ('Podemos contratá-la a partir de Portugal?',
       'Sim, e de qualquer outro país. A licença para escolas é software e mais nada: não há equipamento para '
-      'enviar nem presença nossa para organizar. A ficha OIV e o método do COI são os mesmos em todo o lado.'),
+      'enviar nem presença nossa para organizar. As fichas oficiais internacionais são as mesmas em todo o lado.'),
      ('Os alunos conseguem comparar a sua nota com a do grupo?',
       'Sim, e é o que mais prende. Ao fechar a sessão cada aluno vê a sua pontuação ao lado da média do '
       'grupo, critério a critério, e percebe onde se desvia. Pode ocultar-se se preferir comentá-lo você.'),
