@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14141A">
+<title>Prueba Cataris · Demostración interactiva</title>
+<meta name="description" content="Recorre una cata completa en dos minutos desde el móvil: crea la sesión, imprime las etiquetas, puntúa como catador y mira los resultados con sus medallas.">
+<link rel="canonical" href="https://cataris.pro/demo/">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSIjQzIwMDNGIiBkPSJNODUuNTk3LDc1Ljg2MyBBNDQuMCw0NC4wIDAgMCAxIDM4LjgwMyw5Mi41NTEgTDQ1LjAwMiw3My40NzQgQTI0LjAsMjQuMCAwIDAgMCA2OS40MTYsNjQuMTA3IFoiLz48cGF0aCBmaWxsPSIjN0NCNTE4IiBkPSJNMzQuMDQ4LDkxLjAwNiBBNDQuMCw0NC4wIDAgMCAxIDYuMDcxLDUyLjUwMCBMMjYuMTMxLDUyLjUwMCBBMjQuMCwyNC4wIDAgMCAwIDQwLjI0Niw3MS45MjkgWiIvPjxwYXRoIGZpbGw9IiNGRkMzMDAiIGQ9Ik02LjA3MSw0Ny41MDAgQTQ0LjAsNDQuMCAwIDAgMSAzNC4wNDgsOC45OTQgTDQwLjI0NiwyOC4wNzEgQTI0LjAsMjQuMCAwIDAgMCAyNi4xMzEsNDcuNTAwIFoiLz48cGF0aCBmaWxsPSIjRTg1RDA0IiBkPSJNMzguODAzLDcuNDQ5IEE0NC4wLDQ0LjAgMCAwIDEgODUuNTk3LDI0LjEzNyBMNjkuNDE2LDM1Ljg5MyBBMjQuMCwyNC4wIDAgMCAwIDQ1LjAwMiwyNi41MjYgWiIvPjwvc3ZnPg==">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cataris.pro/demo/">
+<meta property="og:site_name" content="Cataris"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Prueba Cataris · Demostración interactiva"><meta property="og:description" content="Recorre una cata completa en dos minutos desde el móvil: crea la sesión, imprime las etiquetas, puntúa como catador y mira los resultados con sus medallas.">
+<meta property="og:image" content="https://cataris.pro/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14141A; --ink2:#23232B; --brand:#C2003F; --brand2:#FF4A70;
+  --vino:#C2003F; --aove:#7CB518; --cerv:#FFC300; --esp:#E85D04; --agua:#0BA5EC;
+  --line:#E6E7EA; --soft:#F7F8F9; --muted:#5A5E66; --ok:#2E9E4F;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:Montserrat,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  background:var(--soft);color:var(--ink);line-height:1.5;font-size:16px;
+  padding-bottom:env(safe-area-inset-bottom)}
+.app{max-width:460px;margin:0 auto;background:#fff;min-height:100vh;position:relative;
+  box-shadow:0 0 60px rgba(0,0,0,.07)}
+
+/* ---- barra de rol ---- */
+.rolebar{position:sticky;top:0;z-index:40;background:var(--ink);display:flex;align-items:center;
+  gap:8px;padding:9px 12px}
+.rolebar .mk{width:22px;height:22px;flex:0 0 22px}
+.rolebar b{color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.2em;margin-right:auto}
+.seg{display:flex;background:rgba(255,255,255,.12);border-radius:99px;padding:3px}
+.seg button{border:0;background:transparent;color:rgba(255,255,255,.65);font-family:inherit;
+  font-size:.7rem;font-weight:700;padding:6px 13px;border-radius:99px;cursor:pointer;letter-spacing:.03em}
+.seg button.on{background:#fff;color:var(--ink)}
+
+/* ---- cabecera de pantalla ---- */
+.hd{background:var(--ink);color:#fff;padding:16px 18px 20px}
+.hd .eye{font-size:.62rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--brand2);margin-bottom:5px}
+.hd h1{font-size:1.4rem;font-weight:800;letter-spacing:-.02em;margin:0;line-height:1.15}
+.hd p{margin:6px 0 0;font-size:.85rem;color:rgba(255,255,255,.7)}
+.hd .row{display:flex;align-items:center;gap:10px}
+.hd .back{background:rgba(255,255,255,.14);border:0;color:#fff;width:32px;height:32px;
+  border-radius:9px;font-size:1.1rem;cursor:pointer;flex:0 0 32px;line-height:1}
+
+.body{padding:18px}
+h2{font-size:1.05rem;font-weight:700;margin:0 0 10px;letter-spacing:-.01em}
+.sub{font-size:.85rem;color:var(--muted);margin:0 0 18px}
+label{display:block;font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 6px}
+input[type=text],input[type=number],select{width:100%;padding:13px 14px;border:1.5px solid var(--line);
+  border-radius:11px;font-family:inherit;font-size:1rem;background:#fff;color:var(--ink);margin-bottom:17px}
+input:focus,select:focus{outline:0;border-color:var(--brand)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:11px 14px;
+  font-family:inherit;font-size:.88rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:7px}
+.chip .dot{width:11px;height:11px;border-radius:50%}
+.chip.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:12px;font-family:inherit;
+  font-size:1rem;font-weight:700;cursor:pointer;text-align:center;margin-bottom:10px}
+.btn-p{background:var(--brand);color:#fff}
+.btn-p:active{background:#9E0033}
+.btn-s{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-d{background:var(--ink);color:#fff}
+.btn:disabled{opacity:.45}
+.note{font-size:.78rem;color:var(--muted);text-align:center;margin:2px 0 0}
+
+/* ---- código de sesión ---- */
+.codebox{background:var(--ink);border-radius:16px;padding:24px 18px;text-align:center;margin-bottom:16px}
+.codebox .lbl{font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.codebox .code{font-size:2.6rem;font-weight:800;letter-spacing:.22em;color:#fff;margin:8px 0 4px}
+.codebox .url{font-size:.82rem;color:var(--brand2);font-weight:600}
+
+/* ---- tarjetas ---- */
+.card{border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:11px;background:#fff}
+.card h3{margin:0 0 4px;font-size:.95rem;font-weight:700}
+.card p{margin:0;font-size:.82rem;color:var(--muted)}
+.stat{display:flex;gap:10px;margin-bottom:16px}
+.stat div{flex:1;background:var(--soft);border-radius:12px;padding:13px 10px;text-align:center}
+.stat b{display:block;font-size:1.45rem;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.stat span{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* ---- lista de muestras ---- */
+.mu{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;
+  padding:13px 14px;margin-bottom:9px;background:#fff}
+.mu.act{border-color:var(--brand);border-width:2px;background:#FFF5F8}
+.mu .n{font-weight:800;font-size:1.05rem;letter-spacing:.02em;flex:0 0 auto}
+.mu .bar{flex:1}
+.mu .bar .t{font-size:.72rem;color:var(--muted);margin-bottom:4px}
+.mu .bar .track{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.mu .bar .fill{height:100%;background:var(--ok);border-radius:99px;transition:width .4s}
+.mu .st{font-size:.64rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  padding:5px 9px;border-radius:7px;flex:0 0 auto}
+.st-p{background:var(--soft);color:var(--muted)}
+.st-a{background:var(--brand);color:#fff}
+.st-c{background:#E8F6EC;color:#1C6B38}
+
+/* ---- ficha ---- */
+.fhd{position:sticky;top:40px;z-index:30;background:#fff;border-bottom:1px solid var(--line);padding:11px 14px}
+.fhd .top{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.fhd .mcode{font-size:1.15rem;font-weight:800;letter-spacing:.02em}
+.fhd .who{font-size:.72rem;color:var(--muted);margin-left:auto}
+.fhd .prog{display:flex;align-items:center;gap:11px}
+.fhd .track{flex:1;height:7px;background:var(--line);border-radius:99px;overflow:hidden}
+.fhd .fill{height:100%;background:var(--ok);border-radius:99px;transition:width .3s}
+.fhd .cnt{font-size:.74rem;font-weight:700;color:var(--muted);flex:0 0 auto}
+.fhd .tot{font-size:1.3rem;font-weight:800;letter-spacing:-.03em;flex:0 0 auto}
+
+.blk{margin:0 0 14px}
+.blk .bh{display:flex;align-items:center;gap:8px;margin:0 0 7px;padding:0 2px}
+.blk .bh .sp{width:4px;height:15px;border-radius:99px}
+.blk .bh span{font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cr{border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px;background:#fff}
+.cr .nm{display:flex;align-items:center;gap:8px;font-size:.87rem;font-weight:600;margin-bottom:9px}
+.cr .tick{width:17px;height:17px;border-radius:50%;border:2px solid var(--line);flex:0 0 17px}
+.cr.done .tick{background:var(--ok);border-color:var(--ok);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  background-size:11px;background-repeat:no-repeat;background-position:center}
+.sc{display:flex;gap:6px}
+.sc button{flex:1;height:46px;border:1.5px solid var(--line);background:#fff;border-radius:10px;
+  font-family:inherit;font-size:1.02rem;font-weight:700;color:#3A3E45;cursor:pointer;padding:0}
+.sc button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.sc button:active{transform:scale(.95)}
+
+.foot{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 14px;
+  padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+
+/* ---- resultados ---- */
+.pod{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:13px;
+  padding:14px;margin-bottom:9px;background:#fff}
+.pod.w{border-color:var(--cerv);border-width:2px;background:#FFFCF2}
+.pod .pos{width:30px;height:30px;border-radius:9px;background:var(--soft);display:grid;place-items:center;
+  font-weight:800;font-size:.95rem;flex:0 0 30px}
+.pod .inf{flex:1;min-width:0}
+.pod .inf b{display:block;font-size:.92rem;font-weight:700}
+.pod .inf span{font-size:.75rem;color:var(--muted)}
+.pod .pts{font-size:1.25rem;font-weight:800;letter-spacing:-.03em;flex:0 0 auto}
+.med{font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;
+  border-radius:6px;display:inline-block;margin-top:3px}
+.m-go{background:#F6E6B8;color:#6B5110}.m-o{background:#FBEFD2;color:#80631A}
+.m-p{background:#E9ECEF;color:#4A5056}.m-n{background:var(--soft);color:var(--muted)}
+
+/* ---- etiquetas ---- */
+.labels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lab{border:1.5px dashed #C9CDD4;border-radius:10px;padding:14px 10px;text-align:center;background:#fff}
+.lab .mk{width:22px;height:22px;margin:0 auto 6px}
+.lab .cd{font-size:1.5rem;font-weight:800;letter-spacing:.04em}
+.lab .se{font-size:.58rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+
+.banner{background:#FFF5F8;border:1px solid #F5C6D5;border-radius:11px;padding:12px 14px;
+  font-size:.79rem;color:#8E0130;margin-bottom:16px}
+.banner b{font-weight:700}
+.hide{display:none!important}
+@media print{
+  .rolebar,.hd,.foot,.btn,.banner{display:none!important}
+  body,.app{background:#fff;box-shadow:none;max-width:none}
+  .labels{grid-template-columns:1fr 1fr 1fr}
+  .lab{break-inside:avoid}
+}
+
+.nojs{max-width:460px;margin:0 auto;background:#fff;padding:28px 24px}
+.nojs h1{font-size:1.4rem;letter-spacing:-.02em;margin:0 0 12px}
+.nojs p{font-size:.92rem;color:var(--muted)}
+.nojs a{color:var(--brand);font-weight:700}
+/* ---- añadidos de la web ---- */
+.app{min-height:auto}
+.rolebar a.home{display:flex;align-items:center;gap:8px;text-decoration:none;margin-right:auto}
+.intro{background:var(--ink);color:#fff;padding:18px 20px 22px;text-align:center}
+.intro p{margin:0;font-size:.84rem;color:rgba(255,255,255,.72);line-height:1.5}
+.intro b{color:#fff;display:block;font-size:.95rem;margin-bottom:5px;letter-spacing:-.01em}
+.outro{max-width:460px;margin:0 auto;background:var(--ink);color:#fff;padding:34px 24px 30px;text-align:center}
+.outro h2{margin:0 0 8px;font-size:1.25rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.outro p{margin:0 0 20px;font-size:.88rem;color:rgba(255,255,255,.72)}
+.outro .bb{display:flex;flex-direction:column;gap:10px}
+.outro a.b1,.outro a.b2{display:block;padding:13px 20px;border-radius:10px;text-decoration:none;
+  font-weight:700;font-size:.88rem}
+.outro a.b1{background:var(--brand);color:#fff}
+.outro a.b2{border:1.6px solid rgba(255,255,255,.4);color:#fff}
+.outro .dir{margin:22px 0 0;font-size:.8rem;color:rgba(255,255,255,.55);line-height:1.9}
+.outro .dir a{color:var(--brand2);font-weight:700;text-decoration:none}
+.outro .leg{margin:20px 0 0;font-size:.72rem;color:rgba(255,255,255,.35)}
+.outro .leg a{color:rgba(255,255,255,.5);text-decoration:none}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://cataris.pro/#org", "name": "Cataris", "url": "https://cataris.pro/", "description": "Software español para concursos y paneles de cata de vino, aceite de oliva virgen extra y espirituosos.", "email": "info@cataris.pro", "telephone": "+34644964257", "areaServed": {"@type": "Country", "name": "España"}, "address": {"@type": "PostalAddress", "addressLocality": "Sevilla", "addressRegion": "Andalucía", "addressCountry": "ES"}, "knowsAbout": ["Concursos de cata", "Cata a ciegas", "Análisis sensorial", "Ficha de cata OIV", "Paneles de cata de aceite de oliva", "Aceite de oliva virgen extra", "Vino", "Espirituosos"]}, {"@type": "SoftwareApplication", "@id": "https://cataris.pro/#software", "name": "Cataris", "applicationCategory": "BusinessApplication", "applicationSubCategory": "Software de análisis sensorial", "operatingSystem": "Navegador web (iOS, Android, Windows, macOS)", "url": "https://cataris.pro/", "inLanguage": "es", "publisher": {"@id": "https://cataris.pro/#org"}, "description": "Cataris digitaliza la puntuación del jurado en concursos y paneles de cata: fichas configurables, cata a ciegas por mesas y tandas, cálculo de puntuaciones, clasificación con medallas y exportación de resultados. Funciona sin conexión con servidor local.", "featureList": ["Ficha de cata configurable por reglamento", "Cata a ciegas con códigos de muestra", "Mesas, tandas y presidente de mesa", "Cálculo automático de puntuaciones y medianas", "Clasificación y medallas según las bases", "Funcionamiento sin conexión a internet", "Marca blanca", "Exportación en PDF y hoja de cálculo"], "offers": {"@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": "0", "highPrice": "690", "offerCount": "5", "url": "https://cataris.pro/precios/"}}, {"@type": "WebPage", "@id": "https://cataris.pro/demo/#page", "url": "https://cataris.pro/demo/", "name": "Prueba Cataris · Demostración interactiva", "description": "Recorre una cata completa en dos minutos desde el móvil: crea la sesión, imprime las etiquetas, puntúa como catador y mira los resultados con sus medallas.", "inLanguage": "es-ES", "isPartOf": {"@id": "https://cataris.pro/#web"}, "about": {"@id": "https://cataris.pro/#software"}, "publisher": {"@id": "https://cataris.pro/#org"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://cataris.pro/"}, {"@type": "ListItem", "position": 2, "name": "Demostración", "item": "https://cataris.pro/demo/"}]}}]}</script>
+</head>
+<body>
+<div class="app">
+
+<div class="rolebar">
+  <a class="home" href="/" aria-label="Ir a cataris.pro"><svg class="mk" viewBox="0 0 100 100" id="mk"></svg><b>CATARIS</b></a>
+  <div class="seg">
+    <button id="rOrg" class="on" onclick="setRole('org')">Organizador</button>
+    <button id="rCat" onclick="setRole('cat')">Catador</button>
+  </div>
+</div>
+
+<div id="screen"></div>
+<noscript><div class="nojs">
+<h1>Demostración interactiva de Cataris</h1>
+<p>Esta demostración recorre una cata completa en dos minutos: creas la sesión como organizador, se generan
+los códigos ciegos de las muestras, cambias a catador y puntúas con la ficha, y al cerrar la última muestra
+aparecen la clasificación y las medallas. Los demás catadores están simulados y no se guarda nada.</p>
+<p>Necesita JavaScript activado. Si prefieres que te la enseñemos nosotros,
+<a href="/#contacto">pídenos una demostración</a> o mira
+<a href="/">qué es Cataris</a> y <a href="/precios/">cuánto cuesta</a>.</p>
+</div></noscript>
+</div>
+<div class="outro">
+  <h2>¿Encaja con tu cata?</h2>
+  <p>Cuéntanos cuántas muestras y catadores esperas y te decimos qué configuración necesitas.</p>
+  <div class="bb">
+    <a class="b1" href="/#contacto">Pedir presupuesto</a>
+    <a class="b2" href="/precios/">Ver precios</a>
+  </div>
+  <p class="dir">
+    <a href="mailto:info@cataris.pro">info@cataris.pro</a><br>
+    <a href="tel:+34644964257">644 96 42 57</a> &middot;
+    <a href="https://wa.me/34644964257?text=Hola%2C%20me%20interesa%20Cataris." target="_blank" rel="noopener">WhatsApp</a>
+  </p>
+  <p class="leg"><a href="/">cataris.pro</a> &middot; <a href="/aviso-legal.html">Aviso legal</a>
+  &middot; <a href="/privacidad.html">Privacidad</a></p>
+</div>
+
+<script>
+/* ============ marca ============ */
+(function(){
+  var RO=44,RI=24,AP=72,P=['#C2003F','#7CB518','#FFC300','#E85D04'],sp=(360-AP)/4,w=5,o='';
+  function u(a){a=a*Math.PI/180;return[Math.cos(a),Math.sin(a)]}
+  function b(a,s){var U=u(a),n=[-U[1],U[0]],d=s*w/2,
+    ti=Math.sqrt(Math.max(RI*RI-d*d,0)),to=Math.sqrt(Math.max(RO*RO-d*d,0));
+    return[[50+d*n[0]+ti*U[0],50+d*n[1]+ti*U[1]],[50+d*n[0]+to*U[0],50+d*n[1]+to*U[1]]]}
+  for(var i=0;i<4;i++){
+    var a1=AP/2+i*sp,a2=a1+sp,s1=i===0?0:1,s2=i===3?0:-1,
+        B1=b(a1,s1),B2=b(a2,s2),lg=(a2-a1)>180?1:0;
+    o+='<path fill="'+P[i]+'" d="M'+B1[1][0].toFixed(2)+','+B1[1][1].toFixed(2)+
+       ' A44,44 0 '+lg+' 1 '+B2[1][0].toFixed(2)+','+B2[1][1].toFixed(2)+
+       ' L'+B2[0][0].toFixed(2)+','+B2[0][1].toFixed(2)+
+       ' A24,24 0 '+lg+' 0 '+B1[0][0].toFixed(2)+','+B1[0][1].toFixed(2)+' Z"/>';
+  }
+  window.MARK=o;
+  document.getElementById('mk').innerHTML=o;
+})();
+
+/* ============ ficha OIV ============ */
+var FICHA=[
+ {b:'Vista',  c:'#E8871E', k:[['Limpidez',[5,3,1]],['Color y matices',[5,4,3,2,1]]]},
+ {b:'Olfato', c:'#0BA5EC', k:[['Pureza',[10,9,8,7,6]],['Intensidad aromática',[10,9,8,7,6]],['Complejidad aromática',[10,9,8,7,6]]]},
+ {b:'Sabor',  c:'#7CB518', k:[['Pureza',[10,9,8,7,6]],['Intensidad de sabores',[10,9,8,7,6]],['Estructura y complejidad',[10,9,8,7,6]],['Persistencia',[10,9,8,7,6]]]},
+ {b:'Global', c:'#C2003F', k:[['Equilibrio y armonía',[10,9,8,7,6]],['Valoración general',[10,9,8,7,6]]]}
+];
+var NCRIT=11, UMBRAL=[[93,'Gran Oro','m-go'],[89,'Oro','m-o'],[85,'Plata','m-p']];
+function medalla(p){for(var i=0;i<UMBRAL.length;i++){if(p>=UMBRAL[i][0])return UMBRAL[i];}return[0,'Sin medalla','m-n'];}
+
+var PRODUCTOS={
+  vino:{n:'Vino',c:'var(--vino)',ej:[
+    ['Tinto crianza','D.O. Ribera del Duero · 2022'],
+    ['Blanco fermentado en barrica','D.O. Rueda · 2024'],
+    ['Tinto reserva','D.O.Ca. Rioja · 2019']]},
+  aove:{n:'AOVE',c:'var(--aove)',ej:[
+    ['Picual temprano','Jaén · cosecha 2026'],
+    ['Hojiblanca','Córdoba · cosecha 2026'],
+    ['Arbequina','Sevilla · cosecha 2026']]},
+  esp:{n:'Espirituosos',c:'var(--esp)',ej:[
+    ['Brandy solera reserva','Jerez'],
+    ['Ginebra artesanal','Málaga'],
+    ['Ron añejo 12 años','Canarias']]}
+};
+var OTROS=['Marta R.','Luis P.','Carmen G.','Javier M.','Ana S.'];
+
+/* ============ estado ============ */
+var S={role:'org',view:'crear',sesion:null,yo:null,idx:0,notas:{}};
+
+function nuevaSesion(nombre,prod,n){
+  var cods=[],us={};
+  while(cods.length<n){var c=1000+Math.floor(Math.random()*8999); if(!us[c]){us[c]=1;cods.push(c);}}
+  var ej=PRODUCTOS[prod].ej, mu=cods.map(function(c,i){
+    return {cod:c, real:ej[i%ej.length], estado:'pendiente', notas:{}};
+  });
+  var letras='ABCDEFGHJKMNPQRSTUVWXYZ23456789', cd='';
+  for(var i=0;i<4;i++) cd+=letras[Math.floor(Math.random()*letras.length)];
+  return {nombre:nombre,prod:prod,muestras:mu,codigo:cd,catadores:OTROS.slice(),cerrada:false};
+}
+function totalDe(n){var t=0;for(var k in n)t+=n[k];return t;}
+function nCrit(n){return Object.keys(n).length;}
+function mediaMuestra(m){
+  var v=[],k;for(k in m.notas)v.push(m.notas[k]);
+  if(!v.length)return 0; var s=0;for(var i=0;i<v.length;i++)s+=v[i];return s/v.length;
+}
+function simularOtros(m){
+  var base=78+Math.random()*18;
+  for(var i=0;i<OTROS.length;i++) m.notas[OTROS[i]]=Math.max(60,Math.min(100,Math.round(base+(Math.random()*8-4))));
+}
+
+/* ============ navegación ============ */
+function setRole(r){
+  S.role=r;
+  document.getElementById('rOrg').className = r==='org'?'on':'';
+  document.getElementById('rCat').className = r==='cat'?'on':'';
+  if(r==='cat'){ S.view = S.sesion ? (S.yo?'ficha':'entrar') : 'entrar'; }
+  else { S.view = S.sesion ? 'directo' : 'crear'; }
+  render();
+}
+function go(v){S.view=v;render();window.scrollTo(0,0);}
+
+/* ============ pantallas ============ */
+function render(){
+  var h='';
+  if(S.role==='org'){
+    if(S.view==='crear') h=vCrear();
+    else if(S.view==='creada') h=vCreada();
+    else if(S.view==='etiquetas') h=vEtiquetas();
+    else if(S.view==='directo') h=vDirecto();
+    else if(S.view==='resultados') h=vResultados();
+  } else {
+    if(!S.sesion || S.view==='entrar') h=vEntrar();
+    else if(S.view==='ficha') h=vFicha();
+    else if(S.view==='espera') h=vEspera();
+    else if(S.view==='revelacion') h=vResultados(true);
+  }
+  document.getElementById('screen').innerHTML=h;
+}
+
+/* --- organizador: crear --- */
+var _prod='vino';
+function vCrear(){
+  return '<div class="hd"><div class="eye">Nueva sesión</div><h1>Monta una cata<br>en dos minutos</h1>'+
+    '<p>Tres campos. Los códigos ciegos se generan solos.</p></div><div class="body">'+
+    '<div class="banner"><b>Esto es una demostración.</b> Puedes recorrer el flujo completo y cambiar de papel arriba, entre organizador y catador. No se guarda nada.</div>'+
+    '<label>Nombre de la sesión</label>'+
+    '<input type="text" id="iNom" value="Cata de prueba" autocomplete="off">'+
+    '<label>¿Qué vais a catar?</label><div class="chips">'+
+      Object.keys(PRODUCTOS).map(function(k){
+        return '<button class="chip'+(k===_prod?' on':'')+'" onclick="_prod=\''+k+'\';render()">'+
+        '<span class="dot" style="background:'+PRODUCTOS[k].c+'"></span>'+PRODUCTOS[k].n+'</button>';
+      }).join('')+'</div>'+
+    '<label>¿Cuántas muestras?</label>'+
+    '<input type="number" id="iNum" value="3" min="1" max="12">'+
+    '<button class="btn btn-p" onclick="crear()">Crear sesión</button>'+
+    '<p class="note">La ficha, los umbrales de medalla y los códigos vienen por defecto. Todo se puede cambiar después.</p>'+
+    '</div>';
+}
+function crear(){
+  var n=document.getElementById('iNom').value.trim()||'Cata de prueba';
+  var k=Math.max(1,Math.min(12,parseInt(document.getElementById('iNum').value)||3));
+  S.sesion=nuevaSesion(n,_prod,k); S.idx=0; S.yo=null;
+  go('creada');
+}
+
+/* --- organizador: sesión creada --- */
+function vCreada(){
+  var s=S.sesion;
+  return '<div class="hd"><div class="row"><button class="back" onclick="go(\'crear\')">‹</button><div>'+
+    '<div class="eye">Sesión creada</div><h1>'+esc(s.nombre)+'</h1></div></div>'+
+    '<p>'+s.muestras.length+' muestras · '+PRODUCTOS[s.prod].n+'</p></div><div class="body">'+
+    '<div class="codebox"><div class="lbl">Código de acceso</div><div class="code">'+s.codigo+'</div>'+
+    '<div class="url">cataris.pro/c/'+s.codigo+'</div></div>'+
+    '<p class="sub">Los catadores entran con ese enlace, escaneando el QR o tecleando el código. No instalan nada ni crean cuenta.</p>'+
+    '<button class="btn btn-s" onclick="go(\'etiquetas\')">Ver etiquetas para las botellas</button>'+
+    '<button class="btn btn-p" onclick="go(\'directo\')">Empezar la cata</button>'+
+    '</div>';
+}
+
+/* --- organizador: etiquetas --- */
+function vEtiquetas(){
+  var s=S.sesion;
+  return '<div class="hd"><div class="row"><button class="back" onclick="go(\'creada\')">‹</button><div>'+
+    '<div class="eye">Para imprimir</div><h1>Etiquetas</h1></div></div>'+
+    '<p>Recorta y pega una en cada botella envuelta.</p></div><div class="body">'+
+    '<div class="labels">'+s.muestras.map(function(m){
+      return '<div class="lab"><svg class="mk" viewBox="0 0 100 100">'+MARK+'</svg>'+
+      '<div class="cd">'+m.cod+'</div><div class="se">'+esc(s.nombre)+'</div></div>';
+    }).join('')+'</div>'+
+    '<button class="btn btn-s" style="margin-top:16px" onclick="window.print()">Imprimir</button>'+
+    '<p class="note">La hoja de control con qué vino es cada código la ve solo el organizador.</p>'+
+    '</div>';
+}
+
+/* --- organizador: directo --- */
+function vDirecto(){
+  var s=S.sesion, tot=s.muestras.length;
+  var cat=s.catadores.length+1;
+  var hechas=s.muestras.filter(function(m){return m.estado==='cerrada'}).length;
+  var act=s.muestras.filter(function(m){return m.estado==='activa'})[0];
+  return '<div class="hd"><div class="eye">En directo</div><h1>'+esc(s.nombre)+'</h1>'+
+    '<p>'+(s.cerrada?'Sesión cerrada':(act?'Catando la muestra '+act.cod:'Ninguna muestra abierta'))+'</p></div>'+
+    '<div class="body">'+
+    '<div class="stat"><div><b>'+cat+'</b><span>Catadores</span></div>'+
+    '<div><b>'+tot+'</b><span>Muestras</span></div>'+
+    '<div><b>'+Math.round(hechas/tot*100)+'%</b><span>Avance</span></div></div>'+
+    s.muestras.map(function(m,i){
+      var n=nCrit(m.notas), pct=Math.round(n/cat*100);
+      var st = m.estado==='activa'?'<span class="st st-a">Abierta</span>':
+               m.estado==='cerrada'?'<span class="st st-c">Catada</span>':
+               '<span class="st st-p">Pendiente</span>';
+      return '<div class="mu'+(m.estado==='activa'?' act':'')+'">'+
+        '<div class="n">'+m.cod+'</div>'+
+        '<div class="bar"><div class="t">'+n+' de '+cat+' puntuaciones</div>'+
+        '<div class="track"><div class="fill" style="width:'+pct+'%"></div></div></div>'+st+'</div>';
+    }).join('')+
+    (s.cerrada
+      ? '<button class="btn btn-p" style="margin-top:14px" onclick="go(\'resultados\')">Ver resultados</button>'
+      : (act
+         ? '<button class="btn btn-d" style="margin-top:14px" onclick="cerrarMuestra()">Cerrar la muestra '+act.cod+'</button>'
+         : '<button class="btn btn-p" style="margin-top:14px" onclick="abrirSiguiente()">Abrir la siguiente muestra</button>'))+
+    '<button class="btn btn-d" style="margin-top:10px" onclick="cambiar(\'cat\')">Ahora soy catador &rarr;</button>'+
+    '<p class="note">En un concurso real esto lo hace cada catador desde su propio móvil.</p>'+
+    '</div>';
+}
+function abrirSiguiente(){
+  var s=S.sesion, m=s.muestras.filter(function(x){return x.estado==='pendiente'})[0];
+  if(!m){return}
+  m.estado='activa'; render();
+}
+function cerrarMuestra(){
+  var s=S.sesion, m=s.muestras.filter(function(x){return x.estado==='activa'})[0];
+  if(!m)return;
+  simularOtros(m); m.estado='cerrada';
+  if(s.muestras.every(function(x){return x.estado==='cerrada'})) s.cerrada=true;
+  render();
+}
+
+/* --- catador: entrar --- */
+function vEntrar(){
+  var s=S.sesion;
+  if(!s) return '<div class="hd"><div class="eye">Catador</div><h1>No hay ninguna<br>sesión abierta</h1>'+
+    '<p>Cambia a Organizador y crea una para probar el flujo.</p></div>'+
+    '<div class="body"><button class="btn btn-p" onclick="setRole(\'org\')">Ir a organizador</button></div>';
+  return '<div class="hd"><div class="eye">'+PRODUCTOS[s.prod].n+' · '+s.muestras.length+' muestras</div>'+
+    '<h1>'+esc(s.nombre)+'</h1><p>cataris.pro/c/'+s.codigo+'</p></div><div class="body">'+
+    '<h2>¿Cómo te llamas?</h2>'+
+    '<p class="sub">Sin cuenta, sin contraseña, sin instalar nada.</p>'+
+    '<input type="text" id="iYo" placeholder="Tu nombre" autocomplete="off">'+
+    '<button class="btn btn-p" onclick="entrar()">Entrar a la cata</button></div>';
+}
+function entrar(){
+  var v=document.getElementById('iYo').value.trim();
+  S.yo = v||'Invitado';
+  go('ficha');
+}
+
+/* --- catador: ficha --- */
+function vFicha(){
+  var s=S.sesion;
+  var m=s.muestras.filter(function(x){return x.estado==='activa'})[0];
+  if(!m) return vEspera();
+  var n=S.notas[m.cod]||(S.notas[m.cod]={});
+  var hechos=nCrit(n), tot=totalDe(n), listo=hechos===NCRIT;
+
+  var h='<div class="fhd"><div class="top"><div class="mcode">Muestra '+m.cod+'</div>'+
+    '<div class="who">'+esc(S.yo)+'</div></div>'+
+    '<div class="prog"><div class="tot" style="color:'+(listo?'var(--ok)':'var(--muted)')+'">'+tot+'</div>'+
+    '<div class="track"><div class="fill" style="width:'+Math.round(hechos/NCRIT*100)+'%"></div></div>'+
+    '<div class="cnt">'+hechos+'/'+NCRIT+'</div></div></div><div class="body">';
+
+  var ci=0;
+  FICHA.forEach(function(blk){
+    h+='<div class="blk"><div class="bh"><span class="sp" style="background:'+blk.c+'"></span><span>'+blk.b+'</span></div>';
+    blk.k.forEach(function(k){
+      var id='c'+(ci++), val=n[id], done=val!==undefined;
+      h+='<div class="cr'+(done?' done':'')+'"><div class="nm"><span class="tick"></span>'+k[0]+'</div><div class="sc">'+
+        k[1].map(function(v){
+          return '<button class="'+(val===v?'on':'')+'" onclick="pon(\''+m.cod+'\',\''+id+'\','+v+')">'+v+'</button>';
+        }).join('')+'</div></div>';
+    });
+    h+='</div>';
+  });
+  h+='</div><div class="foot">'+
+    (listo
+      ? '<button class="btn btn-p" style="margin:0" onclick="enviar(\''+m.cod+'\')">Enviar puntuación · '+tot+' puntos</button>'
+      : '<button class="btn btn-s" style="margin:0" disabled>Faltan '+(NCRIT-hechos)+' criterios</button>')+
+    '</div>';
+  return h;
+}
+function pon(cod,id,v){ S.notas[cod][id]=v; render(); }
+function enviar(cod){
+  var s=S.sesion, m=s.muestras.filter(function(x){return x.cod===cod})[0];
+  m.notas[S.yo]=totalDe(S.notas[cod]);
+  go('espera');
+}
+
+/* --- catador: espera / revelación --- */
+function vEspera(){
+  var s=S.sesion;
+  if(s.cerrada) return vResultados(true);
+  var m=s.muestras.filter(function(x){return x.estado==='activa'})[0];
+  var mias=Object.keys(S.notas).length;
+  return '<div class="hd"><div class="eye">'+esc(S.yo)+'</div><h1>Puntuación<br>enviada</h1>'+
+    '<p>Llevas '+mias+' de '+s.muestras.length+' muestras.</p></div><div class="body">'+
+    (m && !S.notas[m.cod]
+      ? '<div class="card"><h3>Muestra '+m.cod+' abierta</h3><p>El organizador ha abierto la siguiente muestra.</p></div>'+
+        '<button class="btn btn-p" onclick="go(\'ficha\')">Catar la muestra '+m.cod+'</button>'
+      : '<div class="card"><h3>Esperando al organizador</h3><p>En cuanto abra la siguiente muestra, aparecerá aquí. Hasta que la cata se cierre solo ves tus propias puntuaciones.</p></div>'+
+        '<button class="btn btn-d" onclick="cambiar(\'org\')">Ahora soy el organizador &rarr;</button>'+
+        '<p class="note">En un concurso real esto lo hace la mesa de dirección desde su pantalla.</p>')+
+    '</div>';
+}
+
+/* --- resultados --- */
+function vResultados(esCatador){
+  var s=S.sesion;
+  var rank=s.muestras.slice().map(function(m){
+    return {cod:m.cod, real:m.real, pts:mediaMuestra(m), mia:S.notas[m.cod]?totalDe(S.notas[m.cod]):null};
+  }).sort(function(a,b){return b.pts-a.pts});
+
+  var h='<div class="hd"><div class="eye">Resultados</div><h1>'+esc(s.nombre)+'</h1>'+
+    '<p>Sesión cerrada · se desvelan las muestras</p></div><div class="body">';
+
+  rank.forEach(function(r,i){
+    var md=medalla(r.pts);
+    h+='<div class="pod'+(i===0?' w':'')+'"><div class="pos">'+(i+1)+'</div>'+
+      '<div class="inf"><b>'+esc(r.real[0])+'</b><span>'+esc(r.real[1])+' · muestra '+r.cod+'</span>'+
+      '<span class="med '+md[2]+'">'+md[1]+'</span></div>'+
+      '<div class="pts">'+r.pts.toFixed(1)+'</div></div>';
+  });
+
+  if(esCatador){
+    h+='<h2 style="margin-top:22px">Tus puntuaciones</h2><p class="sub">Comparadas con la media del grupo.</p>';
+    rank.forEach(function(r){
+      if(r.mia===null)return;
+      var d=r.mia-r.pts, sg=d>0?'+':'';
+      h+='<div class="pod"><div class="pos" style="font-size:.72rem">'+r.cod+'</div>'+
+        '<div class="inf"><b>'+esc(r.real[0])+'</b><span>Media del grupo '+r.pts.toFixed(1)+'</span></div>'+
+        '<div class="pts" style="color:'+(Math.abs(d)<3?'var(--ok)':'var(--esp)')+'">'+r.mia+
+        '<span style="display:block;font-size:.62rem;font-weight:700;letter-spacing:.06em">'+sg+d.toFixed(1)+'</span></div></div>';
+    });
+  } else {
+    h+='<div class="card" style="margin-top:16px"><h3>Exportación</h3><p>En el producto final, desde aquí salen el acta en PDF con la clasificación y las medallas, y la exportación a CSV y Excel con todas las puntuaciones individuales.</p></div>';
+  }
+  h+='<button class="btn btn-d" style="margin-top:10px" onclick="reiniciar()">Empezar otra demostración</button></div>';
+  return h;
+}
+function cambiar(r){
+  setRole(r);
+  if(r==='org'){ go('directo'); }
+  else { go(S.yo ? (S.sesion && S.sesion.cerrada ? 'resultados' : 'ficha') : 'entrar'); }
+}
+function reiniciar(){ S={role:'org',view:'crear',sesion:null,yo:null,idx:0,notas:{}}; setRole('org'); }
+
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+render();
+</script>
+</body>
+</html>
