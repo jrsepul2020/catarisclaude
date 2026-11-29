@@ -6,14 +6,14 @@ import geo
 
 def precios():
     faq=[('¿Cuánto cuesta Cataris?',
-      'La versión sencilla, Cataris, se paga por muestras: hasta 25 muestras, 149 €; hasta 75, 349 €; hasta '
+      'La versión sencilla, Cataris Basic, se paga por muestras: hasta 25 muestras, 149 €; hasta 75, 349 €; hasta '
       '200, 690 €. Por encima de 200 muestras, presupuesto. Hasta 10 muestras y 5 catadores es gratis. Los '
       'catadores nunca pagan y no hay límite de catadores. Si catas todo el año hay licencias anuales con '
-      'sesiones ilimitadas: 390 € la Formador y 690 € la Aula. Cataris Pro y Cataris Pro Premium se '
+      'sesiones ilimitadas: 390 € la Formador y 690 € la Aula. Cataris Pro y Cataris Suite 360 se '
       'presupuestan según el alcance. Precios sin IVA.'),
      ('¿Por qué Pro y Premium no tienen tarifa?',
       'Porque no hay dos iguales. En Cataris Pro el trabajo depende de cómo sea vuestra ficha y de cuántas '
-      'mesas haya; en Cataris Pro Premium, de las jornadas, de la sede y del equipamiento que haga falta. '
+      'mesas haya; en Cataris Suite 360, de las jornadas, de la sede y del equipamiento que haga falta. '
       'Poner un número ahí sería inventárselo. Nos decís el caso y os damos el presupuesto.'),
      ('¿Los catadores pagan algo?',
       'Nunca, en ninguna de las tres versiones. El cliente es quien organiza la cata. Los catadores entran '
@@ -26,7 +26,7 @@ def precios():
      ('¿Cuál me conviene?',
       'Si no necesitas mesas, ni ficha a medida, ni marca blanca, te conviene Cataris: es la más barata y '
       'la montas tú. Si tu concurso tiene bases propias y jurado repartido en mesas, Cataris Pro. Si además '
-      'hay inscripciones, varias jornadas y una sede sin cobertura, Cataris Pro Premium.'),
+      'hay inscripciones, varias jornadas y una sede sin cobertura, Cataris Suite 360.'),
      ('¿Emitís factura?',
       'Sí, con los datos fiscales de tu organización, válida para bodegas, consejos reguladores, '
       'asociaciones y administraciones públicas.'),
@@ -39,7 +39,7 @@ def precios():
        'La versión sencilla tiene tarifa pública y se paga por muestras. Las dos versiones grandes se '
        'presupuestan, porque no hay dos concursos iguales.','Precios')
      + geo.definicion(
-       '<b>Cataris tiene tarifa; Cataris Pro y Cataris Pro Premium se presupuestan.</b> La versión sencilla '
+       '<b>Cataris Basic tiene tarifa; Cataris Pro y Cataris Suite 360 se presupuestan.</b> La versión sencilla '
        'cuesta 149 € hasta 25 muestras, 349 € hasta 75 y 690 € hasta 200, siempre con catadores ilimitados '
        'y sin cuota mensual, y es gratis hasta 10 muestras y 5 catadores. Quien cata durante todo el año '
        'usa licencia anual con sesiones ilimitadas: 390 € la licencia Formador y 690 € la licencia Aula. '
@@ -90,8 +90,8 @@ def precios():
      + contacto('Te decimos cuál te encaja',
        'No tienes que decidirlo tú. Cuéntanos qué vas a catar, cuántas muestras y si necesitas mesas o '
        'presencia nuestra, y te proponemos la versión con su precio.',
-       ['Cataris · la versión sencilla','Licencia anual para escuela o panel','Cataris Pro · ficha a medida',
-        'Cataris Pro Premium · certamen completo','Todavía no lo sé']))
+       ['Cataris Basic · la versión sencilla','Licencia anual para escuela o panel','Cataris Pro · ficha a medida',
+        'Cataris Suite 360 · certamen completo','Todavía no lo sé']))
 
     ld = geo.grafo(
       geo.org(), geo.sw(),
@@ -110,5 +110,5 @@ def precios():
       ld_faq(faq))
     return page('/precios/','Precios | Cataris · Software de cata',
       'Cataris desde 149 € por concurso con catadores ilimitados y licencias anuales desde 390 €. Cataris '
-      'Pro y Cataris Pro Premium, a presupuesto. Hasta 10 muestras, gratis.',
+      'Pro y Cataris Suite 360, a presupuesto. Hasta 10 muestras, gratis.',
       body, ld)

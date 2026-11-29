@@ -7,7 +7,7 @@ alternar()  reparte las secciones en blanco y oscuro, alternando, para que
               · .wine     (banda granate: cuenta como oscura)
               · .foto     (banda fotográfica: cuenta como oscura)
               · .fijo     (la sección decide su tono; oscura si lleva .dark)
-              · #contacto / #contact (siempre oscura)
+              · #contacto / #contact (fijo claro: no se funde con el pie)
               · style="padding-top:0"  (continuación de la anterior: mismo tono)
 form()      el formulario va sin etiquetas visibles (ref. 4): copia el texto de
             cada <label> al placeholder y añade una opción-título al <select>.
@@ -30,8 +30,10 @@ def alternar(html):
         ide = ide.group(1) if ide else ''
         if 'def' in cls:
             tono[0] = 'white'; return m.group(0)
-        if 'wine' in cls or 'foto' in cls or ide in ('contacto', 'contact'):
+        if 'wine' in cls or 'foto' in cls:
             tono[0] = 'dark'; return m.group(0)
+        if ide in ('contacto', 'contact') or 'contact-sec' in cls:
+            tono[0] = 'white'; return m.group(0)
         if 'fijo' in cls:
             tono[0] = 'dark' if 'dark' in cls else 'white'; return m.group(0)
         if 'padding-top:0' in attrs:

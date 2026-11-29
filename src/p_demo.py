@@ -6,9 +6,8 @@ import json
 from base import D, MARK, FAV, MAIL, TEL, TELR, WA, WAM
 import geo
 
-TITLE = 'Prueba Cataris · Demostración interactiva'
-DESC  = ('Recorre una cata completa en dos minutos desde el móvil: crea la sesión, imprime las '
-         'etiquetas, puntúa como catador y mira los resultados con sus medallas.')
+TITLE = 'Cataris · Demo interactiva'
+DESC  = ('Demo interactiva de la aplicacion de cata en navegador.')
 
 HEAD = '''<title>%s</title>
 <meta name="description" content="%s">
@@ -23,12 +22,11 @@ HEAD = '''<title>%s</title>
 
 NOSCRIPT = '''<noscript><div class="nojs">
 <h1>Demostración interactiva de Cataris</h1>
-<p>Esta demostración recorre una cata completa en dos minutos: creas la sesión como organizador, se generan
-los códigos ciegos de las muestras, cambias a catador y puntúas con la ficha, y al cerrar la última muestra
-aparecen la clasificación y las medallas. Los demás catadores están simulados y no se guarda nada.</p>
+<p>Esta demo interactiva permite revisar la interfaz general de la aplicacion. El contenido es orientativo y
+no sustituye una configuracion real para un caso concreto.</p>
 <p>Necesita JavaScript activado. Si prefieres que te la enseñemos nosotros,
-<a href="/#contacto">pídenos una demostración</a> o mira
-<a href="/">qué es Cataris</a> y <a href="/precios/">cuánto cuesta</a>.</p>
+<a href="/contacto/">pidenos mas informacion</a> o mira
+<a href="/">que es Cataris</a>.</p>
 </div></noscript>'''
 
 CSS_EXTRA = '''
@@ -57,17 +55,16 @@ CSS_EXTRA = '''
 '''
 
 INTRO = '''<div class="intro">
-  <b>Esto es una demostración</b>
-  <p>Recorre una cata entera en dos minutos. Primero creas la sesión como organizador;
-  luego cambias a catador y puntúas. Los otros catadores están simulados.</p>
+  <b>Esto es una demo interactiva</b>
+  <p>Sirve para revisar la interfaz general de la aplicacion en navegador.</p>
 </div>'''
 
 OUTRO = '''<div class="outro">
-  <h2>¿Encaja con tu cata?</h2>
-  <p>Cuéntanos cuántas muestras y catadores esperas y te decimos qué configuración necesitas.</p>
+  <h2>Quieres mas informacion?</h2>
+  <p>Cuentanos tu caso y te orientamos sobre lo que se puede plantear.</p>
   <div class="bb">
-    <a class="b1" href="/#contacto">Pedir presupuesto</a>
-    <a class="b2" href="/precios/">Ver precios</a>
+    <a class="b1" href="/contacto/">Mas informacion</a>
+    <a class="b2" href="/">Volver al inicio</a>
   </div>
   <p class="dir">
     <a href="mailto:%s">%s</a><br>

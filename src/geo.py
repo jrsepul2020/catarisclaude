@@ -11,33 +11,50 @@ def definicion(texto, titulo='En resumen'):
     return ('<section class="def"><div class="wrap narrow">'
             '<h2 class="sr">%s</h2><p class="deftx">%s</p></div></section>') % (titulo, texto)
 
-def datos(pares, titulo='Cataris de un vistazo'):
-    """Lista de definición con datos concretos. dl/dt/dd se extrae bien."""
-    dl = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in pares)
-    return ('<section class="alt"><div class="wrap narrow">'
-            '<h2 class="center" style="margin-bottom:34px">%s</h2>'
-            '<dl class="datos">%s</dl></div></section>') % (titulo, dl)
+def datos(pares, titulo='Cataris de un vistazo',
+          intro='Lo esencial del software de cata, en formato ficha.',
+          img=('/img/movil.webp', 1024, 1536,
+               'App de cata Cataris en el móvil: tandas de cada mesa con su progreso y el panel del concurso')):
+    """Lista de definición con datos concretos (dl/dt/dd se extrae bien),
+       con una captura del programa al lado."""
+    dl = ''.join('<div class="dato"><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in pares)
+    fig = ('<figure class="datos-img"><img src="%s" width="%d" height="%d" loading="lazy" alt="%s">'
+           '<figcaption>App de cata en el móvil · sin instalar nada</figcaption></figure>'
+           % img) if img else ''
+    devs = ('<ul class="datos-devs" aria-label="Dispositivos">'
+            '<li>%s<span>Tablet</span></li>'
+            '<li>%s<span>Móvil</span></li>'
+            '<li>%s<span>Ordenador</span></li>'
+            '</ul>') % (I['tablet'], I['movil'], I['monitor'])
+    return ('<section class="fijo datos-sec"><div class="wrap">'
+            '<div class="datos-grid">'
+            '<div class="datos-main">'
+            '<header class="datos-head"><p class="eyebrow">Ficha técnica</p>'
+            '<h2>%s</h2><p class="lead">%s</p></header>'
+            '%s'
+            '<p class="datos-dev-note">La <b>aplicación de cata</b> abre en el navegador: enlace o QR, '
+            'sin cuenta ni descarga.</p>'
+            '<dl class="datos">%s</dl>'
+            '</div>%s</div></div></section>') % (titulo, intro, devs, dl, fig)
 
 DATOS_BASE = [
- ('Qué es', 'Software de cata: concursos, escuelas de cata, catas privadas en bodegas y organismos, y '
-            'paneles de cata de aceite.'),
- ('Versiones', 'Tres. Cataris (sencillo, lo montas tú), Cataris Pro (ficha a medida, mesas y tandas) y '
-               'Cataris Pro Premium (el certamen completo, con equipamiento y presencia).'),
- ('Productos', 'Vino, aceite de oliva virgen extra (AOVE), espirituosos y cualquier producto con ficha '
-               'sensorial.'),
- ('Fichas de cata', 'Preparadas las estructuras de 100 y de 20 puntos que usan los certámenes '
-                    'internacionales y las de panel de aceite. Adaptables a las de cada organización.'),
- ('Tamaño', 'Desde 10 muestras y 5 catadores, gratis. Una cata de 20 o 30 muestras es un caso habitual.'),
- ('Precio', 'Cataris: desde 149 € por concurso, con catadores ilimitados, y licencias anuales desde 390 €. '
-            'Cataris Pro y Pro Premium: presupuesto.'),
- ('Dispositivos', 'Móvil, tablet y ordenador. El catador abre un enlace; no instala nada ni crea cuenta.'),
- ('Sin conexión', 'Solo en Cataris Pro Premium, con servidor local en la sala. Las otras dos versiones '
-                  'funcionan en la nube y necesitan internet.'),
- ('Presencial', 'Solo en Cataris Pro Premium, y en España y Portugal.'),
- ('Soporte', 'En español, por correo y WhatsApp. En directo, en horario peninsular.'),
- ('Dónde', 'Empresa en Sevilla, España. Datos alojados en la Unión Europea.'),
- ('Experiencia', 'Cuatro años en International Awards Virtus: más de 560 muestras, 35 catadores y 25 '
-                 'tablets por edición, con tres ediciones celebradas en Lisboa.'),
+ ('Qué es', 'Software de cata — también aplicación o app de cata — para puntuación a ciegas en '
+            'concursos, escuelas, catas privadas y paneles.'),
+ ('Para quién', 'Organizadores de concursos, escuelas de cata, bodegas, paneles de AOVE y entidades '
+                'con ficha sensorial.'),
+ ('Versiones', '<b>Basic</b> · cata rápida sin personalizar. <b>Pro</b> · ficha a medida, mesas y '
+               'tandas. <b>Suite 360</b> · certamen completo con equipo y presencia.'),
+ ('Qué se cata', 'Basic: vino, AOVE y espirituosos. Pro y Suite 360: también cerveza, agua, queso, '
+                 'café u otro producto catable.'),
+ ('Ficha', 'Escalas de 100 o 20 puntos, y ficha de panel de AOVE. En Pro y Suite 360, a medida de '
+           'tu reglamento.'),
+ ('Precio', 'Basic desde 149 € (hasta 100 muestras / 10 catadores). Pro desde 649 €. Suite 360 '
+            'desde 1.800 €. Prueba gratuita de Basic bajo solicitud.'),
+ ('Suite 360', 'Servidor local, tablets, presencia en España y Portugal; web, redes, medallas, '
+               'cartelería y estudio organoléptico bajo petición.'),
+ ('Soporte', 'Español, correo y WhatsApp, horario peninsular.'),
+ ('Empresa', 'Sevilla, España · datos en la UE · 4 años en International Awards Virtus '
+             '(560+ muestras, 35+ catadores, 25 tablets).'),
 ]
 
 # ───────────────────────── datos estructurados ─────────────────────────
@@ -76,11 +93,12 @@ def howto():
 
 def org():
     return {"@type":"Organization","@id":D+"/#org","name":"Cataris","url":D+"/",
-      "description":"Software español para concursos y paneles de cata de vino, aceite de oliva virgen extra y espirituosos.",
+      "description":"Software español de cata para cualquier producto catable: vino, AOVE, espirituosos, cerveza, agua, queso y más.",
       "email":MAIL,"telephone":TELR,"areaServed":{"@type":"Country","name":"España"},
       "address":{"@type":"PostalAddress","addressLocality":"Sevilla","addressRegion":"Andalucía","addressCountry":"ES"},
       "knowsAbout":["Concursos de cata","Cata a ciegas","Análisis sensorial","Ficha de cata",
-                    "Paneles de cata de aceite de oliva","Aceite de oliva virgen extra","Vino","Espirituosos"]}
+                    "Paneles de cata","Aceite de oliva virgen extra","Vino","Espirituosos",
+                    "Cerveza","Agua","Queso","Producto catable"]}
 
 def sw():
     return {"@type":"SoftwareApplication","@id":D+"/#software","name":"Cataris",

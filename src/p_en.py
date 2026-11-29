@@ -3,6 +3,7 @@
    no captación de concursos que no se pueden atender."""
 from base import *
 import geo, json
+from portada import portada, T_EN
 
 U = '/en/'
 
@@ -53,8 +54,7 @@ def ld_faq():
 
 def nav_en():
     return ('<header><div class="wrap"><nav class="nav" id="nav" aria-label="Main">'
-      '<a class="brand" href="/en/"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true">%s</svg>'
-      '<span><b>CATARIS</b><small>TASTING SOFTWARE</small></span></a>'
+      '<a class="brand" href="/en/">%s</a>'
       '<ul class="menu">'
       '<li><a href="#what">What it is</a></li>'
       '<li><a href="#how">How it works</a></li>'
@@ -68,12 +68,11 @@ def nav_en():
       '<button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">'
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">'
       '<path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'
-      '</nav></div></header>') % MARK
+      '</nav></div></header>') % logo('PROFESSIONAL TASTING')
 
 def footer_en():
     L = __import__('layout')
-    marca = ('<a class="brand" href="/en/"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true">%s</svg>'
-             '<span><b>CATARIS</b><small>TASTING SOFTWARE</small></span></a>') % MARK
+    marca = '<a class="brand" href="/en/">%s</a>' % logo('PROFESSIONAL TASTING')
     return L.footer_gen(
       marca, 'Software for wine, olive oil and spirits tasting competitions. Built and proven in the judging room.',
       'Running a competition<br>this year?', 'Get in touch',
@@ -113,29 +112,9 @@ def build():
     ]
     dl = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in datos)
 
+    P = portada(T_EN)
     body = (
-    # ── HERO ──
-    '<div class="hero"><div class="wrap"><div class="hero-grid">'
-    '<div>'
-      '<p class="eyebrow" style="color:var(--brand-l)">Tasting competition software</p>'
-      '<h1>Software for<br><em>wine tasting competitions</em></h1>'
-      '<p class="sub"><b>Your competition, your rules.</b> Judges score blind from a phone or a tablet on '
-      'your own tasting sheet. You follow every table as it happens. The ranking and its medals are ready '
-      'when the last flight closes — no spreadsheet in between.</p>'
-      '<p class="sub" style="font-size:.95rem">Wine, extra virgin olive oil and spirits. Built over four '
-      'years inside a working international competition.</p>'
-      '<div class="hero-cta"><a class="btn btn-p" href="#contact">Request a demo &rarr;</a>'
-      '<a class="btn btn-gh" href="/demo/">Try the demo &rarr;</a></div>'
-      '<div class="hero-feats">'
-      '<div>%s<b>Phone, tablet<br>and desktop</b><span>Nothing to install</span></div>'
-      '<div>%s<b>Works online<br>and offline</b><span>Local server on site</span></div>'
-      '<div>%s<b>Traceable<br>results</b><span>Every score logged</span></div>'
-      '</div>'
-    '</div>'
-    '<div><img class="hero-shot" src="/img/ficha.webp" width="1004" height="904" fetchpriority="high" '
-      'alt="The Cataris tasting sheet on a tablet, showing appearance, nose, palate and overall judgement '
-      'with the running total score"></div>'
-    '</div></div></div>' % (I['movil'], I['wifi'], I['escudo'])
+    P['hero'] + P['ideal'] + P['tiers'] + P['gal'] + P['exp']
 
     # ── DEFINICIÓN ──
     + '<section class="def" id="what"><div class="wrap narrow">'
@@ -279,11 +258,13 @@ def build():
        '<div style="margin-top:34px">%s</div></div></section>' % faq)
 
     # ── CONTACTO ──
-    + ('<section id="contact" class="dark"><div class="wrap cform">'
-      '<div><p class="eyebrow">Get in touch</p><h2>Tell us about your competition</h2>'
+    + P['cierre']
+
+    + ('<section id="contact" class="fijo contact-sec"><div class="wrap cform">'
+      '<div class="contact-copy"><p class="eyebrow">Get in touch</p><h2>Tell us about your competition</h2>'
       '<p class="lead">How many samples, how many judges and when. We will tell you which setup fits and what '
       'it costs, or show you the system working in a fifteen-minute call.</p>'
-      '<div class="cdir" style="margin-top:30px">'
+      '<div class="cdir">'
       '<p><b>Email</b><a href="mailto:%s">%s</a></p>'
       '<p><b>Phone</b><a href="tel:%s">+34 %s</a></p>'
       '<p><b>WhatsApp</b><a href="https://wa.me/%s?text=%s" target="_blank" rel="noopener">Message us</a></p>'
@@ -343,7 +324,7 @@ def build():
      '<meta name="twitter:card" content="summary_large_image">\n'
      '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
      '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-     '<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">\n'
+     '<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600&family=Cinzel:wght@600&display=swap" rel="stylesheet">\n'
      '<link rel="stylesheet" href="/css/cataris.css">\n'
      '<script type="application/ld+json">%s</script>\n'
      '</head><body>\n<a class="skip" href="#main">Skip to content</a>\n'

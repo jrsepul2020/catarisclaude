@@ -13,8 +13,7 @@ WGL=('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-
  ' 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.17 8.17 0 0 1 2.41 5.82c0 4.54-3.69 8.23-8.2 8.23z"/></svg>')
 
 def brand(h='/'):
-    return ('<a class="brand" href="%s"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true">%s</svg>'
-            '<span><b>CATARIS</b><small>SOFTWARE DE CATA</small></span></a>') % (h, MARK)
+    return '<a class="brand" href="%s">%s</a>' % (h, logo('CATA PROFESIONAL'))
 
 def nav(cur):
     def mark(u): return ' aria-current="page"' if u==cur else ''
@@ -24,29 +23,26 @@ def nav(cur):
     return ('<header><div class="wrap"><nav class="nav" id="nav" aria-label="Principal">%s'
       '<ul class="menu">'
       '<li><a href="/"%s>Inicio</a></li>'
-      '<li><a href="/#soluciones">Soluciones</a></li>'
+      '<li><a href="/concursos-de-cata/"%s>Concursos de cata</a></li>'
       '<li><button type="button" data-dd aria-expanded="false">Sectores%s</button><div class="dd">%s</div></li>'
-      '<li><button type="button" data-dd aria-expanded="false">Casos de uso%s</button><div class="dd">%s</div></li>'
-      '<li><a href="/demo/"%s>Probar la demo</a></li>'
-      '<li><a href="/precios/"%s>Precios</a></li>'
-      '<li><a href="/#virtus">Caso de éxito</a></li>'
-      '<li><a href="/#contacto">Contacto</a></li>'
-      '<li><a href="/en/" class="lang" lang="en">EN</a></li>'
-      '<li><a href="/pt/" class="lang" lang="pt">PT</a></li>'
+      '<li><a href="/servicios-concursos-de-cata/"%s>Servicios</a></li>'
+      '<li><a href="/precios/"%s>Lo que hacemos</a></li>'
+      '<li><a href="/contacto/"%s>Contacto</a></li>'
+      '<li><a href="/en/" class="lang" lang="en" aria-label="English">🇬🇧</a></li>'
+      '<li><a href="/pt/" class="lang" lang="pt" aria-label="Português">🇵🇹</a></li>'
       '</ul>'
-      '<a class="btn btn-p btn-sm" href="/#contacto">Solicita una demo &rarr;</a>'
+      '<a class="btn btn-p btn-sm" href="/contacto/">Solicitar información &rarr;</a>'
       '<button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false">'
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">'
       '<path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'
-      '</nav></div></header>') % (brand(), mark('/'), CAR, ddsec, CAR, ddcas, mark('/demo/'), mark('/precios/'))
+      '</nav></div></header>') % (brand(), mark('/'), mark('/concursos-de-cata/'),
+                                  CAR, ddsec, mark('/servicios-concursos-de-cata/'),
+                                  mark('/precios/'), mark('/contacto/'))
 
 def contacto(titulo, lead, sel=None):
-    sel = sel or ['Concurso puntual','Licencia anual para escuela o panel',
-                  'Catas privadas en mi empresa','Servicio 360 con equipamiento','Todavía no lo sé']
-    ops=''.join('<option>%s</option>'%o for o in sel)
-    return ('<section id="contacto" class="dark"><div class="wrap cform">'
-     '<div><p class="eyebrow">Hablemos de tu cata</p><h2>%s</h2><p class="lead">%s</p>'
-     '<div class="cdir" style="margin-top:30px">'
+    return ('<section id="contacto" class="fijo contact-sec"><div class="wrap cform">'
+     '<div class="contact-copy"><p class="eyebrow">Hablemos de tu cata</p><h2>%s</h2><p class="lead">%s</p>'
+     '<div class="cdir">'
      '<p><b>Correo</b><a href="mailto:%s">%s</a></p>'
      '<p><b>Teléfono</b><a href="tel:%s">%s</a></p>'
      '<p><b>WhatsApp</b><a href="https://wa.me/%s?text=%s" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>'
@@ -54,26 +50,23 @@ def contacto(titulo, lead, sel=None):
      '<form id="f"><p class="fhead">Llama al <a href="tel:%s">%s</a> y te informamos sin compromiso.</p>'
      '<p class="fsub">O rellena el formulario y te respondemos en 24 horas laborables.</p><div class="f2">'
      '<div><label for="n">Nombre</label><input id="n" name="nombre" autocomplete="name" required></div>'
-     '<div><label for="o">Organización</label><input id="o" name="organizacion" autocomplete="organization"></div></div>'
+     '<div><label for="e">Correo</label><input id="e" name="correo" type="email" autocomplete="email" required></div></div>'
      '<div class="f2">'
-     '<div><label for="m">Muestras aproximadas</label><input id="m" name="muestras" type="number" min="1" placeholder="Ej. 150"></div>'
-     '<div><label for="c">Catadores</label><input id="c" name="catadores" type="number" min="1" placeholder="Ej. 20"></div></div>'
-     '<div class="f2">'
-     '<div><label for="e">Correo</label><input id="e" name="correo" type="email" autocomplete="email" required></div>'
-     '<div><label for="t">Teléfono</label><input id="t" name="telefono" type="tel" autocomplete="tel"></div></div>'
-     '<label for="mo">Qué te interesa</label><select id="mo" name="interes">%s</select>'
+     '<div><label for="t">Teléfono</label><input id="t" name="telefono" type="tel" autocomplete="tel"></div>'
+     '<div><label for="m">Número de muestras</label><input id="m" name="muestras" type="number" min="1" placeholder="Opcional"></div></div>'
+     '<label for="ci">Ciudad</label><input id="ci" name="ciudad" autocomplete="address-level2" placeholder="Opcional">'
      '<label for="d">Cuéntanos tu caso</label>'
-     '<textarea id="d" name="mensaje" placeholder="Tipo de producto, fechas, sede, número de jornadas…"></textarea>'
+     '<textarea id="d" name="mensaje" placeholder="Qué vais a catar y qué necesitáis"></textarea>'
      '<label class="consent"><input type="checkbox" id="ok" required> He leído y acepto la '
      '<a href="/privacidad.html" target="_blank">política de privacidad</a>.</label>'
      '<button class="btn btn-p" type="submit" style="width:100%%">Enviar solicitud &rarr;</button>'
      '<p id="fmsg" class="form-msg" hidden></p></form>'
-     '</div></section>') % (titulo, lead, MAIL, MAIL, TELR, TEL, WA, WAM, TELR, TEL, ops)
+     '</div></section>') % (titulo, lead, MAIL, MAIL, TELR, TEL, WA, WAM, TELR, TEL)
 
 def cta(t='¿Quieres ver Cataris en acción?', s='Te enseñamos cómo se adapta a tu cata, a tu escuela o a tu concurso.'):
     return ('<section class="wine center" style="padding:62px 0"><div class="wrap">'
       '<h2 style="margin-bottom:.3em">%s</h2><p class="lead center" style="margin-bottom:26px">%s</p>'
-      '<a class="btn btn-w" href="/#contacto">Solicita una demo &rarr;</a></div></section>') % (t, s)
+      '<a class="btn btn-w" href="/contacto/">Solicitar información &rarr;</a></div></section>') % (t, s)
 
 # ───────────────────────── fotos ─────────────────────────
 # Mientras no haya fotografía real, cada hueco dice qué foto va ahí.
@@ -123,14 +116,14 @@ def footer_gen(marca, desc, frase, eyebrow, botones, cols, contacto_t, contactos
 def footer():
     return footer_gen(
       brand(), 'Software profesional de cata para vino, AOVE y espirituosos. Probado en concursos internacionales.',
-      '¿Montamos tu<br>próxima cata?', 'Empieza hoy',
-      [('btn-p', '/#contacto', 'Solicita una demo &rarr;'), ('btn-gh', '/demo/', 'Probar la demo')],
+      '¿Montamos tu<br>próxima cata?', 'Empieza aquí',
+      [('btn-p', '/contacto/', 'Solicitar información &rarr;')],
       [('Sectores', [(u, ic, n) for n, c, ic, u, d in SECTORES]),
        ('Casos de uso', [(u, ic, n) for n, ic, u, d in CASOS]
-                       + [('/demo/', 'play', 'Probar la demo'), ('/precios/', 'euro', 'Precios')])],
+                       + [('/precios/', 'euro', 'Lo que hacemos')])],
       'Contacto',
       [('mailto:'+MAIL, 'mail', MAIL), ('tel:'+TELR, 'tel', TEL),
-       ('https://wa.me/'+WA, 'wa', 'WhatsApp', True), ('/#contacto', 'pin', 'Sevilla, España')],
+       ('https://wa.me/'+WA, 'wa', 'WhatsApp', True), ('/contacto/', 'pin', 'Sevilla, España')],
       [('/aviso-legal.html', 'Aviso legal'), ('/privacidad.html', 'Privacidad'), ('/cookies.html', 'Cookies')],
       WAM, 'Escríbenos por WhatsApp')
 
@@ -151,7 +144,7 @@ def page(url, title, desc, body, jsonld=None, img='/img/og.jpg'):
      '<meta name="twitter:card" content="summary_large_image">\n'
      '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
      '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-     '<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">\n'
+     '<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600&family=Cinzel:wght@600&display=swap" rel="stylesheet">\n'
      '<link rel="stylesheet" href="/css/cataris.css">\n'
      '%s\n'
      '<!-- Analítica · pon tu ID de GA4 y quita los comentarios\n'

@@ -4,14 +4,14 @@
 import json
 from base import *
 import geo
+from portada import portada, T_PT
 from layout import WGL, CAR
 
 PAGS_PT = [('Início', '/pt/'), ('Concursos de vinhos', '/pt/concursos-de-vinhos/'),
            ('Escolas de prova', '/pt/escolas-de-prova/'), ('Preços', '/pt/precos/')]
 
 def brand_pt(h='/pt/'):
-    return ('<a class="brand" href="%s"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true">%s</svg>'
-            '<span><b>CATARIS</b><small>SOFTWARE DE PROVA</small></span></a>') % (h, MARK)
+    return '<a class="brand" href="%s">%s</a>' % (h, logo('PROVA PROFISSIONAL'))
 
 def nav_pt(cur):
     def mk(u): return ' aria-current="page"' if u == cur else ''
@@ -46,9 +46,9 @@ def footer_pt():
 
 def contacto_pt(titulo, lead, opcoes):
     ops = ''.join('<option>%s</option>' % o for o in opcoes)
-    return ('<section id="contacto" class="dark"><div class="wrap cform">'
-     '<div><p class="eyebrow">Falemos</p><h2>%s</h2><p class="lead">%s</p>'
-     '<div class="cdir" style="margin-top:30px">'
+    return ('<section id="contacto" class="fijo contact-sec"><div class="wrap cform">'
+     '<div class="contact-copy"><p class="eyebrow">Falemos</p><h2>%s</h2><p class="lead">%s</p>'
+     '<div class="cdir">'
      '<p><b>Correio</b><a href="mailto:%s">%s</a></p>'
      '<p><b>Telefone</b><a href="tel:%s">+34 %s</a></p>'
      '<p><b>WhatsApp</b><a href="https://wa.me/%s?text=%s" target="_blank" rel="noopener">'
@@ -110,7 +110,7 @@ def page_pt(url, title, desc, body, jsonld=None):
      '<meta name="twitter:card" content="summary_large_image">\n'
      '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
      '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-     '<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">\n'
+     '<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600&family=Cinzel:wght@600&display=swap" rel="stylesheet">\n'
      '<link rel="stylesheet" href="/css/cataris.css">\n%s\n'
      '</head><body>\n<a class="skip" href="#main">Saltar para o conteúdo</a>\n'
      '%s\n<main id="main">\n%s\n</main>\n%s\n'
@@ -189,27 +189,9 @@ def home():
                      'tablets por edição, com três edições realizadas em Lisboa.'),
     ]
     dl = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in datos)
+    P = portada(T_PT)
     body = (
-    '<div class="hero"><div class="wrap"><div class="hero-grid">'
-    '<div>'
-      '<p class="eyebrow" style="color:var(--brand-l)">Software de prova profissional</p>'
-      '<h1>Software para<br><em>concursos de vinhos</em></h1>'
-      '<p class="sub"><b>O seu concurso, as suas regras.</b> Digitalize a pontuação do júri, acompanhe cada '
-      'mesa em tempo real e passe das notas às medalhas sem uma única folha de cálculo.</p>'
-      '<p class="sub" style="font-size:.95rem">Vinho, azeite virgem extra e bebidas espirituosas. De uma '
-      'prova de vinte amostras a um certame de vários dias.</p>'
-      '<div class="hero-cta"><a class="btn btn-p" href="#contacto">Pedir uma demonstração &rarr;</a>'
-      '<a class="btn btn-gh" href="/demo/">Experimentar agora &rarr;</a></div>'
-      '<div class="hero-feats">'
-      '<div>%s<b>Telemóvel, tablet<br>e computador</b><span>Sem instalar nada</span></div>'
-      '<div>%s<b>Com e sem<br>ligação à internet</b><span>Servidor local na sala</span></div>'
-      '<div>%s<b>Resultados<br>auditáveis</b><span>Cada nota registada</span></div>'
-      '</div>'
-    '</div>'
-    '<div><img class="hero-shot" src="/img/ficha.webp" width="1004" height="904" fetchpriority="high" '
-      'alt="Ficha de prova do Cataris num tablet, com os critérios de vista, aroma, boca e apreciação global '
-      'e a pontuação total"></div>'
-    '</div></div></div>' % (I['movil'], I['wifi'], I['escudo'])
+    P['hero'] + P['ideal'] + P['tiers'] + P['gal'] + P['exp']
 
     + '<section class="def"><div class="wrap narrow"><h2 class="sr">O que é o Cataris</h2>'
       '<p class="deftx"><b>O Cataris é um software para concursos e painéis de prova</b> de vinho, azeite '
@@ -297,8 +279,7 @@ def home():
        'Licenças anuais e serviço presencial &rarr;</a></p></div></section>' % tabela_precos())
 
     + faq_pt(FAQ_HOME)
-    + cta_pt('Quer ver o Cataris a funcionar?',
-             'Mostramos-lhe como se adapta à sua prova, à sua escola ou ao seu concurso.')
+    + P['cierre']
     + contacto_pt('O seu próximo concurso pode ser muito mais simples',
         'Diga-nos quantas amostras e quantos provadores espera e propomos-lhe a configuração que encaixa. '
         'Se preferir, mostramos-lhe o sistema a funcionar numa demonstração de quinze minutos.',

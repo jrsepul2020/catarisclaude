@@ -1,16 +1,17 @@
 # -*- coding: utf-8 -*-
 from layout import *
 import geo
+from portada import portada, T_ES
 
 PROCESO=[('lista','Alta de muestras<br>y categorías'),('gente','Invitación<br>por QR o enlace'),
          ('movil','Evaluación<br>en tiempo real'),('calc','Cálculo<br>de puntuaciones'),
          ('medalla','Clasificación<br>y medallas'),('desc','Exportación<br>de resultados')]
 
 FAQ=[('¿Qué es Cataris?',
-  'Cataris es un software de cata. Se usa en concursos, en escuelas de cata, en catas privadas de bodegas '
-  'y organismos y en paneles de cata de aceite. El catador puntúa a ciegas desde su móvil o una tablet con '
-  'la ficha que corresponda, el sistema calcula las puntuaciones y al cerrar la sesión están la '
-  'clasificación y las medallas. Funciona en el navegador, sin instalar nada.'),
+  'Cataris es un software de cata — una aplicación de cata o app de cata — para concursos, escuelas de '
+  'cata, catas privadas de bodegas y organismos, y paneles de aceite. El catador puntúa a ciegas desde '
+  'tablet, móvil u ordenador con la ficha que corresponda; el sistema calcula las puntuaciones y al '
+  'cerrar la sesión están la clasificación y las medallas. Funciona en el navegador, sin instalar nada.'),
  ('¿Es solo para concursos?',
   'No. El concurso es el caso más visible, pero la mayoría de las catas que se hacen cada año son clases '
   'de escuela, controles internos de bodegas y almazaras, y sesiones de panel de aceite. Cataris está '
@@ -18,13 +19,13 @@ FAQ=[('¿Qué es Cataris?',
  ('¿Cuántas versiones hay y en qué se diferencian?',
   'Tres. Cataris es la sencilla: la montas tú en dos minutos, con fichas ya preparadas, sin mesas ni '
   'tandas, y cuesta desde 149 € por concurso. Cataris Pro añade la ficha a medida de tu reglamento, las '
-  'mesas con presidente y la marca blanca, y va a presupuesto. Cataris Pro Premium es el certamen '
+  'mesas con presidente y la marca blanca, y va a presupuesto. Cataris Suite 360 es el certamen '
   'completo: inscripciones, equipamiento, servidor local en sala y nosotros allí durante las jornadas.'),
  ('¿Cuánto cuesta?',
   'La versión sencilla se paga por muestras: hasta 25 muestras, 149 €; hasta 75, 349 €; hasta 200, 690 €. '
   'Hasta 10 muestras y 5 catadores es gratis. Los catadores nunca pagan y no hay límite de catadores. Para '
   'quien cata todo el año hay licencias anuales: 390 € la licencia Formador y 690 € la licencia Aula. '
-  'Cataris Pro y Cataris Pro Premium se presupuestan según el alcance. Precios sin IVA.'),
+  'Cataris Pro y Cataris Suite 360 se presupuestan según el alcance. Precios sin IVA.'),
  ('¿Sirve para una cata pequeña?',
   'Sí, y es el caso más habitual. Una cata de 20, 30 o 40 muestras no necesita infraestructura ninguna: '
   'creas la sesión, mandas el enlace y los catadores usan su propio móvil. No hay mínimo de muestras ni '
@@ -35,13 +36,13 @@ FAQ=[('¿Qué es Cataris?',
   'organización tiene una ficha propia, se configura: eso es Cataris Pro.'),
  ('¿Los catadores tienen que instalar algo?',
   'No, en ninguna de las tres versiones. Escanean un código QR o abren un enlace, escriben su nombre y '
-  'puntúan desde su propio móvil o tablet. Ni cuenta, ni contraseña, ni aplicación que descargar.'),
+  'puntúan desde tablet, móvil u ordenador. Ni cuenta, ni contraseña, ni app que descargar.'),
  ('¿Tengo que hablar con vosotros para empezar?',
   'Con la versión sencilla, no: creas la sesión tú mismo y la tienes funcionando en dos minutos. Hablamos '
   'contigo cuando necesitas una ficha a medida de tus bases, mesas y tandas, o un concurso presencial, '
-  'que es cuando entran Cataris Pro y Cataris Pro Premium.'),
+  'que es cuando entran Cataris Pro y Cataris Suite 360.'),
  ('¿Y si en la sala no hay internet?',
-  'Eso lo resuelve Cataris Pro Premium, montando un servidor local en el recinto para que los dispositivos '
+  'Eso lo resuelve Cataris Suite 360, montando un servidor local en el recinto para que los dispositivos '
   'no dependan de la red exterior. Las otras dos versiones funcionan en la nube y necesitan conexión.'),
  ('¿Lo usan paneles de cata que evalúan todo el año?',
   'Sí, y es uno de los usos que mejor encaja. Un panel de aceite no cata una vez al año: evalúa de forma '
@@ -116,50 +117,20 @@ USOS = [
 ]
 
 def build():
-    usos = ''.join('<a class="sec" href="%s"><div class="top" style="background:var(--%s)">%s</div>'
+    usos = ''.join('<a class="sec" href="%s"><div class="top">%s</div>'
       '<div class="bd"><h3>%s</h3><p>%s</p><span class="go">Ver detalle &rarr;</span></div></a>'
-      % (u, col, I[ic], n, d) for (n, ic, u, d), col in zip(USOS, ['vino','agua','esp','aove']))
+      % (u, I[ic], n, d) for n, ic, u, d in USOS)
 
-    productos = ''.join('<a class="esc" href="%s">%s<h3>%s</h3><p>%s</p><span class="go">&rarr;</span></a>'
-      % (u, I[ic], n, d) for n, col, ic, u, d in SECTORES[:3])
-
+    P = portada(T_ES)
     body = (
-    # ══ HERO ══
-    '<div class="hero"><div class="wrap"><div class="hero-grid">'
-    '<div>'
-      '<p class="eyebrow" style="color:var(--brand-l)">Software de cata profesional</p>'
-      '<h1>Software de cata para<br><em>concursos, escuelas y bodegas</em></h1>'
-      '<p class="sub"><b>Tu cata, tus reglas.</b> Los catadores puntúan desde su móvil con la ficha que '
-      'necesites, y al cerrar la sesión tienes las puntuaciones, la clasificación y las medallas calculadas. '
-      'Sin papel y sin hoja de cálculo.</p>'
-      '<p class="sub" style="font-size:.95rem">Concursos, escuelas de cata, catas privadas en bodegas y '
-      'organismos, y paneles de aceite. Vino, AOVE y espirituosos.</p>'
-      '<div class="hero-cta"><a class="btn btn-p" href="#contacto">Solicita una demo &rarr;</a>'
-      '<a class="btn btn-gh" href="/demo/">Probar la demo &rarr;</a></div>'
-      '<div class="hero-feats">'
-      '<div>%s<b>En móvil, tablet<br>y ordenador</b><span>Sin instalar nada</span></div>'
-      '<div>%s<b>La ficha que<br>necesites</b><span>Oficial o a medida</span></div>'
-      '<div>%s<b>Resultados<br>al cerrar</b><span>Sin recuento a mano</span></div>'
-      '</div>'
-    '</div>'
-    '<div><img class="hero-shot" src="/img/ficha.webp" width="1004" height="904" fetchpriority="high" '
-      'alt="Ficha de cata de Cataris en una tablet, con los criterios de vista, olfato, sabor y valoración '
-      'global y la puntuación total"></div>'
-    '</div></div></div>' % (I['movil'], I['doc'], I['medalla'])
-
-    + geo.definicion(
-      '<b>Cataris es un software de cata.</b> Se usa en concursos, pero no solo: también en escuelas de '
-      'cata, en catas privadas de bodegas y organismos y en paneles de aceite que evalúan todo el año. '
-      'El catador puntúa a ciegas desde su móvil o una tablet con la ficha que corresponda, el sistema '
-      'hace las cuentas y al cerrar la sesión están los resultados. Se vende en tres versiones de distinto '
-      'alcance, desde una cata que montas tú en dos minutos hasta un certamen completo con nosotros en la '
-      'sala.')
+    P['hero'] + P['ideal'] + P['tiers'] + P['gal'] + P['exp']
 
     # ══ USOS ══
     + ('<section id="usos" class="center fijo"><div class="wrap">'
        '<p class="eyebrow">Para qué se usa</p><h2>No solo concursos</h2>'
        '<p class="lead">El concurso es el caso más visible, pero no es el más frecuente. La mayoría de las '
-       'catas que se hacen cada año son clases, controles internos y sesiones de panel.</p>'
+       'catas son clases, controles internos y sesiones de panel — con vino, AOVE, cerveza, agua, queso '
+       'u otro producto.</p>'
        '<div class="g4" style="margin-top:46px;text-align:left">%s</div></div></section>' % usos)
 
     + banda_foto('Tu cata, tus reglas.<br>Sin papel ni hoja de cálculo',
@@ -170,95 +141,97 @@ def build():
     + geo.bloque_comun()
 
     # ══ ACEITE ══
-    + '<section class="wine"><div class="wrap split"><div class="tx">'
-      '<p class="eyebrow">Aceite de oliva</p><h2>El aceite no se cata<br>una vez al año</h2>'
-      '<p class="lead">Un concurso de vino ocurre una vez y se acaba. Un panel de cata de aceite evalúa de '
-      'forma continua durante toda la campaña, sesión tras sesión, con el mismo equipo y el mismo protocolo. '
-      'Es el uso que mejor encaja con Cataris y el que más veces al año lo pone a trabajar.</p>'
+    + '<section class="wine aove-sec" id="aceite"><div class="wrap split">'
+      '<div class="tx">'
+      '<p class="eyebrow">Software de cata de aceite · AOVE</p>'
+      '<h2>Software de cata para paneles de aceite de oliva virgen extra</h2>'
+      '<p class="lead">Un concurso de vino ocurre una vez al año. Un <b>panel de cata de AOVE</b> evalúa '
+      'semana tras semana durante toda la campaña, con el mismo protocolo y el mismo equipo. Cataris está '
+      'pensado para ese ritmo: atributos positivos y defectos, mediana al cerrar y histórico de cada muestra.</p>'
       '<ul class="chk">'
-      '<li>Atributos positivos y defectos, en la escala de tu panel</li>'
-      '<li>Mediana del defecto y del frutado calculadas al cerrar</li>'
-      '<li>Grado de acuerdo entre catadores antes de dar la sesión por buena</li>'
-      '<li>Histórico de todas las muestras del panel</li>'
-      '<li>Licencia anual: sale mejor que pagar sesión a sesión</li>'
+      '<li>Ficha de panel: frutado, amargo, picante y defectos, en tu escala</li>'
+      '<li>Mediana del defecto y del frutado calculadas al cerrar la sesión</li>'
+      '<li>Grado de acuerdo entre catadores antes de validar la cata</li>'
+      '<li>Histórico completo de las muestras del panel a lo largo de la campaña</li>'
+      '<li>Licencia anual: más rentable que pagar sesión a sesión</li>'
       '</ul>'
-      '<p style="margin-top:24px"><a class="btn btn-w" href="/cata-de-aceite/">'
-      'Cataris para aceite &rarr;</a></p></div>'
+      '<p class="aove-cta"><a class="btn btn-w" href="/cata-de-aceite/">'
+      'Ver Cataris para cata de aceite &rarr;</a></p>'
+      '</div>'
+      '<figure class="aove-fig">'
       '<img src="/img/panel.webp" width="953" height="659" loading="lazy" '
-      'alt="Pantalla de seguimiento de una sesión de panel con el estado de cada catador">'
+      'alt="Software de cata de aceite: panel de seguimiento de sesión AOVE con el estado de cada catador">'
+      '<figcaption>Seguimiento en directo de un panel de cata de AOVE</figcaption>'
+      '</figure>'
       '</div></section>'
 
     # ══ LAS TRES SOLUCIONES ══
-    + geo.bloque_soluciones()
+    + geo.bloque_soluciones('Qué lleva cada versión', 'Basic, Pro y Suite 360 comparten el mismo motor de cata. '
+      'Lo que lleva cada una está escrito abajo, sin letra pequeña: si algo no aparece en tu columna, no lo tienes.')
 
     # ══ FICHA (común) ══
-    + '<section><div class="wrap split"><div class="tx">'
-      '<p class="eyebrow">Para los catadores</p><h2>Una ficha pensada para catar</h2>'
-      '<p class="lead">No es un cuadro de texto con una nota al lado. Criterios, escalas y ponderaciones, '
-      'en una sola pantalla. Vienen preparadas las estructuras que usan los certámenes internacionales y '
-      'las de panel de aceite, y se pueden adaptar a las tuyas.</p>'
+    + ('<section class="fijo dark ficha-sec"><div class="wrap split"><div class="tx">'
+      '<p class="eyebrow">La ficha de cata</p>'
+      '<h2>Una ficha pensada para catar, no para rellenar formularios</h2>'
+      '<p class="lead">La <b>aplicación de cata</b> muestra criterios, escalas y ponderaciones en una sola '
+      'pantalla. El catador puntúa a ciegas desde <b>tablet, móvil u ordenador</b>: abre un enlace o un QR, '
+      'sin instalar nada. Al cerrar la sesión, el software de cata calcula medias, clasificación y medallas.</p>'
       '<ul class="chk">'
-      '<li>Escalas de 100 o de 20 puntos, o la que uses</li>'
-      '<li>Puntuación total a la vista mientras se puntúa</li>'
-      '<li>Aviso si queda algún criterio sin puntuar</li>'
-      '<li>Cata a ciegas real: código de muestra y nada más</li>'
-      '</ul></div>'
+      '<li>Fichas listas: 100 puntos, 20 puntos o ficha de panel de AOVE</li>'
+      '<li>Cada criterio con su escala; la puntuación total se actualiza al instante</li>'
+      '<li>Aviso si falta algún criterio: no se cierra una ficha a medias</li>'
+      '<li>Cata a ciegas real: solo el código de muestra, sin marca ni añada</li>'
+      '<li>Misma ficha en tablet, móvil y ordenador; tipografía y botones pensados para sala</li>'
+      '<li>En Pro y Suite 360, ficha a medida según tu reglamento</li>'
+      '</ul>'
+      '<p class="ficha-cta">'
+      '<a class="btn btn-w" href="#contacto">Solicitar ficha personalizada a medida &rarr;</a>'
+      '</p>'
+      '</div>'
       '<img src="/img/ficha-detalle.webp" width="1000" height="1017" loading="lazy" '
-      'alt="Detalle de la rejilla de puntuación con sus bloques y escalas">'
-      '</div></section>'
+      'alt="Ficha de cata de Cataris en detalle: bloques de puntuación, escalas y total en pantalla">'
+      '</div></section>')
 
-    # ══ PANEL DE DIRECCIÓN (Pro y Premium) ══
-    + ('<section class="alt"><div class="wrap split rev"><div class="tx">'
-      '%s'
-      '<h2>Cada mesa, bajo control</h2>'
-      '<p class="lead">Cuando el concurso se organiza en mesas y tandas, el panel de dirección muestra el '
-      'avance real y deja resolver las incidencias sin levantarse. Esto no está en la versión sencilla: '
-      'ahí no hay mesas, y por eso no hace falta.</p>'
-      '<ul class="chk">'
-      '<li>Estado y progreso de cada mesa en tiempo real</li>'
-      '<li>Apertura y cierre de tandas, recatas y descalificaciones</li>'
-      '<li>Registro de incidencias y auditoría de incongruencias</li>'
-      '<li>Marca blanca: tu nombre, tu logotipo y tus colores</li>'
-      '</ul></div>'
-      '<img src="/img/whitelabel.webp" width="1400" height="1090" loading="lazy" '
-      'alt="El mismo sistema con tres identidades distintas: un concurso de vinos, uno de aceite y uno de café">'
-      '</div></section>' % geo.enqual('Cataris Pro', 'Cataris Pro Premium'))
-
-    # ══ CASO VIRTUS (Premium) ══
-    + ('<section id="virtus" class="alt" style="padding-top:0"><div class="wrap"><div class="caso">'
+    # ══ CASO VIRTUS (Premium) · ancho completo, titular dentro del panel ══
+    + ('<section id="virtus" class="fijo caso-sec">'
+      '<div class="caso">'
       '<div class="ph" style="background-image:url(\'/img/hero.webp\')"><div class="tx">'
-      '%s'
-      '<h2>International<br>Awards Virtus</h2>'
-      '<p>Cuatro años digitalizando un concurso internacional de vinos, espirituosos y aceite de oliva '
-      'virgen extra, con jurados de varios países. Tres de sus ediciones se celebraron en Lisboa.</p>'
-      '<div class="nums"><div><b>560+</b><span>Muestras</span></div><div><b>35+</b><span>Catadores</span></div>'
-      '<div><b>25</b><span>Tablets</span></div><div><b>3</b><span>Jornadas</span></div></div>'
-      '</div></div>'
-      '<div class="rt"><h3>Lo que tuvo que aguantar</h3><ul class="chk">'
-      '<li>Cientos de muestras en tres jornadas, sin una ficha en papel</li>'
-      '<li>Trazabilidad completa: cada puntuación con su catador, su mesa y su hora</li>'
-      '<li>Control del proceso por el presidente de mesa</li>'
-      '<li>Una sede con la wifi en contra, resuelta con servidor local en sala</li>'
+      '<p class="eyebrow">Caso de éxito</p>'
+      '<p class="caso-badge">Cataris Suite 360</p>'
+      '<h2 class="caso-title">Concurso internacional de cata digitalizado con Cataris Suite 360</h2>'
+      '<p class="caso-name">International Awards Virtus</p>'
+      '<p>Cuatro años digitalizando un <b>concurso internacional de vinos, espirituosos y AOVE</b>, '
+      'con jurados de varios países. Tres ediciones se celebraron en Lisboa: mesas, tandas, servidor '
+      'local en sala y resultados al cerrar la última jornada.</p>'
+      '<div class="nums">'
+      '<div><b>560+</b><span>Muestras</span></div>'
+      '<div><b>35+</b><span>Catadores</span></div>'
+      '<div><b>25</b><span>Tablets</span></div>'
+      '<div><b>3</b><span>Jornadas</span></div>'
+      '</div></div></div>'
+      '<div class="rt">'
+      '<h3>Qué resolvió Suite 360 en Virtus</h3>'
+      '<p class="caso-lead">Un certamen de este tamaño necesita trazabilidad, control de mesa y '
+      'funcionamiento aunque falle la wifi. Eso es Cataris Suite 360.</p>'
+      '<ul class="chk">'
+      '<li>Cientos de muestras en tres jornadas, sin fichas en papel</li>'
+      '<li>Cada puntuación con catador, mesa y hora registrados</li>'
+      '<li>Presidente de mesa: apertura, cierre, recatas y descalificaciones</li>'
+      '<li>Servidor local en sala cuando la red exterior no aguantaba</li>'
       '<li>Informes y exportación al cerrar la última tanda</li>'
       '</ul>'
-      '<p style="margin-top:20px;font-size:.84rem;color:var(--muted)">Un certamen de este tamaño es '
-      'Cataris Pro Premium. Una cata de treinta muestras no necesita nada de esto.</p>'
-      '</div></div></div></section>' % geo.enqual('Cataris Pro Premium'))
-
-    # ══ PRODUCTOS ══
-    + ('<section class="dark"><div class="wrap"><div class="esc-grid">'
-       '<div><p class="eyebrow">Qué se puede catar</p><h2>El producto es<br>una configuración</h2>'
-       '<p class="lead">Vino, aceite y espirituosos vienen preparados, cada uno con sus criterios y sus '
-       'escalas. Cerveza, café, queso o agua se configuran igual: cualquier producto con ficha sensorial '
-       'cabe, porque lo que cambia es la ficha, no el programa.</p></div>'
-       '<div class="esc-cards">%s</div></div></div></section>' % productos)
+      '<p class="caso-note">Una cata de treinta muestras no necesita Suite 360: ahí encajan Basic o Pro. '
+      'Para un concurso internacional de varias jornadas, sí.</p>'
+      '<p class="caso-cta"><a class="btn btn-p" href="#contacto">Solicitar información Suite 360 &rarr;</a></p>'
+      '</div></div></section>')
 
     + geo.datos(geo.DATOS_BASE)
     + bloque_faq()
-    + cta()
+    + P['cierre']
     + contacto('Cuéntanos qué cata quieres montar',
-      'Dinos qué vas a catar, cuántas muestras y cuántos catadores, y te decimos cuál de las tres versiones '
-      'te encaja. Si es la sencilla, probablemente puedas empezar hoy mismo sin hablar con nadie.')
+      'Dinos qué producto vas a catar (vino, AOVE, cerveza, agua, queso…), cuántas muestras y cuántos '
+      'catadores, y te decimos cuál de las tres versiones te encaja. Si es la sencilla, probablemente '
+      'puedas empezar hoy mismo sin hablar con nadie.')
     )
 
     ld = geo.grafo(
@@ -267,10 +240,10 @@ def build():
        "publisher":{"@id":D+"/#org"}},
       geo.sw(),
       geo.web('/', 'Software de cata para concursos, escuelas y catas privadas',
-              'Software de cata en tres versiones, para concursos, escuelas, catas privadas y paneles.'),
+              'Software de cata para cualquier producto catable: vino, AOVE, cerveza, agua, queso y más.'),
       ld_faq())
 
     return page('/', 'Software de cata para concursos, escuelas y catas privadas | Cataris',
-      'Software de cata para concursos, escuelas de cata, catas privadas en bodegas y paneles de aceite. '
-      'Los catadores puntúan desde el móvil y los resultados salen al cerrar. Tres versiones, desde 149 €.',
+      'Software de cata para cualquier producto catable: vino, aceite, cerveza, agua, queso y más. '
+      'Concursos, escuelas y catas privadas. Tres versiones, desde 149 €.',
       body, ld)

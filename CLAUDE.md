@@ -51,7 +51,9 @@ preview/       copia local. NO se sube.
 - **Un H1 por página**, ya verificado. `/demo/` lleva varios en plantillas JS pero solo
   renderiza uno; su H1 real para rastreadores está en el `<noscript>`.
 - **La demo se dibuja con JavaScript.** Sin el `<noscript>` un rastreador ve página vacía.
-- Paleta en `site/css/cataris.css`: granate `#C2003F`, tinta `#14141A`, blanco puro.
+- Paleta en `site/css/cataris.css` (estilo de nimble-northstar-studio.lovable.app): granate vino
+  `#8B173A`, vino profundo `#701030`, vino oscuro `#221012` (hero, secciones oscuras, pie), blanco.
+  Fuentes: Outfit (texto, pesos 400–600) y Cinzel 600 (logotipo). El logo es SVG inline: `base.logo(descriptor)`, colores en `.lg` del CSS. Radio 12px en tarjetas, 8px en botones.
   Nada de crema, beige ni pastel. El CSS se edita a mano ahí (no lo genera build.py).
 - **Blanco y oscuro alternan solos** (`estilo.alternar`). No hace falta poner `alt`/`dark`
   en cada sección: se recalculan. Para fijar el tono a mano, clase `fijo` (+`dark` si oscura).
@@ -59,12 +61,11 @@ preview/       copia local. NO se sube.
 - **Fotos pendientes**: `layout.foto()` y `layout.banda_foto()` pintan un hueco rayado que
   dice qué foto va. Para poner la real, pasar `img='/img/x.webp'` y el aviso desaparece.
   Las de las soluciones están en `SOLUCIONES[...]['foto']` (base.py).
-- Tipografía: Montserrat 900 en títulos, H1 hasta 4.9rem, H2 hasta 3.7rem.
 
 ## Decisiones de contenido ya tomadas
 
-- El producto es **un solo software en tres niveles**: Estándar (lo monta el cliente),
-  Pro (ficha a medida, mesas y tandas, marca blanca) y 360 (presencial, servidor local,
+- El producto es **un solo software en tres niveles**: Cataris Basic (lo monta el cliente),
+  Cataris Pro (ficha a medida, mesas y tandas, marca blanca) y Cataris Suite 360 (presencial, servidor local,
   tablets). Vino, AOVE y espirituosos son **configuración**, no productos distintos.
 - Cliente ideal: concursos pequeños y humildes, escuelas de cata, paneles de AOVE,
   asociaciones. **No** el concurso gigante.

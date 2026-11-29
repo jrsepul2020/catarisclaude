@@ -3,26 +3,32 @@
 import os, sys, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from base import D, PAGS
-import p_home, p_sector, p_casos, p_precios, p_demo, p_en, p_pt
+import p_mvp, p_demo
 import estilo
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
 
 PAGINAS = {
- '/'               : p_home.build,
- '/cata-de-vinos/'         : p_sector.vinos,
- '/cata-de-aceite/'          : p_sector.aove,
- '/cata-de-espirituosos/'  : p_sector.espirituosos,
- '/concursos-de-cata/'     : p_casos.concursos,
- '/escuelas-de-cata/'      : p_casos.escuelas,
- '/catas-privadas/': p_casos.privadas,
- '/precios/'       : p_precios.precios,
+ '/'               : p_mvp.home,
+ '/concursos-de-cata/'     : p_mvp.concursos,
+ '/escuelas-de-cata/'      : p_mvp.escuelas,
+ '/bodegas/'               : p_mvp.bodegas,
+ '/aove/'                  : p_mvp.aove,
+ '/catas-privadas/'        : p_mvp.privadas,
+ '/cataris-suite-360/'     : p_mvp.suite360,
+ '/servicios-concursos-de-cata/': p_mvp.servicios,
+ '/pagina-web-para-concursos-de-cata/': p_mvp.web_concurso,
+ '/contacto/'              : p_mvp.contacto_page,
+ '/cata-de-vinos/'         : p_mvp.concursos,
+ '/cata-de-aceite/'        : p_mvp.aove,
+ '/cata-de-espirituosos/'  : p_mvp.concursos,
+ '/precios/'       : p_mvp.condiciones,
  '/demo/'          : p_demo.demo,
- '/en/'            : p_en.build,
- '/pt/'                    : p_pt.home,
- '/pt/concursos-de-vinhos/': p_pt.concursos,
- '/pt/escolas-de-prova/'   : p_pt.escolas,
- '/pt/precos/'             : p_pt.precos,
+ '/en/'            : p_mvp.home,
+ '/pt/'            : p_mvp.home,
+ '/pt/concursos-de-vinhos/': p_mvp.home,
+ '/pt/escolas-de-prova/'   : p_mvp.home,
+ '/pt/precos/'             : p_mvp.condiciones,
 }
 PRIO = {'/':'1.0','/precios/':'0.9','/demo/':'0.9','/en/':'0.9','/pt/':'0.9'}
 
@@ -92,21 +98,20 @@ Sitemap: %s/sitemap.xml
 
 LLMS = """# Cataris
 
-> Cataris es un software español para organizar concursos y sesiones de cata a ciegas de vino, aceite de oliva virgen extra (AOVE) y espirituosos. El jurado puntúa desde el móvil o la tablet con la ficha del reglamento, la organización sigue cada mesa en tiempo real y la clasificación con sus medallas sale al cerrar la última tanda. Funciona en el navegador, sin instalar nada, y también sin conexión a internet mediante un servidor local en sala.
+> Cataris es un software de cata y un servicio presencial para certamenes. La configuracion y el alcance se estudian segun cada caso.
 
 ## Datos básicos
 
 - Qué es: software de análisis sensorial para concursos, paneles y escuelas de cata.
 - Productos: vino, aceite de oliva virgen extra (AOVE), espirituosos y cualquier producto con ficha sensorial.
 - Para quién: concursos de cata, escuelas de cata, paneles de cata oficiales, asociaciones, bodegas y almazaras.
-- Tamaño: desde 10 muestras y 5 catadores (gratis). Una cata de 20 a 40 muestras es el caso más habitual.
-- Precio por concurso: hasta 25 muestras 149 €, hasta 75 muestras 349 €, hasta 200 muestras 690 €, más de 200 a presupuesto. Catadores ilimitados en todos los planes. Sin IVA.
-- Licencias anuales con sesiones ilimitadas: Formador 390 € al año, Aula 690 € al año.
-- Servicio 360: presencia en el concurso, tablets y servidor local en sala. A presupuesto.
-- Dispositivos: móvil, tablet y ordenador. El catador abre un enlace o un QR; no instala nada ni crea cuenta.
+- Configuracion: segun producto, organizacion y forma de trabajo.
+- Presupuesto: consultar condiciones.
+- Servicio 360: presencia en el concurso y montaje presencial segun el caso.
+- Dispositivos: movil, tablet y ordenador.
 - Idioma y soporte: español, el mismo día, por teléfono o WhatsApp.
 - Ámbito: empresa en Sevilla (España). El servicio presencial, con equipamiento y servidor local en sala, se presta en España y Portugal. El software en sí —licencias de escuela, paneles y concursos que organiza el propio cliente— funciona desde cualquier país, porque no hay nada que instalar ni nadie que desplazar. Datos alojados en la Unión Europea.
-- Experiencia: cuatro años en International Awards Virtus, con más de 560 muestras, 35 catadores y 25 tablets por edición.
+- Experiencia: trabajo en un concurso internacional del sector.
 
 ## Qué lo distingue
 
@@ -120,13 +125,13 @@ LLMS = """# Cataris
 ## Páginas
 
 - [Inicio](https://cataris.pro/): qué es Cataris, cómo funciona y para quién.
-- [Cata de vinos](https://cataris.pro/cata-de-vinos/): ficha de 100 o 20 puntos adaptable a la oficial internacional, mesas y tandas, categorías y añadas.
-- [Cata de aceite (AOVE)](https://cataris.pro/cata-de-aceite/): atributos positivos y defectos, mediana del defecto y del frutado, acuerdo entre catadores.
-- [Cata de espirituosos](https://cataris.pro/cata-de-espirituosos/): ficha propia por categoría, orden de servicio, clasificación por tipo y graduación.
+- [Cata de vinos](https://cataris.pro/cata-de-vinos/)
+- [Cata de aceite (AOVE)](https://cataris.pro/cata-de-aceite/)
+- [Cata de espirituosos](https://cataris.pro/cata-de-espirituosos/)
 - [Concursos de cata](https://cataris.pro/concursos-de-cata/): para organizadores de certámenes; modalidades online, a medida y 360.
 - [Escuelas de cata](https://cataris.pro/escuelas-de-cata/): licencia anual, comparativa del alumno con la media del grupo, diplomas.
 - [Catas privadas](https://cataris.pro/catas-privadas/): bodegas, almazaras y distribuidores; selección de referencias y control de partidas.
-- [Precios](https://cataris.pro/precios/): tarifas por concurso, licencias anuales y comparativa de versiones.
+- [Mas informacion](https://cataris.pro/precios/)
 - [Demostración](https://cataris.pro/demo/): demo interactiva; se recorre una cata completa en dos minutos.
 - [Cataris in English](https://cataris.pro/en/): wine tasting competition software, in English.
 - [Cataris em português](https://cataris.pro/pt/): software para concursos de vinhos, em português de Portugal.
@@ -148,6 +153,9 @@ RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]
 RewriteRule ^(.*)$ https://%1/$1 [L,R=301]
+
+# URLs antiguas
+RewriteRule ^servicios/?$ /servicios-concursos-de-cata/ [L,R=301]
 
 # Páginas de error
 ErrorDocument 404 /404.html
@@ -184,7 +192,7 @@ def p404():
        '<p class="lead" style="margin-top:14px">O se ha movido, o el enlace venía mal. Desde aquí puedes '
        'volver al inicio o ir directamente a lo que buscabas.</p>'
        '<div class="hero-cta"><a class="btn btn-p" href="/">Volver al inicio</a>'
-       '<a class="btn btn-gh" href="/precios/">Ver precios</a></div></div></div>'
+       '<a class="btn btn-gh" href="/contacto/">Solicitar información</a></div></div></div>'
        '<section class="center"><div class="wrap narrow"><h2>Lo que más se busca</h2>'
        '<p class="lead"><a href="/cata-de-vinos/">Concursos de vino</a> · <a href="/cata-de-aceite/">Catas de AOVE</a> · '
        '<a href="/cata-de-espirituosos/">Destilados y licores</a> · <a href="/concursos-de-cata/">Para organizadores</a> · '

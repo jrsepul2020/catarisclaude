@@ -6,6 +6,9 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
 RewriteRule ^(.*)$ https://%1/$1 [L,R=301]
 
+# URLs antiguas
+RewriteRule ^servicios/?$ /servicios-concursos-de-cata/ [L,R=301]
+
 # Páginas de error
 ErrorDocument 404 /404.html
 
