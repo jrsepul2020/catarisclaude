@@ -24,6 +24,9 @@ OIV = ('https://www.oiv.int/node/4087',
        'y bebidas espirituosas de origen vitivinícola». Organización Internacional de la Viña y el Vino, 2025.')
 OIV_PDF = ('https://www.oiv.int/sites/default/files/documents/%C2%A92025_OIV%20standard%20for%20international'
            '%20wine%20and%20spirituous%20beverages%20of%20vitivinicultural%20origin%20competitions.pdf')
+IOC = ('https://www.internationaloliveoil.org/',
+       'COI / IOC. Consejo Oleícola Internacional: método de valoración organoléptica del aceite de oliva '
+       'virgen y documentos técnicos publicados en internationaloliveoil.org.')
 
 
 def _a(url, txt):
@@ -398,6 +401,73 @@ def _minutos(a):
 
 def _tags(cats):
     return ''.join('<span class="rc-tag">%s</span>' % CAT[c] for c in cats)
+
+
+_art(
+ url='/recursos/como-organizar-cata-aove/', k='aove', cats=['aove', 'profesionales'],
+ corto='Cata de AOVE',
+ h1='Cómo organizar una cata de AOVE',
+ title='Cómo organizar una cata de AOVE: panel, atributos y defectos | CATARIS',
+ desc='Guía para organizar una cata de aceite de oliva virgen extra: panel de cata, atributos positivos, '
+      'defectos, preparación de muestras y registro de puntuaciones.',
+ lead='Lo esencial para montar una cata de AOVE con método: sala, muestras, vocabulario del panel y cómo '
+      'registrar cada valoración.',
+ resumen='Panel, atributos, defectos, muestras y registro: cómo plantear una cata de aceite de oliva virgen extra.',
+ fuentes=[IOC],
+ rel=['aove', 'art-ficha', 'concursos', 'escuelas'],
+ secciones=[
+  ('que-es', 'Qué implica catar AOVE',
+   '<p>El aceite de oliva virgen extra (AOVE) se valora por vía sensorial: olfato y gusto, en unas condiciones '
+   'controladas. No es una cata social de «me gusta / no me gusta»: un panel busca atributos positivos '
+   '(frutado, amargo, picante) y defectos que pueden bajar la categoría del aceite.</p>'
+   '<p>Organizar una cata de AOVE exige decidir quién cata, con qué ficha, cómo se preparan las muestras y '
+   'cómo se registran las puntuaciones. El Consejo Oleícola Internacional (COI / IOC) publica el método de '
+   'valoración organoléptica del aceite de oliva virgen; es la referencia habitual de paneles y concursos.</p>'),
+  ('panel', 'El panel de cata',
+   '<p>Un panel es un grupo de catadores entrenados que trabajan con el mismo vocabulario. Suele haber un '
+   'jefe de panel que organiza la sesión, presenta las muestras a ciegas y vela por que se respete el método.</p>'
+   + _ul(['Catadores formados en atributos y defectos del AOVE.',
+          'Sesiones cortas para no saturar el olfato ni el gusto.',
+          'Copas oficiales (azul o ámbar) para no influirse por el color del aceite.',
+          'Sala limpia, sin olores y con luz controlada.',
+          'Agua y manzana para limpiar el paladar entre muestras.'])
+   + '<p>No hace falta un panel oficial para una cata formativa o de selección interna, pero sí conviene '
+   'usar el mismo lenguaje que usa el sector: así las notas sirven de una sesión a otra.</p>'),
+  ('atributos', 'Atributos positivos y defectos',
+   '<p>En la cata de AOVE se distinguen, como mínimo:</p>'
+   + _ul(['<b>Frutado:</b> el aroma propio de aceitunas sanas, maduras o verdes.',
+          '<b>Amargo:</b> sensación típica de aceitunas verdes o en envero.',
+          '<b>Picante:</b> sensación de picor en la garganta, también propia de aceites frescos.'])
+   + '<p>Y los defectos, que el panel debe reconocer y puntuar cuando aparecen (por ejemplo atrojado, '
+   'moho, avinado, metálico u otros recogidos en el método del COI). La presencia e intensidad de defectos '
+   'condiciona la categoría comercial del aceite.</p>'
+   + _nota('Importante', 'Esta guía no sustituye al método oficial del COI ni a la formación de un panel. '
+          'Si certificáis o clasificáis aceite, seguid la documentación vigente del Consejo Oleícola Internacional.')),
+  ('muestras', 'Preparación de las muestras',
+   '<p>Antes de catar:</p>'
+   '<ol class="ol">'
+   '<li><b>Codificar a ciegas</b> cada muestra para que el catador no sepa el origen.</li>'
+   '<li><b>Temperaturar</b> el aceite en la copa según la práctica del panel (suele calentarse ligeramente '
+   'para liberar aromas).</li>'
+   '<li><b>Servir la misma cantidad</b> en cada copa.</li>'
+   '<li><b>Ordenar las series</b> para no fatigar: de más suave a más intenso, o según el protocolo del panel.</li>'
+   '<li><b>Registrar lote, fecha y sesión</b> para poder volver sobre el histórico de campaña.</li></ol>'),
+  ('registro', 'Registro de puntuaciones y notas',
+   '<p>En papel, cada catador rellena su ficha y alguien tiene que pasar medianas y resultados. En digital, '
+   'la puntuación y las notas de cata quedan registradas en el momento.</p>'
+   '<p>Una aplicación de cata permite configurar la ficha del panel (atributos, defectos, escalas), trabajar '
+   'en móvil, tablet u ordenador y guardar el histórico de campaña. La decisión y la firma siguen siendo del '
+   'jefe de panel: el software no certifica.</p>'),
+  ('cataris', 'Cómo puede ayudar CATARIS',
+   '<p>CATARIS ofrece una base de aplicación de cata configurable. Para AOVE se puede plantear una ficha con '
+   'los atributos y defectos de vuestro panel, el registro de cada sesión y el histórico de campaña. Cada '
+   'proyecto se estudia aparte.</p>'
+   '<p>Lo explicamos en la página de %s. Si organizáis también un concurso de aceite, conviene leer la guía '
+   'de %s y la de %s.</p>'
+   % (_a('/software-cata-aove/', 'software de cata de AOVE'),
+      _a('/recursos/como-organizar-concurso-cata-vinos/', 'organización de concursos de cata'),
+      _a('/recursos/ficha-cata-vinos-criterios-puntuaciones/', 'ficha de cata'))),
+ ])
 
 
 def articulo(a):

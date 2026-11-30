@@ -20,16 +20,48 @@ YA_EXISTE = [
 
 # ───────────── plantilla de solución / producto ─────────────
 
+_BFOTO_POOL = {
+    'concursos': ['concursos', 'copas', 'ficha', 'app', 'muestras', 'sala'],
+    'escuelas': ['escuelas', 'app', 'ficha', 'copas', 'privada', 'hero'],
+    'bodegas': ['bodegas', 'copas', 'ficha', 'app', 'privada', 'hero'],
+    'aove': ['aove', 'ficha', 'app', 'muestras', 'recursos', 'hero'],
+    'party': ['party', 'privada', 'app', 'copas', 'hero', 'ficha'],
+    'app': ['app', 'ficha', 'copas', 'hero', 'privada', 'recursos'],
+    'espirituosos': ['espirituosos', 'copas', 'ficha', 'app', 'hero', 'privada'],
+    'sala': ['sala', 'concursos', 'app', 'muestras', 'ficha', 'hero'],
+}
+_bfoto_i = {}
+
+
+def _bfoto(b, fallback='hero'):
+    """Tarjeta de beneficio: (icono, título, texto[, enlace][, foto]).
+    Si no trae foto, rota un pool asociado a la imagen de la página."""
+    pool = _BFOTO_POOL.get(fallback, [fallback, 'hero', 'copas', 'ficha', 'app', 'recursos'])
+    i = _bfoto_i.get(fallback, 0)
+    _bfoto_i[fallback] = i + 1
+    auto = pool[i % len(pool)]
+    if len(b) == 5:
+        ic, t, tx, link, k = b
+        return fcard(ic, t, tx, link, k)
+    if len(b) == 4:
+        ic, t, tx, fourth = b
+        if isinstance(fourth, str):
+            return fcard(ic, t, tx, k=fourth)
+        return fcard(ic, t, tx, fourth, auto)
+    ic, t, tx = b
+    return fcard(ic, t, tx, k=auto)
+
 def _solucion(d):
     """d: url, nombre, eyebrow, h1, title, desc, lead, img, intro (h2, [p]), benef (h2, lead, [(ic,t,tx)]),
        uso (h2, [(t,p)]), banda (titular, img) o None, faq [(q,a)], rel [claves], cierre (h2, lead),
        arriba/abajo: html extra antes de beneficios / después de la banda."""
+    _bfoto_i.clear()
     body = (
         cab([(d['nombre'], None)], d['eyebrow'], d['h1'], d['lead'],
             ('#contacto', d.get('cta', 'Solicitar información')), d['img'])
         + intro(d.get('intro_eb', 'El punto de partida'), d['intro'][0], d['intro'][1])
         + d.get('arriba', '')
-        + lista('Beneficios', d['benef'][0], d['benef'][1], [fcard(*b) for b in d['benef'][2]])
+        + lista('Beneficios', d['benef'][0], d['benef'][1], [_bfoto(b, d.get('img')) for b in d['benef'][2]])
         + pasos('Cómo utilizar CATARIS', d['uso'][0], d['uso'][1])
         + (banda(d['banda'][0], d['banda'][1], d['nombre']) if d.get('banda') else '')
         + d.get('abajo', '')
@@ -68,11 +100,11 @@ def home():
     ]
     mas = [
         fcard('botella', 'Cata de espirituosos', 'Fichas por categoría para destilados y licores.',
-              ('/software-cata-espirituosos/', 'Ver espirituosos')),
+              ('/software-cata-espirituosos/', 'Ver espirituosos'), 'espirituosos'),
         fcard('diamante', 'Cataris Suite 360', 'El sistema presencial para certámenes de varias jornadas.',
-              ('/cataris-suite-360/', 'Ver Suite 360')),
+              ('/cataris-suite-360/', 'Ver Suite 360'), 'sala'),
         fcard('llave', 'Servicios para concursos', 'Inscripciones, muestras, fotografía, cartelería y web.',
-              (SERVICIOS_URL, 'Ver servicios')),
+              (SERVICIOS_URL, 'Ver servicios'), 'muestras'),
     ]
     virtus = (
         '<section id="virtus" class="fijo caso-sec"><div class="caso">'
@@ -286,7 +318,7 @@ def aove():
               'Sí, el planteamiento de los concursos de cata se aplica también al AOVE, con la ficha adaptada a sus bases.'),
              ('¿Funciona en tablets?',
               'La ficha funciona en móvil, tablet y ordenador, en iPhone y Android.')],
-        rel=['concursos', 'escuelas', 'bodegas', 'recursos'],
+        rel=['art-aove', 'concursos', 'escuelas', 'bodegas'],
         cierre=('¿Tenéis panel o almazara? Hablemos',
                 'Cuántos catadores sois, con qué frecuencia catáis y qué ficha usáis.')))
 
@@ -457,36 +489,37 @@ def suite360():
 # ───────────── servicios para concursos ─────────────
 
 # (fase, [(id, icono, nombre, texto)])
+# (fase, [(id, icono, nombre, texto, clave_foto)])
 SERVICIOS = [
  ('Antes del concurso', [
   ('web-inscripciones', 'globo', 'Web de inscripciones',
    'Formulario de inscripción para bodegas y productores, cobro de las cuotas y un listado '
-   'ordenado de lo inscrito, listo para preparar el día de la cata.'),
+   'ordenado de lo inscrito, listo para preparar el día de la cata.', 'srv-web'),
   ('gestion-muestras', 'lista', 'Gestión de muestras',
    'Recepción y registro de las muestras que llegan, para que lo que se cata se corresponda '
-   'con lo que se inscribió y no haya que cuadrarlo a mano.'),
+   'con lo que se inscribió y no haya que cuadrarlo a mano.', 'srv-muestras'),
   ('crm', 'gente', 'CRM del concurso',
    'Bodegas, contactos y ediciones anteriores en un solo sitio, para saber a quién avisar '
-   'cuando se abre la siguiente convocatoria.'),
+   'cuando se abre la siguiente convocatoria.', 'srv-crm'),
  ]),
  ('Durante el concurso', [
   ('fotografia-evento', 'camara', 'Fotografía del evento',
    'Las jornadas de cata, el jurado trabajando y la entrega de premios, para la memoria del '
-   'certamen y para su comunicación.'),
+   'certamen y para su comunicación.', 'srv-evento'),
   ('carteleria', 'doc', 'Cartelería y materiales',
    'Carteles, programa, señalética de sala, diplomas y etiquetas de medalla con la imagen '
-   'del concurso.'),
+   'del concurso.', 'srv-cartel'),
  ]),
  ('Después del concurso', [
   ('publicacion-resultados', 'medalla', 'Publicación de resultados',
    'Palmarés y medallas publicados de forma ordenada, para que las bodegas premiadas puedan '
-   'difundirlos cuanto antes.'),
+   'difundirlos cuanto antes.', 'srv-result'),
   ('fotografia-producto', 'botella', 'Fotografía de producto',
    'Botellas y envases fotografiados para la web del certamen y para que las bodegas los '
-   'usen en su propia comunicación.'),
+   'usen en su propia comunicación.', 'srv-producto'),
   ('web-concurso', 'monitor', 'Web del concurso',
    'La web que presenta el certamen, enseña el palmarés y recoge las inscripciones de la '
-   'edición siguiente.'),
+   'edición siguiente.', 'srv-site'),
  ]),
 ]
 SERVICIOS_MAS = {'web-inscripciones': WEB_URL, 'web-concurso': WEB_URL}
@@ -514,7 +547,8 @@ def servicios():
         return ('#contacto', 'Solicitar este servicio')
     grupos = ''.join(
         '<div class="srv-group"><p class="srv-fase"><span>%02d</span>%s</p><div class="srv-grid">%s</div></div>'
-        % (i + 1, fase, ''.join(fcard(ic, n, t, link(sid), cid=sid) for sid, ic, n, t in items))
+        % (i + 1, fase, ''.join(fcard(ic, n, t, link(sid), k, cid=sid)
+                                 for sid, ic, n, t, k in items))
         for i, (fase, items) in enumerate(SERVICIOS))
     desc = ('Servicios para concursos de cata: web de inscripciones, gestión de muestras, fotografía, '
             'cartelería y publicación de resultados. Se solicitan por separado.')
@@ -553,7 +587,7 @@ def servicios():
         geo.web(SERVICIOS_URL, 'Servicios para concursos de cata', desc,
                 [('Inicio', '/'), ('Servicios', SERVICIOS_URL)]),
         *[geo.service(n, t, SERVICIOS_URL + '#' + sid, 'Servicios para concursos de cata')
-          for _, items in SERVICIOS for sid, ic, n, t in items],
+          for _, items in SERVICIOS for sid, ic, n, t, k in items],
         ld_faq(SERVICIOS_FAQ))
     return page(SERVICIOS_URL, 'Servicios para concursos de cata | CATARIS', desc, body, ld, og('muestras'))
 
@@ -597,7 +631,8 @@ def web_concurso():
     from bloques import I
     partes = ''.join('<div class="wc-part"><div class="srv-ic">%s</div><h3>%s</h3><p>%s</p></div>'
                      % (I[ic], n, t) for ic, n, t in WEB_PARTES)
-    opcion = ('<article class="wc-opt%s"><div class="wc-opt-bd"><div class="srv-ic">%s</div>'
+    from bloques import ph as _ph
+    opcion = ('<article class="wc-opt%s"><div class="wc-opt-ph">%s</div><div class="wc-opt-bd">'
               '<p class="wc-tag">%s</p><h3>%s</h3><p>%s</p><ul class="chk">%s</ul>'
               '<a class="btn %s" href="#contacto">%s &rarr;</a></div></article>')
     desc = ('Página web para concursos de cata: inscripciones online, fotos, documentos, fichas '
@@ -623,12 +658,12 @@ def web_concurso():
            '<p class="lead">Cada muestra inscrita en la web tiene que quedar registrada. Hay dos formas de '
            'hacerlo, según el tamaño y las necesidades del concurso.</p></div><div class="wc-opts">%s%s</div>'
            '</div></section>' % (
-               opcion % ('', I['tabla'], 'Opción básica', 'Registro en Google Sheets',
+               opcion % ('', _ph('srv-sheets'), 'Opción básica', 'Registro en Google Sheets',
                          'Cada inscripción llega a una hoja de Google Sheets online. La organización la consulta '
                          'desde cualquier dispositivo, la comparte con su equipo y la descarga cuando la necesita.',
                          '<li>Sin programas que instalar</li><li>Accesible para todo el equipo</li>'
                          '<li>Exportable para preparar la cata</li>', 'btn-gh', 'Solicitar información'),
-               opcion % (' is-pro', I['gente'], 'Opcional · a medida', 'CRM de gestión de muestras',
+               opcion % (' is-pro', _ph('srv-crm'), 'Opcional · a medida', 'CRM de gestión de muestras',
                          'Un CRM creado para tu concurso para gestionar todas las muestras: inscripción, '
                          'recepción, estado de cada una, bodegas y contactos, con el historial de ediciones.',
                          '<li>Diseñado según tu forma de trabajar</li><li>Muestras, bodegas y contactos '
@@ -660,7 +695,7 @@ def contacto_page():
     body = (
         cab([('Contacto', None)], 'Contacto', 'Solicita información',
             'Concurso, escuela, bodega, panel de aceite o cata privada. Cuéntanos qué catáis y te respondemos '
-            'con más información.', ('#contacto', 'Ir al formulario'))
+            'con más información.', ('#contacto', 'Ir al formulario'), 'hero')
         + contacto('Diseñemos una solución para tu proyecto',
                    'Dinos qué catáis, cuántas personas participan y con qué frecuencia. Si no encaja, te lo diremos igual.')
     )
@@ -672,11 +707,11 @@ def contacto_page():
 def condiciones():
     opciones = [
         fcard('tablet', 'Software de cata', 'La aplicación de cata con tu ficha, en móvil, tablet u ordenador.',
-              ('/app-para-cata-de-vinos/', 'Cómo funciona')),
+              ('/app-para-cata-de-vinos/', 'Cómo funciona'), 'app'),
         fcard('diamante', 'Cataris Suite 360', 'El sistema presencial para certámenes de varias jornadas, montado en sala.',
-              ('/cataris-suite-360/', 'Ver Suite 360')),
+              ('/cataris-suite-360/', 'Ver Suite 360'), 'sala'),
         fcard('llave', 'Servicios para concursos', 'Inscripciones, fotografía, cartelería y web, cada uno por separado.',
-              (SERVICIOS_URL, 'Ver servicios')),
+              (SERVICIOS_URL, 'Ver servicios'), 'muestras'),
     ]
     desc = ('Información y condiciones de CATARIS: cada propuesta se prepara según el tipo de cata, el '
             'volumen de muestras y participantes y la frecuencia. Sin tarifas cerradas.')

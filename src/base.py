@@ -62,6 +62,7 @@ PAGS = ['/', '/concursos-de-cata/', '/escuelas-de-cata/', '/bodegas/', '/softwar
         '/recursos/', '/recursos/como-organizar-concurso-cata-vinos/',
         '/recursos/ficha-cata-vinos-criterios-puntuaciones/',
         '/recursos/como-organizar-cata-vinos-participativa/',
+        '/recursos/como-organizar-cata-aove/',
         '/precios/', '/contacto/', '/demo/', '/en/', '/pt/', '/pt/concursos-de-vinhos/',
         '/pt/escolas-de-prova/', '/pt/precos/']
 

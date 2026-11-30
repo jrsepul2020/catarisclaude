@@ -22,6 +22,16 @@ IMG = {
  'copas':        ('copas', 'Filas de copas de vino blanco y tinto preparadas sobre un mantel blanco'),
  'web':          ('web-concurso', 'Portátil abierto en una sala de catas junto a dos copas de vino y una caja de botellas'),
  'recursos':     ('recursos', 'Copas de vino tinto, blanco, aceite y destilado junto a un cuaderno de notas de cata'),
+ # Servicios para concursos
+ 'srv-web':      ('srv-inscripciones', 'Portátil con el formulario de inscripción de un concurso junto a muestras numeradas'),
+ 'srv-muestras': ('srv-muestras', 'Botellas de un concurso etiquetadas y ordenadas en la recepción de muestras'),
+ 'srv-crm':      ('srv-crm', 'Organizador revisando el listado de bodegas y contactos del concurso'),
+ 'srv-evento':   ('srv-foto-evento', 'Fotógrafo documentando al jurado durante una jornada de cata'),
+ 'srv-cartel':   ('srv-carteleria', 'Diplomas, etiquetas de medalla y carteles del concurso sobre una mesa'),
+ 'srv-result':   ('srv-resultados', 'Medallas de un concurso junto a un móvil con el palmarés publicado'),
+ 'srv-producto': ('srv-foto-producto', 'Botella de vino fotografiada en estudio para la web del certamen'),
+ 'srv-site':     ('srv-web', 'Portátil y móvil mostrando la web de un concurso de cata junto a dos copas'),
+ 'srv-sheets':   ('srv-sheets', 'Portátil con la hoja de registro de las muestras inscritas'),
 }
 
 
@@ -126,6 +136,8 @@ ENL = {
                   'Ficha de cata de vinos: criterios y puntuaciones', 'Fases, criterios, escalas y cómo digitalizarla.'),
  'art-party':    ('/recursos/como-organizar-cata-vinos-participativa/', 'Guía',
                   'Cómo organizar una cata de vinos participativa', 'Vinos, invitados, valoraciones y resultados.'),
+ 'art-aove':     ('/recursos/como-organizar-cata-aove/', 'Guía',
+                  'Cómo organizar una cata de AOVE', 'Panel, atributos, defectos, muestras y registro.'),
  'recursos':     ('/recursos/', 'Recursos', 'Recursos sobre cata', 'Guías prácticas para organizar y evaluar catas.'),
  'concursos':    ('/concursos-de-cata/', 'Solución', 'Software para concursos de cata', 'Evaluación y puntuación digital del jurado.'),
  'escuelas':     ('/escuelas-de-cata/', 'Solución', 'Escuelas y cursos de cata', 'Notas de cata e histórico por alumno.'),
