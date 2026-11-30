@@ -12,71 +12,160 @@ WGL=('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-
  ' 6.45 17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.22.84.86-3.14-.2-.32a8.2 8.2 0 0 1-1.26-4.37c0-4.54'
  ' 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.17 8.17 0 0 1 2.41 5.82c0 4.54-3.69 8.23-8.2 8.23z"/></svg>')
 
-def brand(h='/'):
-    return '<a class="brand" href="%s">%s</a>' % (h, logo('CATA PROFESIONAL'))
+# ───────────────────────── textos por idioma ─────────────────────────
+L = {
+ 'es': {
+  'logo': 'CATA PROFESIONAL', 'home': '/', 'cta': ('/contacto/', 'Solicitar información'),
+  'burger': 'Abrir menú', 'skip': 'Saltar al contenido', 'locale': 'es_ES',
+  'langs': [('/en/', 'en', 'English', '🇬🇧'), ('/pt/', 'pt', 'Português', '🇵🇹')],
+  'f_eyebrow': 'Hablemos de tu cata', 'f_head': 'Llama al %s y te informamos sin compromiso.',
+  'f_sub': 'O rellena el formulario y te respondemos lo antes posible.',
+  'f_mail': 'Correo', 'f_tel': 'Teléfono', 'f_wa': 'Escríbenos por WhatsApp',
+  'f_nombre': 'Nombre', 'f_email': 'Email', 'f_org': 'Organización o empresa (opcional)',
+  'f_tipo': 'Tipo de cata', 'f_part': 'Participantes aproximados', 'f_desc': 'Descripción del proyecto',
+  'f_desc_ph': 'Qué quieres catar, cuándo y qué necesitas',
+  'f_tipos': ['Concurso de cata', 'Escuela o curso de cata', 'Bodega o productor', 'Cata de AOVE o panel',
+              'Cata privada o evento (Cataris Party)', 'Espirituosos', 'Otro'],
+  'f_ok': 'He leído y acepto la <a href="/privacidad.html" target="_blank">política de privacidad</a>.',
+  'f_send': 'Enviar solicitud',
+  'ft_desc': 'Software profesional de cata. Soluciones adaptadas a cada tipo de cata, en móvil, tablet y ordenador.',
+  'ft_big': '¿Qué tipo de cata<br>quieres organizar?', 'ft_eb': 'Cuéntanoslo',
+  'ft_contact': 'Contacto', 'ft_city': 'Sevilla, España',
+  'legal': [('/aviso-legal.html', 'Aviso legal'), ('/privacidad.html', 'Privacidad'), ('/cookies.html', 'Cookies')],
+  'wa_msg': WAM,
+ },
+ 'en': {
+  'logo': 'PROFESSIONAL TASTING', 'home': '/en/', 'cta': ('#contacto', 'Get in touch'),
+  'burger': 'Open menu', 'skip': 'Skip to content', 'locale': 'en_GB',
+  'langs': [('/', 'es', 'Español', '🇪🇸'), ('/pt/', 'pt', 'Português', '🇵🇹')],
+  'f_eyebrow': 'Tell us about your tasting', 'f_head': 'Call %s (Spain, CET) or write to us.',
+  'f_sub': 'Fill in the form and we will get back to you as soon as possible.',
+  'f_mail': 'Email', 'f_tel': 'Phone', 'f_wa': 'Message us on WhatsApp',
+  'f_nombre': 'Name', 'f_email': 'Email', 'f_org': 'Organisation or company (optional)',
+  'f_tipo': 'Type of tasting', 'f_part': 'Approximate participants', 'f_desc': 'Project description',
+  'f_desc_ph': 'What you want to taste, when and what you need',
+  'f_tipos': ['Tasting competition', 'Tasting school or course', 'Winery or producer', 'Olive oil tasting or panel',
+              'Private tasting or event', 'Spirits', 'Other'],
+  'f_ok': 'I have read and accept the <a href="/privacidad.html" target="_blank">privacy policy</a> (in Spanish).',
+  'f_send': 'Send request',
+  'ft_desc': 'Professional tasting software, from Seville, Spain. Works on phone, tablet and computer.',
+  'ft_big': 'What kind of tasting<br>are you planning?', 'ft_eb': 'Tell us',
+  'ft_contact': 'Contact', 'ft_city': 'Seville, Spain',
+  'legal': [('/aviso-legal.html', 'Legal notice'), ('/privacidad.html', 'Privacy'), ('/cookies.html', 'Cookies')],
+  'wa_msg': 'Hello%2C%20I%27m%20interested%20in%20Cataris.',
+ },
+ 'pt': {
+  'logo': 'PROVA PROFISSIONAL', 'home': '/pt/', 'cta': ('#contacto', 'Pedir informação'),
+  'burger': 'Abrir menu', 'skip': 'Saltar para o conteúdo', 'locale': 'pt_PT',
+  'langs': [('/', 'es', 'Español', '🇪🇸'), ('/en/', 'en', 'English', '🇬🇧')],
+  'f_eyebrow': 'Fale-nos da sua prova', 'f_head': 'Ligue para o %s (Espanha) ou escreva-nos.',
+  'f_sub': 'Preencha o formulário e respondemos o mais depressa possível.',
+  'f_mail': 'Email', 'f_tel': 'Telefone', 'f_wa': 'Escreva-nos pelo WhatsApp',
+  'f_nombre': 'Nome', 'f_email': 'Email', 'f_org': 'Organização ou empresa (opcional)',
+  'f_tipo': 'Tipo de prova', 'f_part': 'Participantes aproximados', 'f_desc': 'Descrição do projeto',
+  'f_desc_ph': 'O que quer provar, quando e o que precisa',
+  'f_tipos': ['Concurso de vinhos ou de prova', 'Escola ou curso de prova', 'Adega ou produtor',
+              'Prova de azeite ou painel', 'Prova privada ou evento', 'Bebidas espirituosas', 'Outro'],
+  'f_ok': 'Li e aceito a <a href="/privacidad.html" target="_blank">política de privacidade</a> (em espanhol).',
+  'f_send': 'Enviar pedido',
+  'ft_desc': 'Software profissional de prova. Funciona no telemóvel, no tablet e no computador.',
+  'ft_big': 'Que prova<br>quer organizar?', 'ft_eb': 'Fale connosco',
+  'ft_contact': 'Contacto', 'ft_city': 'Sevilha, Espanha',
+  'legal': [('/aviso-legal.html', 'Aviso legal'), ('/privacidad.html', 'Privacidade'), ('/cookies.html', 'Cookies')],
+  'wa_msg': 'Ol%C3%A1%2C%20tenho%20interesse%20no%20Cataris.',
+ },
+}
 
-def nav(cur):
-    def mark(u): return ' aria-current="page"' if u==cur else ''
-    ddsec=''.join('<a href="%s"><span class="dot" style="background:var(--%s)"></span>%s<span>%s</span></a>'
-                  %(u,c,n,d) for n,c,ic,u,d in SECTORES)
-    ddcas=''.join('<a href="%s">%s<span>%s</span></a>'%(u,n,d) for n,ic,u,d in CASOS)
+# Menú de cada idioma: (texto, url) o (texto, [(nombre, url, desc)]) para desplegable.
+MENU = {
+ 'es': [('Concursos de cata', '/concursos-de-cata/'),
+        ('Soluciones', [(n, u, d) for n, ic, u, d in SOLUC + PRODUCTOS]),
+        ('Servicios', '/servicios-concursos-de-cata/'),
+        ('Recursos', '/recursos/'),
+        ('Contacto', '/contacto/')],
+ 'en': [('Solutions', '#soluciones'), ('How it works', '#como-funciona'), ('Contact', '#contacto')],
+ 'pt': [('Início', '/pt/'), ('Concursos de vinhos', '/pt/concursos-de-vinhos/'),
+        ('Escolas de prova', '/pt/escolas-de-prova/'), ('Condições', '/pt/precos/'), ('Contacto', '#contacto')],
+}
+
+FOOT = {
+ 'es': [('Soluciones', [(u, ic, n) for n, ic, u, d in SOLUC]),
+        ('Más', [(u, ic, n) for n, ic, u, d in PRODUCTOS]
+                + [('/servicios-concursos-de-cata/', 'llave', 'Servicios para concursos'),
+                   ('/recursos/', 'doc', 'Recursos'), ('/precios/', 'euro', 'Información y condiciones')])],
+ 'en': [('Cataris', [('#soluciones', 'copa', 'Solutions'), ('#como-funciona', 'movil', 'How it works'),
+                     ('/', 'globo', 'Spanish website')])],
+ 'pt': [('Cataris', [('/pt/concursos-de-vinhos/', 'trofeo', 'Concursos de vinhos'),
+                     ('/pt/escolas-de-prova/', 'birrete', 'Escolas de prova'),
+                     ('/pt/precos/', 'euro', 'Condições'), ('/', 'globo', 'Site em espanhol')])],
+}
+
+
+def brand(lang='es'):
+    return '<a class="brand" href="%s">%s</a>' % (L[lang]['home'], logo(L[lang]['logo']))
+
+
+def nav(cur, lang='es'):
+    t = L[lang]
+    items = ''
+    for txt, dest in MENU[lang]:
+        if isinstance(dest, list):
+            dd = ''.join('<a href="%s"%s>%s<span>%s</span></a>'
+                         % (u, ' aria-current="page"' if u == cur else '', n, d) for n, u, d in dest)
+            items += ('<li><button type="button" data-dd aria-expanded="false">%s%s</button>'
+                      '<div class="dd">%s</div></li>' % (txt, CAR, dd))
+        else:
+            act = cur == dest or (dest == '/recursos/' and cur.startswith('/recursos/'))
+            items += '<li><a href="%s"%s>%s</a></li>' % (dest, ' aria-current="page"' if act else '', txt)
+    items += ''.join('<li><a href="%s" class="lang" lang="%s" hreflang="%s" aria-label="%s">%s</a></li>'
+                     % (u, l, l, n, f) for u, l, n, f in t['langs'])
     return ('<header><div class="wrap"><nav class="nav" id="nav" aria-label="Principal">%s'
-      '<ul class="menu">'
-      '<li><a href="/"%s>Inicio</a></li>'
-      '<li><a href="/concursos-de-cata/"%s>Concursos de cata</a></li>'
-      '<li><button type="button" data-dd aria-expanded="false">Sectores%s</button><div class="dd">%s</div></li>'
-      '<li><a href="/servicios-concursos-de-cata/"%s>Servicios</a></li>'
-      '<li><a href="/precios/"%s>Lo que hacemos</a></li>'
-      '<li><a href="/contacto/"%s>Contacto</a></li>'
-      '<li><a href="/en/" class="lang" lang="en" aria-label="English">🇬🇧</a></li>'
-      '<li><a href="/pt/" class="lang" lang="pt" aria-label="Português">🇵🇹</a></li>'
-      '</ul>'
-      '<a class="btn btn-p btn-sm" href="/contacto/">Solicitar información &rarr;</a>'
-      '<button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false">'
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">'
-      '<path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'
-      '</nav></div></header>') % (brand(), mark('/'), mark('/concursos-de-cata/'),
-                                  CAR, ddsec, mark('/servicios-concursos-de-cata/'),
-                                  mark('/precios/'), mark('/contacto/'))
+            '<ul class="menu">%s</ul>'
+            '<a class="btn btn-p btn-sm" href="%s">%s &rarr;</a>'
+            '<button class="burger" id="burger" type="button" aria-label="%s" aria-expanded="false">'
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">'
+            '<path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'
+            '</nav></div></header>') % (brand(lang), items, t['cta'][0], t['cta'][1], t['burger'])
 
-def contacto(titulo, lead, sel=None):
+
+def contacto(titulo, lead, lang='es'):
+    t = L[lang]
+    tipos = ''.join('<option>%s</option>' % x for x in t['f_tipos'])
     return ('<section id="contacto" class="fijo contact-sec"><div class="wrap cform">'
-     '<div class="contact-copy"><p class="eyebrow">Hablemos de tu cata</p><h2>%s</h2><p class="lead">%s</p>'
+     '<div class="contact-copy"><p class="eyebrow">%s</p><h2>%s</h2><p class="lead">%s</p>'
      '<div class="cdir">'
-     '<p><b>Correo</b><a href="mailto:%s">%s</a></p>'
-     '<p><b>Teléfono</b><a href="tel:%s">%s</a></p>'
-     '<p><b>WhatsApp</b><a href="https://wa.me/%s?text=%s" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>'
+     '<p><b>%s</b><a href="mailto:%s">%s</a></p>'
+     '<p><b>%s</b><a href="tel:%s">%s</a></p>'
+     '<p><b>WhatsApp</b><a href="https://wa.me/%s?text=%s" target="_blank" rel="noopener">%s</a></p>'
      '</div></div>'
-     '<form id="f"><p class="fhead">Llama al <a href="tel:%s">%s</a> y te informamos sin compromiso.</p>'
-     '<p class="fsub">O rellena el formulario y te respondemos en 24 horas laborables.</p><div class="f2">'
-     '<div><label for="n">Nombre</label><input id="n" name="nombre" autocomplete="name" required></div>'
-     '<div><label for="e">Correo</label><input id="e" name="correo" type="email" autocomplete="email" required></div></div>'
+     '<form id="f"><p class="fhead">%s</p><p class="fsub">%s</p><div class="f2">'
+     '<div><label for="n">%s</label><input id="n" name="nombre" autocomplete="name" required></div>'
+     '<div><label for="e">%s</label><input id="e" name="email" type="email" autocomplete="email" required></div></div>'
+     '<label for="o">%s</label><input id="o" name="organizacion" autocomplete="organization">'
      '<div class="f2">'
-     '<div><label for="t">Teléfono</label><input id="t" name="telefono" type="tel" autocomplete="tel"></div>'
-     '<div><label for="m">Número de muestras</label><input id="m" name="muestras" type="number" min="1" placeholder="Opcional"></div></div>'
-     '<label for="ci">Ciudad</label><input id="ci" name="ciudad" autocomplete="address-level2" placeholder="Opcional">'
-     '<label for="d">Cuéntanos tu caso</label>'
-     '<textarea id="d" name="mensaje" placeholder="Qué vais a catar y qué necesitáis"></textarea>'
-     '<label class="consent"><input type="checkbox" id="ok" required> He leído y acepto la '
-     '<a href="/privacidad.html" target="_blank">política de privacidad</a>.</label>'
-     '<button class="btn btn-p" type="submit" style="width:100%%">Enviar solicitud &rarr;</button>'
+     '<div><label for="mo">%s</label><select id="mo" name="tipo">%s</select></div>'
+     '<div><label for="c">%s</label><input id="c" name="participantes" type="number" min="1" inputmode="numeric"></div></div>'
+     '<label for="d">%s</label><textarea id="d" name="descripcion" placeholder="%s"></textarea>'
+     '<label class="consent"><input type="checkbox" id="ok" required> %s</label>'
+     '<button class="btn btn-p" type="submit" style="width:100%%">%s &rarr;</button>'
      '<p id="fmsg" class="form-msg" hidden></p></form>'
-     '</div></section>') % (titulo, lead, MAIL, MAIL, TELR, TEL, WA, WAM, TELR, TEL)
+     '</div></section>') % (
+        t['f_eyebrow'], titulo, lead, t['f_mail'], MAIL, MAIL, t['f_tel'], TELR, TEL, WA, t['wa_msg'], t['f_wa'],
+        t['f_head'] % ('<a href="tel:%s">%s</a>' % (TELR, TEL)), t['f_sub'],
+        t['f_nombre'], t['f_email'], t['f_org'], t['f_tipo'], tipos, t['f_part'],
+        t['f_desc'], t['f_desc_ph'], t['f_ok'], t['f_send'])
 
-def cta(t='¿Quieres ver Cataris en acción?', s='Te enseñamos cómo se adapta a tu cata, a tu escuela o a tu concurso.'):
-    return ('<section class="wine center" style="padding:62px 0"><div class="wrap">'
-      '<h2 style="margin-bottom:.3em">%s</h2><p class="lead center" style="margin-bottom:26px">%s</p>'
-      '<a class="btn btn-w" href="/contacto/">Solicitar información &rarr;</a></div></section>') % (t, s)
 
 # ───────────────────────── fotos ─────────────────────────
-# Mientras no haya fotografía real, cada hueco dice qué foto va ahí.
-# Para poner la foto: pasar img='/img/loquesea.webp' y desaparece el aviso.
+# Sin img, el hueco dice qué foto va ahí. Con img='/img/x.avif', la foto.
 
-def foto(desc, img=None, cls='ph-foto'):
+def foto(desc, img=None, cls='ph-foto', eager=False):
     if img:
-        return '<div class="%s" style="background-image:url(\'%s\')" role="img" aria-label="%s"></div>' % (cls, img, desc)
+        carga = 'fetchpriority="high"' if eager else 'loading="lazy"'
+        return '<img class="%s" src="%s" alt="%s" %s decoding="async">' % (cls, img, desc, carga)
     return ('<div class="%s is-ph" aria-hidden="true"><span class="ph-tag">%s<b>Foto</b>%s</span></div>'
             % (cls, I['camara'], desc))
+
 
 def banda_foto(titulo, desc, img=None, eyebrow=''):
     """Banda a sangre con fotografía y titular encima, abajo a la izquierda."""
@@ -86,65 +175,57 @@ def banda_foto(titulo, desc, img=None, eyebrow=''):
 
 
 # ───────────────────────── pie ─────────────────────────
-# Un pie para los tres idiomas: cada enlace lleva el icono de lo que es.
 
 def fl(href, ic, texto, ext=False):
     ico = WGL.replace('<svg ', '<svg class="wa-ic" ') if ic == 'wa' else I[ic]
     x = ' target="_blank" rel="noopener"' if ext else ''
     return '<li><a href="%s"%s>%s<span>%s</span></a></li>' % (href, x, ico, texto)
 
-def footer_gen(marca, desc, frase, eyebrow, botones, cols, contacto_t, contactos, legal, wa_msg, wa_lbl):
+
+def footer(lang='es'):
+    t = L[lang]
     redes = ''.join('<a class="fcirc" href="%s"%s aria-label="%s">%s</a>' % (
         h, ' target="_blank" rel="noopener"' if h.startswith('http') else '', l,
         WGL if ic == 'wa' else I[ic]) for h, ic, l in [
-        ('mailto:'+MAIL, 'mail', MAIL), ('tel:'+TELR, 'tel', TEL), ('https://wa.me/'+WA, 'wa', 'WhatsApp')])
-    bt = ''.join('<a class="btn %s" href="%s">%s</a>' % b for b in botones)
-    cs = ''.join('<div><p class="fh">%s</p><ul>%s</ul></div>' % (t, ''.join(fl(*x) for x in items))
-                 for t, items in cols)
-    ct = ''.join(fl(*x) for x in contactos)
-    lg = ''.join('<a href="%s">%s</a>' % x for x in legal)
+        ('mailto:' + MAIL, 'mail', MAIL), ('tel:' + TELR, 'tel', TEL), ('https://wa.me/' + WA, 'wa', 'WhatsApp')])
+    cs = ''.join('<div><p class="fh">%s</p><ul>%s</ul></div>' % (tt, ''.join(fl(*x) for x in items))
+                 for tt, items in FOOT[lang])
+    ct = ''.join(fl(*x) for x in [('mailto:' + MAIL, 'mail', MAIL), ('tel:' + TELR, 'tel', TEL),
+                                  ('https://wa.me/' + WA, 'wa', 'WhatsApp', True),
+                                  (t['cta'][0], 'pin', t['ft_city'])])
+    lg = ''.join('<a href="%s">%s</a>' % x for x in t['legal'])
     return ('<footer><div class="wrap">'
      '<div class="ftop"><p class="fbig">%s</p><div class="fact"><p class="eyebrow">%s</p>'
-     '<div class="fbtns">%s</div></div></div>'
+     '<div class="fbtns"><a class="btn btn-p" href="%s">%s &rarr;</a></div></div></div>'
      '<div class="fcols"><div class="fbrand">%s<p>%s</p><div class="fsoc">%s</div></div>'
      '%s<div><p class="fh">%s</p><ul class="fcont">%s</ul></div></div>'
      '<div class="fbot"><span>&copy; <span id="y">2026</span> Cataris</span><span class="flegal">%s</span></div>'
      '</div></footer>'
      '<a class="wa" href="https://wa.me/%s?text=%s" target="_blank" rel="noopener" aria-label="%s">%s</a>'
-     ) % (frase, eyebrow, bt, marca, desc, redes, cs, contacto_t, ct, lg, WA, wa_msg, wa_lbl, WGL)
+     ) % (t['ft_big'], t['ft_eb'], t['cta'][0], t['cta'][1], brand(lang), t['ft_desc'], redes, cs,
+          t['ft_contact'], ct, lg, WA, t['wa_msg'], t['f_wa'], WGL)
 
-def footer():
-    return footer_gen(
-      brand(), 'Software profesional de cata para vino, AOVE y espirituosos. Probado en concursos internacionales.',
-      '¿Montamos tu<br>próxima cata?', 'Empieza aquí',
-      [('btn-p', '/contacto/', 'Solicitar información &rarr;')],
-      [('Sectores', [(u, ic, n) for n, c, ic, u, d in SECTORES]),
-       ('Casos de uso', [(u, ic, n) for n, ic, u, d in CASOS]
-                       + [('/precios/', 'euro', 'Lo que hacemos')])],
-      'Contacto',
-      [('mailto:'+MAIL, 'mail', MAIL), ('tel:'+TELR, 'tel', TEL),
-       ('https://wa.me/'+WA, 'wa', 'WhatsApp', True), ('/contacto/', 'pin', 'Sevilla, España')],
-      [('/aviso-legal.html', 'Aviso legal'), ('/privacidad.html', 'Privacidad'), ('/cookies.html', 'Cookies')],
-      WAM, 'Escríbenos por WhatsApp')
 
-def page(url, title, desc, body, jsonld=None, img='/img/og.jpg'):
+def page(url, title, desc, body, jsonld=None, img='/img/og.jpg', lang='es', robots=None, og_type='website'):
     ld = ('<script type="application/ld+json">%s</script>' % json.dumps(jsonld, ensure_ascii=False)) if jsonld else ''
     alt = hreflang(url)
-    return ('<!DOCTYPE html>\n<html lang="es"><head>\n'
+    rb = '<meta name="robots" content="%s">\n' % robots if robots else ''
+    return ('<!DOCTYPE html>\n<html lang="%s"><head>\n'
      '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-     '<title>%s</title>\n<meta name="description" content="%s">\n'
+     '<title>%s</title>\n<meta name="description" content="%s">\n%s'
      '<link rel="canonical" href="%s%s">\n'
      '%s'
      '<link rel="icon" href="data:image/svg+xml;base64,%s">\n'
-     '<meta name="theme-color" content="#14141A">\n'
-     '<meta property="og:type" content="website"><meta property="og:url" content="%s%s">\n'
-     '<meta property="og:site_name" content="Cataris"><meta property="og:locale" content="es_ES">\n'
+     '<meta name="theme-color" content="#221012">\n'
+     '<meta property="og:type" content="%s"><meta property="og:url" content="%s%s">\n'
+     '<meta property="og:site_name" content="Cataris"><meta property="og:locale" content="%s">\n'
      '<meta property="og:title" content="%s"><meta property="og:description" content="%s">\n'
-     '<meta property="og:image" content="%s%s">\n'
+     '<meta property="og:image" content="%s%s"><meta property="og:image:width" content="1200">'
+     '<meta property="og:image:height" content="630">\n'
      '<meta name="twitter:card" content="summary_large_image">\n'
      '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
      '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-     '<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600&family=Cinzel:wght@600&display=swap" rel="stylesheet">\n'
+     '<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Cinzel:wght@600&display=swap" rel="stylesheet">\n'
      '<link rel="stylesheet" href="/css/cataris.css">\n'
      '%s\n'
      '<!-- Analítica · pon tu ID de GA4 y quita los comentarios\n'
@@ -152,7 +233,8 @@ def page(url, title, desc, body, jsonld=None, img='/img/og.jpg'):
      '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}\n'
      'gtag("js",new Date());gtag("config","G-XXXXXXXXXX");</script>\n-->\n'
      '</head><body>\n'
-     '<a class="skip" href="#main">Saltar al contenido</a>\n'
+     '<a class="skip" href="#main">%s</a>\n'
      '%s\n<main id="main">\n%s\n</main>\n%s\n'
      '<script src="/js/cataris.js" defer></script>\n</body></html>\n'
-     ) % (title, desc, D, url, alt, FAV, D, url, title, desc, D, img, ld, nav(url), body, footer())
+     ) % (lang, title, desc, rb, D, url, alt, FAV, og_type, D, url, L[lang]['locale'], title, desc, D, img, ld,
+          L[lang]['skip'], nav(url, lang), body, footer(lang))

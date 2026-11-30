@@ -42,25 +42,41 @@ I['monitor'] = _ic('<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="
 I['camara']  = _ic('<path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.2" r="3.4"/>')
 
 # ───────────────────────── estructura ─────────────────────────
-SECTORES = [
- ('Concursos de cata','vino','trofeo','/concursos-de-cata/','Organizacion de certamenes de cata.'),
- ('Escuelas de cata','aove','birrete','/escuelas-de-cata/','Escuelas, formadores y cursos.'),
- ('Bodegas y productores','esp','bodega','/bodegas/','Registro interno y seleccion de muestras.'),
- ('Almazaras y paneles','cerv','oliva','/aove/','Paneles y concursos de aceite de oliva virgen extra.')]
+# (nombre, icono, url, descripción) · alimentan el menú y el pie
+SOLUC = [
+ ('Concursos de cata', 'trofeo', '/concursos-de-cata/', 'Certámenes y concursos con jurado.'),
+ ('Escuelas de cata', 'birrete', '/escuelas-de-cata/', 'Cursos, formadores y alumnos.'),
+ ('Bodegas y productores', 'bodega', '/bodegas/', 'Catas internas y selección de partidas.'),
+ ('Cata de AOVE', 'oliva', '/software-cata-aove/', 'Almazaras, paneles y concursos de aceite.'),
+ ('Catas privadas · Cataris Party', 'privado', '/catas-privadas/', 'Catas dirigidas y eventos participativos.'),
+]
+PRODUCTOS = [
+ ('App para cata de vinos', 'copa', '/app-para-cata-de-vinos/', 'Puntuar y anotar vinos desde el móvil.'),
+ ('Cata de espirituosos', 'botella', '/software-cata-espirituosos/', 'Destilados, licores y concursos.'),
+ ('Cataris Suite 360', 'diamante', '/cataris-suite-360/', 'Sistema presencial para certámenes.'),
+]
 
-CASOS = [
- ('Catas privadas','privado','/catas-privadas/','Catadores y formadores que hacen catas dirigidas.'),
- ('Suite 360','diamante','/cataris-suite-360/','Sistema presencial a medida para certamenes.'),
- ('Servicios','llave','/servicios-concursos-de-cata/','Inscripciones, muestras, fotografía, cartelería y resultados.')]
-
-PAGS = ['/', '/concursos-de-cata/', '/escuelas-de-cata/', '/bodegas/', '/aove/',
-        '/catas-privadas/', '/cataris-suite-360/', '/servicios-concursos-de-cata/', '/pagina-web-para-concursos-de-cata/', '/contacto/',
-        '/cata-de-vinos/', '/cata-de-aceite/', '/cata-de-espirituosos/',
-        '/precios/', '/demo/', '/en/', '/pt/', '/pt/concursos-de-vinhos/',
+PAGS = ['/', '/concursos-de-cata/', '/escuelas-de-cata/', '/bodegas/', '/software-cata-aove/',
+        '/catas-privadas/', '/app-para-cata-de-vinos/', '/software-cata-espirituosos/',
+        '/cataris-suite-360/', '/servicios-concursos-de-cata/', '/pagina-web-para-concursos-de-cata/',
+        '/recursos/', '/recursos/como-organizar-concurso-cata-vinos/',
+        '/recursos/ficha-cata-vinos-criterios-puntuaciones/',
+        '/recursos/como-organizar-cata-vinos-participativa/',
+        '/precios/', '/contacto/', '/demo/', '/en/', '/pt/', '/pt/concursos-de-vinhos/',
         '/pt/escolas-de-prova/', '/pt/precos/']
 
+# URL antigua → nueva. Se sirven con 301 en .htaccess y con una página de
+# redirección para los alojamientos que no leen .htaccess.
+REDIRIGE = {
+ '/servicios/': '/servicios-concursos-de-cata/',
+ '/aove/': '/software-cata-aove/',
+ '/cata-de-aceite/': '/software-cata-aove/',
+ '/cata-de-vinos/': '/app-para-cata-de-vinos/',
+ '/cata-de-espirituosos/': '/software-cata-espirituosos/',
+}
+
 # Equivalencias reales entre idiomas. Solo se declara hreflang donde la página
-# existe de verdad en el otro idioma: anunciar equivalencias falsas no sirve de nada.
+# existe de verdad en el otro idioma.
 _HOME = {'es-ES': '/', 'en': '/en/', 'pt-PT': '/pt/'}
 ALT = {
  '/': _HOME, '/en/': _HOME, '/pt/': _HOME,
@@ -80,93 +96,6 @@ def hreflang(url):
                   for k, v in m.items())
     return out + '<link rel="alternate" hreflang="x-default" href="%s%s">\n' % (D, m['es-ES'])
 
-
-# ─────────────────────────── LAS TRES SOLUCIONES ───────────────────────────
-# Fuente única. Ninguna característica debe aparecer en la web sin la solución
-# a la que pertenece: lo que solo hace el Premium no puede leerse como si lo
-# hiciera el producto simple.
-
-SOLUCIONES = [
- {
-  'id': 'cataris', 'nombre': 'Cataris Basic', 'eslogan': 'Simple y rápido',
-  'para': 'Escuelas de cata, catas privadas en bodegas y organismos, concursos pequeños y paneles.',
-  'resumen': 'Creas la sesión tú mismo en dos minutos, los catadores puntúan con su móvil y al cerrar '
-             'tienes los resultados. Nada más, y nada menos.',
-  'precio': 'Desde 149 € por concurso', 'precio_nota': 'Gratis hasta 10 muestras',
-  'incluye': [
-    'Creas la sesión tú, sin hablar con nadie',
-    'Fichas preparadas para vino, aceite y espirituosos',
-    'Códigos ciegos automáticos y etiquetas en PDF',
-    'Los catadores entran por enlace o QR, sin instalar ni registrarse',
-    'Puntuación, clasificación y medallas según los umbrales que pongas',
-    'Comparativa de cada catador con la media del grupo',
-    'Exportación en PDF y en hoja de cálculo',
-  ],
-  'no_incluye': ['Mesas y tandas', 'Ficha a medida de un reglamento', 'Marca blanca',
-                 'Funcionamiento sin internet'],
-  'cta': ('Ver precios', '/precios/'),
-  'foto': 'Aula de una escuela de cata: alumnos con copas de vino y el móvil en la mano. Luz natural lateral, plano medio.',
- },
- {
-  'id': 'pro', 'nombre': 'Cataris Pro', 'eslogan': 'A medida de tu reglamento',
-  'para': 'Concursos con bases propias, consejos reguladores y asociaciones que necesitan mesas y jurado.',
-  'resumen': 'La ficha se construye según tu reglamento y el concurso se organiza en mesas y tandas, '
-             'con presidente de mesa y panel de dirección en directo.',
-  'precio': 'Presupuesto', 'precio_nota': 'Según el reglamento y el número de mesas',
-  'incluye': [
-    'Todo lo de Cataris Basic',
-    'Ficha a medida de las bases del concurso',
-    'Mesas, tandas y presidente de mesa',
-    'Incidencias: recatar, posponer o anular una muestra',
-    'Panel de dirección con el avance de cada mesa en tiempo real',
-    'Marca blanca: tu nombre, tu logotipo y tus colores',
-    'Trazabilidad de cada puntuación con su catador, su mesa y su hora',
-  ],
-  'no_incluye': ['Equipamiento', 'Servidor local en sala', 'Nuestra presencia en el concurso'],
-  'cta': ('Pedir presupuesto', '/#contacto'),
-  'foto': 'Mesa de jurado de un concurso: presidente de mesa revisando una tablet, copas alineadas con su código ciego.',
- },
- {
-  'id': 'premium', 'nombre': 'Cataris Suite 360', 'eslogan': 'El concurso entero, con nosotros dentro',
-  'para': 'Certámenes de varias jornadas, con inscripciones, equipamiento y sede sin cobertura.',
-  'resumen': 'La solución completa para un certamen: desde las inscripciones hasta la entrega de premios, '
-             'con equipamiento y con nosotros en la sala durante las jornadas.',
-  'precio': 'Presupuesto', 'precio_nota': 'Según jornadas, sede y alcance',
-  'incluye': [
-    'Todo lo de Cataris Pro',
-    'Web de inscripciones y gestión de muestras recibidas',
-    'Servidor local en sala: funciona sin internet',
-    'Tablets y equipamiento de red',
-    'Nuestra presencia durante las jornadas',
-    'Difusión en redes sociales y fotografía del certamen',
-    'Análisis sensorial, gráficos e informe por muestra para el productor',
-  ],
-  'no_incluye': [],
-  'cta': ('Hablemos', '/#contacto'),
-  'foto': 'Sala de un certamen con varias mesas, tablets y personal técnico. Plano general, luz cálida, gente trabajando.',
-  'nota': 'Disponible en España y Portugal.',
- },
-]
-
-def sol(sid):
-    return next(s for s in SOLUCIONES if s['id'] == sid)
-
-# Lo único que es cierto en las tres. Si una frase no cabe aquí, lleva apellido.
-COMUN = [
- ('doc',    'La ficha que necesites',
-            'Fichas preparadas para vino, aceite y espirituosos, adaptables a las fichas oficiales '
-            'internacionales o a la vuestra.'),
- ('escudo', 'Cata a ciegas',
-            'Códigos de muestra generados automáticamente y etiquetas en PDF listas para pegar.'),
- ('movil',  'Sin instalar nada',
-            'El catador abre un enlace o escanea un QR desde su móvil. Ni cuenta, ni contraseña, ni app.'),
- ('calc',   'Las cuentas, hechas',
-            'Criterios ponderados, puntuación total y media por muestra, sin hojas de cálculo.'),
- ('medalla','Clasificación y medallas',
-            'Con los umbrales que fije cada organización, y con límite de premiados si hace falta.'),
- ('desc',   'Resultados exportables',
-            'Clasificaciones y fichas individuales en PDF y en hoja de cálculo.'),
-]
 
 # ───────────────────────── logotipo horizontal ─────────────────────────
 # Copa con racimo + CATARIS en Cinzel + descriptor justificado al mismo ancho.
@@ -188,7 +117,7 @@ def logo(desc):
 
 # ───────────────────────── favicon ─────────────────────────
 # Copa sola (sin racimo: a 16 px es ruido) en blanco sobre disco granate.
-# Sustituye al FAV de _a.json; lo usan layout, p_en, p_pt y p_demo.
+# Sustituye al FAV de _a.json; lo usan layout y p_demo.
 import base64 as _b64
 FAV = _b64.b64encode((
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">'

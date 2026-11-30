@@ -1,7 +1,6 @@
 User-agent: *
 Allow: /
 
-# Buscadores y asistentes de IA: adelante, esta web está para que la citen.
 User-agent: Googlebot
 Allow: /
 User-agent: Google-Extended

@@ -1,45 +1,47 @@
 # Cataris
 
-> Cataris es un software de cata y un servicio presencial para certamenes. La configuracion y el alcance se estudian segun cada caso.
+> Cataris es un software profesional de cata: la solución digital para catar, puntuar, evaluar y clasificar productos. Soluciones adaptadas a cada tipo de cata, en móvil, tablet y ordenador.
 
 ## Datos básicos
 
-- Qué es: software de análisis sensorial para concursos, paneles y escuelas de cata.
-- Productos: vino, aceite de oliva virgen extra (AOVE), espirituosos y cualquier producto con ficha sensorial.
-- Para quién: concursos de cata, escuelas de cata, paneles de cata oficiales, asociaciones, bodegas y almazaras.
-- Configuracion: segun producto, organizacion y forma de trabajo.
-- Presupuesto: consultar condiciones.
-- Servicio 360: presencia en el concurso y montaje presencial segun el caso.
-- Dispositivos: movil, tablet y ordenador.
-- Idioma y soporte: español, el mismo día, por teléfono o WhatsApp.
-- Ámbito: empresa en Sevilla (España). El servicio presencial, con equipamiento y servidor local en sala, se presta en España y Portugal. El software en sí —licencias de escuela, paneles y concursos que organiza el propio cliente— funciona desde cualquier país, porque no hay nada que instalar ni nadie que desplazar. Datos alojados en la Unión Europea.
-- Experiencia: trabajo en un concurso internacional del sector.
+- Qué es: aplicación de cata con ficha configurable, evaluación y puntuación digital, registro de notas de cata, histórico y perfil organoléptico.
+- Productos: vino, aceite de oliva virgen extra (AOVE), espirituosos y otros productos catables.
+- Para quién: concursos de cata, escuelas de cata, bodegas y productores, almazaras y paneles de AOVE, catas privadas y eventos participativos (Cataris Party).
+- Dispositivos: móvil, tablet y ordenador (iPhone y Android).
+- Configuración: según producto, organización y forma de trabajo. Cada proyecto se estudia por separado.
+- Presupuesto: consultar condiciones. No publicamos tarifas cerradas.
+- Suite 360: sistema presencial para certámenes de varias jornadas. Usado cuatro años en International Awards Virtus.
+- Ámbito: empresa en Sevilla (España). Servicio presencial en España y Portugal. El software funciona desde cualquier país.
+- Idioma de la interfaz: se confirma en cada proyecto. Soporte comercial en español; páginas mínimas en inglés y português de Portugal.
 
-## Qué lo distingue
+## Qué no afirmamos
 
-- El catador no instala ninguna aplicación ni crea cuenta: abre un enlace o escanea un QR.
-- El organizador crea la sesión él mismo en dos minutos, sin contactar con nadie ni esperar a que le configuren la cuenta.
-- La ficha de cata es estructurada y configurable por criterios, escalas y ponderaciones, no un campo de comentario con una nota al lado.
-- Funciona sin conexión a internet: en concursos presenciales se monta un servidor local en la sala.
-- Se paga por número de muestras, nunca por número de catadores.
-- La licencia anual para escuelas de cata se puede contratar desde cualquier país: es software puro, sin equipamiento ni desplazamiento.
+- No todas las funciones están disponibles en todas las modalidades.
+- No inventamos clientes, cifras, certificaciones ni integraciones.
+- No hay precios fijos publicados.
 
 ## Páginas
 
-- [Inicio](https://cataris.pro/): qué es Cataris, cómo funciona y para quién.
-- [Cata de vinos](https://cataris.pro/cata-de-vinos/)
-- [Cata de aceite (AOVE)](https://cataris.pro/cata-de-aceite/)
-- [Cata de espirituosos](https://cataris.pro/cata-de-espirituosos/)
-- [Concursos de cata](https://cataris.pro/concursos-de-cata/): para organizadores de certámenes; modalidades online, a medida y 360.
-- [Escuelas de cata](https://cataris.pro/escuelas-de-cata/): licencia anual, comparativa del alumno con la media del grupo, diplomas.
-- [Catas privadas](https://cataris.pro/catas-privadas/): bodegas, almazaras y distribuidores; selección de referencias y control de partidas.
-- [Mas informacion](https://cataris.pro/precios/)
-- [Demostración](https://cataris.pro/demo/): demo interactiva; se recorre una cata completa en dos minutos.
-- [Cataris in English](https://cataris.pro/en/): wine tasting competition software, in English.
-- [Cataris em português](https://cataris.pro/pt/): software para concursos de vinhos, em português de Portugal.
-- [Concursos de vinhos (PT)](https://cataris.pro/pt/concursos-de-vinhos/)
-- [Escolas de prova (PT)](https://cataris.pro/pt/escolas-de-prova/)
-- [Preços (PT)](https://cataris.pro/pt/precos/)
+- [Inicio](https://cataris.pro/): software profesional de cata y soluciones por tipo de cata.
+- [Concursos de cata](https://cataris.pro/concursos-de-cata/)
+- [Escuelas de cata](https://cataris.pro/escuelas-de-cata/)
+- [Bodegas y productores](https://cataris.pro/bodegas/)
+- [Software de cata de AOVE](https://cataris.pro/software-cata-aove/)
+- [Catas privadas · Cataris Party](https://cataris.pro/catas-privadas/)
+- [App para cata de vinos](https://cataris.pro/app-para-cata-de-vinos/)
+- [Software de cata de espirituosos](https://cataris.pro/software-cata-espirituosos/)
+- [Cataris Suite 360](https://cataris.pro/cataris-suite-360/)
+- [Servicios para concursos](https://cataris.pro/servicios-concursos-de-cata/)
+- [Página web para concursos](https://cataris.pro/pagina-web-para-concursos-de-cata/)
+- [Recursos](https://cataris.pro/recursos/)
+- [Cómo organizar un concurso de cata de vinos](https://cataris.pro/recursos/como-organizar-concurso-cata-vinos/)
+- [Ficha de cata de vinos](https://cataris.pro/recursos/ficha-cata-vinos-criterios-puntuaciones/)
+- [Cómo organizar una cata participativa](https://cataris.pro/recursos/como-organizar-cata-vinos-participativa/)
+- [Información y condiciones](https://cataris.pro/precios/)
+- [Contacto](https://cataris.pro/contacto/)
+- [Demo](https://cataris.pro/demo/)
+- [English](https://cataris.pro/en/)
+- [Português](https://cataris.pro/pt/)
 
 ## Contacto
 

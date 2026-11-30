@@ -1,333 +1,460 @@
 # -*- coding: utf-8 -*-
-from layout import page, contacto, foto, banda_foto
-from base import D, I
+"""Páginas comerciales en español: portada, soluciones, productos, servicios y condiciones.
+   Regla de contenido: solo se afirma lo que existe hoy (ficha configurable en móvil, tablet
+   y ordenador; registro, notas, histórico y perfil organoléptico; Suite 360 en Virtus).
+   El resto se presenta como algo que «se puede plantear» o «se estudia» con el cliente."""
+from layout import page, contacto
+from bloques import (cab, intro, destacado, fcard, lista, pasos, banda, faq, ld_faq,
+                     relacionados, og, ph, ENL)
 import geo
 
-
-# ───────────── bloques con el estilo de servicios ─────────────
-
-def _crumbs(items):
-    out = ['<a href="/">Inicio</a>']
-    for n, u in items:
-        out.append('<a href="%s">%s</a>' % (u, n) if u else n)
-    return '<p class="crumb">%s</p>' % ' &rsaquo; '.join(out)
-
-
-def _cab(crumbs, eyebrow, h1, lead, cta=('/contacto/', 'Solicitar información'), ph=None, img=None):
-    """Cabecera oscura. Con ph, foto a la derecha."""
-    tx = ('%s<p class="eyebrow">%s</p><h1>%s</h1><p class="lead">%s</p>'
-          '<div class="hero-cta"><a class="btn btn-p" href="%s">%s &rarr;</a></div>'
-          % (_crumbs(crumbs) if crumbs is not None else '', eyebrow, h1, lead, cta[0], cta[1]))
-    if ph:
-        return ('<section class="fijo dark srv-hero"><div class="wrap wc-hero-g"><div>%s</div>'
-                '<div class="wc-hero-ph">%s</div></div></section>' % (tx, foto(ph, img)))
-    return '<section class="fijo dark srv-hero"><div class="wrap">%s</div></section>' % tx
-
-
-def _intro(eyebrow, h2, parrafos):
-    return ('<section class="fijo srv-intro"><div class="wrap srv-intro-g">'
-            '<div><p class="eyebrow">%s</p><h2>%s</h2></div><div>%s</div></div></section>'
-            % (eyebrow, h2, ''.join('<p class="lead">%s</p>' % p for p in parrafos)))
-
-
-def _destacado(eyebrow, h2, items, link=None):
-    """items: [(negrita, texto)]"""
-    lis = ''.join('<li><b>%s</b> %s</li>' % it for it in items)
-    a = '<a class="srv-go" href="%s">%s &rarr;</a>' % link if link else ''
-    return ('<section class="fijo srv-indep-sec"><div class="wrap"><div class="srv-indep">'
-            '<div class="srv-indep-h"><p class="eyebrow">%s</p><h2>%s</h2>%s</div>'
-            '<ul>%s</ul></div></div></section>' % (eyebrow, h2, a, lis))
-
-
-def _fcard(ic, titulo, texto, ph, link=('/contacto/', 'Solicitar información'), img=None, cid=None):
-    return ('<article class="srv-card"%s><div class="srv-ph">%s<div class="srv-ic">%s</div></div>'
-            '<div class="srv-bd"><h3>%s</h3><p>%s</p><a class="srv-go" href="%s">%s &rarr;</a></div></article>'
-            % (' id="%s"' % cid if cid else '', foto(ph, img), I[ic], titulo, texto, link[0], link[1]))
-
-
-def _lista(eyebrow, h2, lead, cards):
-    return ('<section class="fijo srv-list"><div class="wrap">'
-            '<div class="srv-list-h"><p class="eyebrow">%s</p><h2>%s</h2><p class="lead">%s</p></div>'
-            '<div class="srv-grid">%s</div></div></section>' % (eyebrow, h2, lead, ''.join(cards)))
-
-
-def _pasos(eyebrow, h2, pasos):
-    return ('<section class="fijo dark srv-steps"><div class="wrap"><p class="eyebrow">%s</p><h2>%s</h2>'
-            '<div class="pasos">%s</div></div></section>'
-            % (eyebrow, h2, ''.join('<div class="paso"><div class="n">%d</div><h3>%s</h3><p>%s</p></div>'
-                                    % (i + 1, t, p) for i, (t, p) in enumerate(pasos))))
-
-
-PASOS_CASO = [
-    ('Nos cuentas tu cata', 'Qué catáis, cuántas muestras, cuánta gente y con qué frecuencia.'),
-    ('Vemos qué encaja', 'Revisamos tu caso con la base de software que ya existe.'),
-    ('Te enviamos la propuesta', 'Más información y condiciones según lo que necesites.'),
-]
+SERVICIOS_URL = '/servicios-concursos-de-cata/'
+WEB_URL = '/pagina-web-para-concursos-de-cata/'
 
 YA_EXISTE = [
-    ('En cualquier dispositivo.', 'La ficha funciona en móvil, tablet y ordenador, iPhone y Android.'),
+    ('En cualquier dispositivo.', 'La ficha funciona en móvil, tablet y ordenador, en iPhone y Android.'),
     ('Ficha configurable.', 'Criterios, escalas y ponderaciones según tu forma de catar.'),
     ('Registro e histórico.', 'Notas de cata, histórico y perfil organoléptico de cada muestra.'),
 ]
 
 
+# ───────────── plantilla de solución / producto ─────────────
+
+def _solucion(d):
+    """d: url, nombre, eyebrow, h1, title, desc, lead, img, intro (h2, [p]), benef (h2, lead, [(ic,t,tx)]),
+       uso (h2, [(t,p)]), banda (titular, img) o None, faq [(q,a)], rel [claves], cierre (h2, lead),
+       arriba/abajo: html extra antes de beneficios / después de la banda."""
+    body = (
+        cab([(d['nombre'], None)], d['eyebrow'], d['h1'], d['lead'],
+            ('#contacto', d.get('cta', 'Solicitar información')), d['img'])
+        + intro(d.get('intro_eb', 'El punto de partida'), d['intro'][0], d['intro'][1])
+        + d.get('arriba', '')
+        + lista('Beneficios', d['benef'][0], d['benef'][1], [fcard(*b) for b in d['benef'][2]])
+        + pasos('Cómo utilizar CATARIS', d['uso'][0], d['uso'][1])
+        + (banda(d['banda'][0], d['banda'][1], d['nombre']) if d.get('banda') else '')
+        + d.get('abajo', '')
+        + faq(d['faq'], 'Preguntas sobre %s' % d['faq_tema'])
+        + relacionados(d['rel'])
+        + contacto(d['cierre'][0], d['cierre'][1])
+    )
+    migas = [('Inicio', '/'), (d['nombre'], d['url'])]
+    ld = geo.grafo(geo.org(), geo.sw(), geo.web(d['url'], d['h1'], d['desc'], migas),
+                   geo.service(d['h1'], d['desc'], d['url']), ld_faq(d['faq']))
+    return page(d['url'], d['title'], d['desc'], body, ld, og(d['img']))
+
+
+# ───────────── portada ─────────────
+
 def home():
-    sectores = [
-        _fcard('trofeo', 'Concursos de cata',
-               'Cata a ciegas con códigos, jurado sin papel y resultados ordenados al terminar la jornada.',
-               'Mesa de jurado catando en un concurso', ('/concursos-de-cata/', 'Ver concursos')),
-        _fcard('birrete', 'Escuelas de cata',
-               'Que cada alumno tenga registro de lo que cata y que la clase deje algo escrito.',
-               'Alumnos catando en un aula de formación', ('/escuelas-de-cata/', 'Ver escuelas')),
-        _fcard('bodega', 'Bodegas y productores',
-               'Registro interno de lo catado, comparación de partidas y añadas y decisiones con rastro.',
-               'Enólogo catando muestras de depósito en bodega', ('/bodegas/', 'Ver bodegas')),
-        _fcard('oliva', 'Almazaras y paneles de aceite',
-               'Atributos, defectos e histórico de campaña en un solo sitio.',
-               'Panel de cata de aceite con copas azules', ('/aove/', 'Ver AOVE')),
-        _fcard('privado', 'Catas privadas y dirigidas',
-               'Que quien asiste a la cata se lleve una ficha real a casa.',
-               'Cata dirigida con un grupo pequeño', ('/catas-privadas/', 'Ver catas privadas')),
-        _fcard('llave', 'Servicios para concursos',
-               'Inscripciones, gestión de muestras, fotografía, cartelería y web del certamen.',
-               'Organización preparando las muestras del concurso', (SERVICIOS_URL, 'Ver servicios')),
+    soluciones = [
+        fcard('trofeo', 'Concursos de cata',
+              'Evaluación y puntuación digital del jurado, con la ficha que marquen vuestras bases.',
+              ('/concursos-de-cata/', 'Software para concursos'), 'concursos'),
+        fcard('birrete', 'Escuelas y cursos de cata',
+              'Cada alumno registra sus notas de cata desde el móvil y conserva su histórico.',
+              ('/escuelas-de-cata/', 'Ver escuelas'), 'escuelas'),
+        fcard('bodega', 'Bodegas y productores',
+              'Registro de catas internas, comparación de partidas y añadas, y el porqué de cada decisión.',
+              ('/bodegas/', 'Ver bodegas'), 'bodegas'),
+        fcard('oliva', 'Cata de AOVE',
+              'Atributos, defectos e histórico de campaña para almazaras y paneles de aceite.',
+              ('/software-cata-aove/', 'Software de cata de AOVE'), 'aove'),
+        fcard('privado', 'Catas privadas · Cataris Party',
+              'Catas dirigidas y eventos en los que cada invitado valora desde su móvil.',
+              ('/catas-privadas/', 'Ver catas privadas'), 'party'),
+        fcard('copa', 'App para cata de vinos',
+              'Puntúa, anota y guarda cada vino que catas, con la ficha que elijas.',
+              ('/app-para-cata-de-vinos/', 'Ver la app'), 'app'),
+    ]
+    mas = [
+        fcard('botella', 'Cata de espirituosos', 'Fichas por categoría para destilados y licores.',
+              ('/software-cata-espirituosos/', 'Ver espirituosos')),
+        fcard('diamante', 'Cataris Suite 360', 'El sistema presencial para certámenes de varias jornadas.',
+              ('/cataris-suite-360/', 'Ver Suite 360')),
+        fcard('llave', 'Servicios para concursos', 'Inscripciones, muestras, fotografía, cartelería y web.',
+              (SERVICIOS_URL, 'Ver servicios')),
     ]
     virtus = (
         '<section id="virtus" class="fijo caso-sec"><div class="caso">'
-        '<div class="ph" style="background-image:url(\'/img/hero.webp\')"><div class="tx">'
-        '<p class="eyebrow">De dónde sale esto</p><h2 class="caso-title">International Awards Virtus</h2>'
-        '<p>Cataris nace del trabajo dentro de un concurso internacional. '
-        'De ahí sale la parte presencial y la manera de plantear el software.</p>'
+        '<div class="ph">%s<div class="tx">'
+        '<p class="eyebrow">De dónde sale CATARIS</p><h2 class="caso-title">International Awards Virtus</h2>'
+        '<p>CATARIS nace del trabajo dentro de un concurso internacional. Cataris Suite 360 se usó '
+        'durante cuatro años en International Awards Virtus, y de ahí sale la manera de plantear el software.</p>'
         '</div></div>'
         '<div class="rt"><h3>Lo que se resolvió allí</h3><ul class="chk">'
         '<li>Gestión de muestras y puntuaciones durante el certamen</li>'
         '<li>Registro de la cata dentro de la propia jornada</li>'
         '<li>Montaje técnico adaptado a la sede</li>'
         '<li>Acompañamiento presencial cuando hace falta estar allí</li></ul></div></div></section>'
-    )
+    ) % ph('copas')
     body = (
-        _cab(None, 'Software de cata · Sevilla', 'Software de cata y sistema presencial para certámenes',
-             'Cataris nace del trabajo en catas y concursos. Hoy mostramos una base de software de cata '
-             'y un servicio presencial que se estudia caso por caso.',
-             ph='Jurado puntuando desde la tablet durante una cata')
-        + _intro('Lo que enseñamos ahora', 'Una aplicación de cata que se adapta a tu forma de catar',
-                 ['Mostramos una base de software de cata con criterios y escalas configurables, registro '
-                  'de muestras, histórico de catas, notas y perfil organoléptico.',
-                  'No todas las catas piden lo mismo. Cuéntanos la tuya y vemos juntos qué encaja y qué '
-                  'habría que estudiar.'])
-        + _destacado('Lo que ya existe', 'Una sola app de cata, en cualquier dispositivo', YA_EXISTE,
-                     ('/contacto/', 'Solicitar información'))
-        + _lista('Para quién puede servir', 'No todas las catas se parecen',
-                 'Un concurso, una clase y el control interno de una bodega no tienen nada que ver. '
-                 'Estas son las situaciones que conocemos.', sectores)
-        + banda_foto('Cuando hay que estar allí, estamos',
-                     'Sala de un certamen con las tablets del jurado preparadas', eyebrow='Cataris Suite 360')
-        + _intro('El sistema presencial', 'Cataris Suite 360 para certámenes de varias jornadas',
-                 ['Para un certamen de varias jornadas montamos el sistema completo en sala: equipamiento, '
-                  'red propia y presencia técnica durante los días de cata.',
-                  'No es un producto de catálogo. Se plantea según reglamento, sede y necesidades, y se '
-                  'presupuesta a medida. <a class="srv-go" href="/cataris-suite-360/">Ver Suite 360 &rarr;</a>'])
+        cab(None, 'CATARIS · Software profesional de cata', 'Software profesional de cata',
+            'La solución digital para catar, puntuar, evaluar y clasificar productos. Soluciones '
+            'adaptadas a cada tipo de cata, desde una experiencia privada hasta un concurso profesional.',
+            ('#contacto', 'Cuéntanos qué tipo de cata quieres organizar'), 'hero')
+        + intro('Qué es CATARIS', 'Una aplicación de cata, muchas formas de catar',
+                ['Vino, aceite de oliva virgen extra, espirituosos u otros productos. Un concurso con '
+                 'jurado, una clase, la cata interna de una bodega o un evento con amigos. CATARIS se '
+                 'adapta a cada modalidad con proyectos personalizados según lo que necesita quien organiza.',
+                 'Por eso empezamos siempre por entender tu cata: qué se valora, quién participa y qué '
+                 'tiene que quedar registrado al terminar.'])
+        + destacado('Lo que ya existe', 'Aplicación de cata para móvil, tablet y ordenador', YA_EXISTE,
+                    ('/app-para-cata-de-vinos/', 'Cómo funciona la app'))
+        + lista('Soluciones', 'Soluciones adaptadas a cada tipo de cata',
+                'Un concurso, una clase y el control interno de una bodega no se parecen. Cada solución '
+                'parte de la misma aplicación y se configura para su caso.', soluciones, 'soluciones')
+        + lista('Además', 'Más productos y servicios', '', mas)
+        + pasos('Cómo trabajamos', 'De tu idea a la cata, en tres pasos', [
+            ('Nos cuentas tu cata', 'Tipo de cata, producto, número aproximado de participantes y fechas.'),
+            ('Diseñamos la solución', 'Ficha, formato y alcance adaptados a tu proyecto.'),
+            ('Catáis con CATARIS', 'Evaluación y puntuación digital desde cualquier dispositivo, con registro de notas de cata.'),
+        ], 'como-funciona')
+        + banda('Cuando hay que estar en la sala, estamos', 'sala', 'Cataris Suite 360')
         + virtus
-        + _pasos('Cómo empezamos', 'De tu consulta a la propuesta', PASOS_CASO)
-        + contacto('Cuéntanos qué catas',
-                   'No hace falta que sepas lo que necesitas. Dinos qué vais a catar, cuánta gente sois y con '
-                   'qué frecuencia, y te decimos si encaja.')
+        + relacionados(['art-concurso', 'art-ficha', 'art-party'], 'Guías prácticas sobre cata', 'Recursos')
+        + contacto('Cuéntanos qué tipo de cata quieres organizar',
+                   'No hace falta que sepas lo que necesitas. Dinos qué vais a catar, cuánta gente participa '
+                   'y con qué frecuencia, y te proponemos cómo plantearlo.')
     )
-    return page('/', 'Cataris | Software de cata', 'Software de cata y sistema presencial para certámenes.',
-                body, geo.grafo(geo.org(), geo.sw()))
+    desc = ('Software profesional de cata: la solución digital para catar, puntuar, evaluar y clasificar '
+            'productos. Para concursos, escuelas, bodegas, AOVE y catas privadas.')
+    return page('/', 'CATARIS | Software profesional de cata', desc, body,
+                geo.grafo(geo.org(), geo.sw(), geo.web('/', 'Software profesional de cata', desc)), og('hero'))
 
 
-def _interior(url, nombre, eyebrow, h1, lead, ph_hero, intro_h2, intro, cards_h2, cards, banda,
-              cierre, extra=''):
-    """cards: [(icono, título, texto, foto[, enlace])] · banda: (titular, foto)"""
-    tarjetas = [_fcard(*c) for c in cards]
-    body = (
-        _cab([(nombre, None)], eyebrow, h1, lead, ph=ph_hero)
-        + _intro('Lo que suele pasar', intro_h2, intro)
-        + _destacado('Lo que ya existe', 'La base de la aplicación de cata', YA_EXISTE)
-        + _lista('Lo que se puede plantear', cards_h2,
-                 'Cada caso se estudia por separado. Esto es lo que se puede plantear contigo.', tarjetas)
-        + banda_foto(banda[0], banda[1], eyebrow=nombre)
-        + extra
-        + _pasos('Cómo empezamos', 'De tu consulta a la propuesta', PASOS_CASO)
-        + contacto(cierre, 'Cuéntanos tu caso y te enviamos más información y condiciones.')
-    )
-    ld = geo.grafo(geo.org(), geo.sw(), geo.web(url, h1, lead, [('Inicio', '/'), (nombre, url)]))
-    return page(url, h1 + ' | Cataris', lead, body, ld)
-
+# ───────────── soluciones ─────────────
 
 def concursos():
-    extra = _destacado('Además del software', 'Servicios para concursos de cata', [
-        ('Web e inscripciones.', 'La página del certamen y la recogida de muestras inscritas.'),
-        ('Fotografía y cartelería.', 'Jornadas, jurado, diplomas y etiquetas de medalla.'),
-        ('Por separado.', 'Cada servicio se solicita de forma independiente.'),
-    ], (SERVICIOS_URL, 'Ver servicios para concursos'))
-    return _interior(
-        '/concursos-de-cata/', 'Concursos de cata', 'Concursos', 'Software para concursos de cata',
-        'Un concurso no falla por la cata: falla en lo de después. Te ayudamos a plantear la parte '
-        'digital de tu certamen.',
-        'Jurado de un concurso puntuando muestras a ciegas',
-        'Lo difícil empieza cuando termina la cata',
-        ['Las fichas en papel se pasan a una hoja de cálculo que tarda días y deja huecos cuando '
-         'llega una reclamación.',
-         'Con un software para concursos de cata, la puntuación queda registrada en el momento y la '
-         'organización trabaja sobre datos ordenados.'],
-        'Un software de cata pensado para tu concurso',
-        [('escudo', 'Cata a ciegas', 'Se puede plantear la cata a ciegas con códigos y etiquetas para las muestras.',
-          'Copas numeradas con códigos de cata a ciegas'),
-         ('tablet', 'Puntuación digital', 'Se puede plantear que el jurado puntúe desde tablet o móvil.',
-          'Catador puntuando en tablet'),
-         ('doc', 'Ficha según tus bases', 'Se puede estudiar una ficha adaptada a las bases del concurso.',
-          'Ficha de cata en pantalla con los criterios del concurso'),
-         ('medalla', 'Resultados', 'Se puede preparar la salida de resultados y documentos del certamen.',
-          'Listado de medallas del concurso'),
-         ('lista', 'Trazabilidad', 'Se puede definir el nivel de trazabilidad que necesite la organización.',
-          'Registro de puntuaciones por muestra'),
-         ('llave', 'Servicios aparte', 'Inscripciones, fotografía o web del concurso, por separado.',
-          'Mesa de recepción de muestras del concurso', (SERVICIOS_URL, 'Ver servicios'))],
-        ('No hay dos concursos iguales', 'Entrega de premios de un concurso de cata'),
-        '¿Organizas un concurso de cata?', extra)
+    return _solucion(dict(
+        url='/concursos-de-cata/', nombre='Concursos de cata', eyebrow='Concursos de cata',
+        h1='Software para concursos de cata', img='concursos',
+        title='Software para concursos de cata | CATARIS',
+        desc='Software para concursos de cata: evaluación y puntuación digital del jurado, ficha adaptada '
+             'a las bases y resultados ordenados. Para vino, aceite y espirituosos.',
+        lead='Evaluación y puntuación digital para certámenes de vino, aceite, espirituosos y otros '
+             'productos, con la ficha que marquen las bases de tu concurso.',
+        cta='Cuéntanos tu concurso',
+        intro=('Un concurso se gana o se pierde en la organización',
+               ['Las fichas en papel hay que recogerlas, pasarlas a limpio y sumarlas. Cada paso a mano '
+                'retrasa los resultados y abre la puerta a errores que luego cuesta explicar a un participante.',
+                'CATARIS lleva la puntuación del jurado a una aplicación de cata para móvil, tablet y '
+                'ordenador. Cómo se aplica en tu certamen se define con la organización.']),
+        benef=('Qué gana la organización del concurso',
+               'Beneficios habituales cuando la puntuación deja de ir en papel. El alcance exacto depende de cada certamen.',
+               [('doc', 'Ficha según vuestras bases', 'Criterios, escalas y ponderaciones configurables para que la ficha sea la del reglamento.'),
+                ('tablet', 'Jurado sin papel', 'Cada catador puntúa desde móvil, tablet u ordenador; nadie transcribe fichas.'),
+                ('escudo', 'Cata a ciegas', 'Se puede plantear la evaluación con códigos de muestra para preservar el anonimato.'),
+                ('calc', 'Menos errores de cálculo', 'Las puntuaciones se registran ya en digital y no hay que sumarlas a mano.'),
+                ('lista', 'Trazabilidad', 'Cada valoración queda registrada, lo que ayuda a responder dudas o reclamaciones.'),
+                ('medalla', 'Clasificación ordenada', 'Se puede preparar la salida de resultados con los umbrales que fije la organización.')]),
+        uso=('Cómo puede utilizar CATARIS un concurso', [
+            ('Definimos la ficha', 'Partimos de vuestras bases: criterios, escalas y cómo se calcula la puntuación.'),
+            ('Preparamos la cata', 'Se organizan muestras y catadores según el funcionamiento del certamen.'),
+            ('El jurado puntúa', 'Cada catador evalúa desde su dispositivo y sus notas quedan registradas.'),
+            ('Cerramos resultados', 'La organización revisa las puntuaciones y prepara la clasificación.')]),
+        banda=('Del papel a la pantalla, sin perder el rigor', 'sala'),
+        abajo=destacado('Además del software', 'Servicios para concursos de cata', [
+            ('Web e inscripciones.', 'La página del certamen y la recogida de muestras inscritas.'),
+            ('Fotografía y cartelería.', 'Jornadas, jurado, diplomas y etiquetas de medalla.'),
+            ('Por separado.', 'Cada servicio se solicita de forma independiente.'),
+        ], (SERVICIOS_URL, 'Ver servicios para concursos')),
+        faq_tema='concursos de cata',
+        faq=[('¿Sirve para concursos de vino, aceite y espirituosos?',
+              'Sí. El producto se define en la configuración de la ficha: criterios, escalas y ponderaciones. '
+              'Entre un concurso de vino y uno de aceite cambia la ficha, no la aplicación.'),
+             ('¿Podemos usar la ficha de nuestro reglamento?',
+              'Es lo habitual. La ficha es configurable y se estudia con la organización para que refleje vuestras bases.'),
+             ('¿Y si el certamen dura varias jornadas en una sede?',
+              'Para ese caso existe Cataris Suite 360, el servicio presencial con equipamiento, red propia y '
+              'presencia técnica en sala.')],
+        rel=['art-concurso', 'art-ficha', 'suite', 'web'],
+        cierre=('Cuéntanos qué concurso quieres organizar',
+                'Fechas, número aproximado de muestras y de catadores, y cómo puntuáis hoy. Con eso te '
+                'proponemos una solución para tu certamen.')))
 
 
 def escuelas():
-    return _interior(
-        '/escuelas-de-cata/', 'Escuelas de cata', 'Escuelas', 'Cataris para escuelas y cursos de cata',
-        'En una clase se dice mucho y se queda escrito poco. Una app de cata para que cada alumno '
-        'guarde lo que cata.',
-        'Alumnos catando con el móvil en un curso',
-        'El alumno aprende, pero no se lleva registro',
-        ['En un curso de cata se prueban muchas muestras y se explica mucho. Al terminar, el alumno '
-         'no tiene un registro claro de lo que ha catado.',
-         'Con una aplicación de cata, cada sesión queda guardada y el alumno puede repasar su '
-         'evolución durante el curso.'],
-        'Una aplicación de cata para tus cursos',
-        [('lista', 'Histórico del alumno', 'Se puede guardar el histórico de cada alumno durante el curso.',
-          'Alumno revisando sus catas en el móvil'),
-         ('doc', 'Tu propia ficha', 'Se puede trabajar con la ficha de tu escuela, no con una genérica.',
-          'Ficha de cata de la escuela en pantalla'),
-         ('nariz', 'Perfil organoléptico', 'Se puede registrar el perfil organoléptico de cada muestra.',
-          'Gráfico de perfil organoléptico de una muestra'),
-         ('grafico', 'Evolución', 'Se puede revisar la evolución del alumno a lo largo del tiempo.',
-          'Profesor revisando el progreso de la clase'),
-         ('birrete', 'Seguimiento', 'La forma de seguimiento se estudia según el curso.',
-          'Aula de cata preparada para la clase'),
-         ('movil', 'En su móvil', 'El alumno cata desde su propio móvil, tablet u ordenador.',
-          'Alumna puntuando desde el móvil')],
-        ('Que la clase deje algo escrito', 'Clase de cata con copas y fichas'),
-        'Si das cursos, cuéntanos cómo trabajas ahora')
+    return _solucion(dict(
+        url='/escuelas-de-cata/', nombre='Escuelas de cata', eyebrow='Escuelas y formadores',
+        h1='Aplicación de cata para escuelas y cursos', img='escuelas',
+        title='Aplicación de cata para escuelas y cursos | CATARIS',
+        desc='Aplicación de cata para escuelas y cursos: cada alumno registra sus notas de cata e histórico '
+             'desde el móvil, con la ficha de tu escuela.',
+        lead='Que cada alumno registre lo que cata con la ficha de tu escuela, desde su propio móvil, y '
+             'que la clase deje algo escrito.',
+        cta='Cuéntanos tus cursos',
+        intro=('En clase se dice mucho y se queda escrito poco',
+               ['Un curso de cata recorre muchas muestras en pocas sesiones. Las notas acaban en libretas, '
+                'hojas sueltas o en ningún sitio, y al alumno le cuesta repasar lo que aprendió.',
+                'Con una aplicación de cata, cada alumno guarda sus notas y su histórico, y el formador '
+                'trabaja con una ficha que refleja su método.']),
+        benef=('Beneficios para escuelas y formadores', 'Lo que aporta registrar la cata en lugar de dejarla en papel.',
+               [('doc', 'La ficha de tu método', 'Configuras criterios y escalas para que la ficha sea la que enseñas.'),
+                ('movil', 'Desde el móvil del alumno', 'Funciona en móvil, tablet y ordenador, en iPhone y Android.'),
+                ('lista', 'Histórico por alumno', 'Cada cata queda registrada y se puede repasar después de clase.'),
+                ('nariz', 'Perfil organoléptico', 'El perfil de cada muestra ayuda a explicar diferencias entre vinos.'),
+                ('grafico', 'Evolución del curso', 'Se puede plantear el seguimiento del progreso del alumno a lo largo del curso.'),
+                ('birrete', 'Cualquier producto', 'Vino, aceite, espirituosos u otros productos: cambia la ficha.')]),
+        uso=('Cómo puede utilizar CATARIS una escuela', [
+            ('Adaptamos tu ficha', 'Trasladamos tu ficha de cata a la aplicación: criterios, escalas y vocabulario.'),
+            ('Los alumnos catan', 'En cada sesión, cada alumno puntúa y anota desde su dispositivo.'),
+            ('Queda el histórico', 'Las notas de cata se guardan para repasarlas y compararlas después.')]),
+        banda=('Que la clase deje algo escrito', 'ficha'),
+        faq_tema='escuelas de cata',
+        faq=[('¿Los alumnos necesitan un dispositivo especial?',
+              'No. La ficha funciona en el móvil del alumno, en una tablet o en un ordenador, tanto en iPhone como en Android.'),
+             ('¿Podemos usar nuestra propia ficha de cata?',
+              'Sí, la ficha es configurable. Se estudia contigo para que refleje cómo enseñas a catar.'),
+             ('¿Sirve también para cursos de aceite o de destilados?',
+              'La ficha se configura para cada producto, así que el planteamiento es el mismo. Cuéntanos qué cursos impartes.')],
+        rel=['art-ficha', 'art-party', 'app', 'privadas'],
+        cierre=('¿Das cursos de cata? Diseñemos una solución para tu escuela',
+                'Qué cursos impartes, cuántos alumnos sueles tener y qué ficha usas.')))
 
 
 def bodegas():
-    return _interior(
-        '/bodegas/', 'Bodegas y productores', 'Bodegas', 'Cataris para bodegas y productores',
-        'En muchas bodegas se cata más de lo que se escribe. Un software de cata para dejar rastro '
-        'de cada decisión.',
-        'Enólogo catando muestras de depósito',
-        'Se decide, pero el motivo se pierde',
-        ['Se cata para decidir sobre lotes, depósitos y añadas, pero a los pocos meses nadie recuerda '
-         'por qué se tomó cada decisión.',
-         'Con un registro de cata interno, cada valoración queda guardada con su fecha y su muestra.'],
-        'Un software de cata para el control interno',
-        [('uva', 'Añada y partida', 'Se puede registrar lo catado con añada, partida y fecha.',
-          'Muestras de distintas partidas en la sala de cata'),
-         ('doc', 'Tu ficha interna', 'Se puede trabajar con la ficha interna de la bodega.',
-          'Ficha interna de cata en tablet'),
-         ('tabla', 'Comparar', 'Se puede comparar lotes, depósitos o añadas.',
-          'Comparativa de muestras en pantalla'),
-         ('nariz', 'Perfil organoléptico', 'Se puede revisar el perfil organoléptico entre muestras.',
-          'Copas de vino alineadas para comparar'),
-         ('lista', 'Rastro', 'Se puede dejar rastro de todo el proceso de cata.',
-          'Histórico de catas de la bodega'),
-         ('bodega', 'En la bodega', 'Desde móvil, tablet u ordenador, donde se cate.',
-          'Cata junto a los depósitos')],
-        ('Cada decisión, con su porqué', 'Sala de barricas de una bodega'),
-        'Cuéntanos cómo catáis ahora')
+    return _solucion(dict(
+        url='/bodegas/', nombre='Bodegas y productores', eyebrow='Bodegas y productores',
+        h1='Software de cata para bodegas y productores', img='bodegas',
+        title='Software de cata para bodegas y productores | CATARIS',
+        desc='Software de cata para bodegas: registro de catas internas, comparación de partidas y añadas '
+             'y notas de cata con su fecha, desde móvil, tablet u ordenador.',
+        lead='Registra las catas internas de la bodega, compara partidas y añadas y conserva el porqué de cada decisión.',
+        cta='Cuéntanos cómo catáis',
+        intro=('Se cata mucho, se anota poco',
+               ['En una bodega se cata para decidir: qué depósito va a cada vino, cuándo embotellar, qué '
+                'partida se descarta. Si la valoración no se registra, a los pocos meses nadie recuerda por qué se decidió.',
+                'CATARIS permite registrar cada cata interna con la ficha de la bodega, desde el móvil, la '
+                'tablet o el ordenador, y consultar después el histórico.']),
+        benef=('Beneficios para la bodega', 'Qué cambia cuando cada cata interna queda registrada.',
+               [('uva', 'Cada muestra con su contexto', 'Se puede registrar lo catado con su añada, partida y fecha.'),
+                ('doc', 'Vuestra ficha interna', 'Criterios y escalas configurables según cómo cata el equipo técnico.'),
+                ('tabla', 'Comparar partidas', 'Se pueden comparar depósitos, lotes o añadas a partir de las catas registradas.'),
+                ('nariz', 'Perfil organoléptico', 'Ver el perfil de cada muestra ayuda a explicar diferencias.'),
+                ('lista', 'Histórico de decisiones', 'Las notas de cata quedan guardadas para consultarlas más adelante.'),
+                ('gente', 'Catas en equipo', 'Se puede plantear que varias personas del equipo valoren la misma muestra.')]),
+        uso=('Cómo puede utilizar CATARIS una bodega', [
+            ('Configuramos la ficha', 'Recogemos cómo catáis hoy y lo trasladamos a la aplicación.'),
+            ('Catáis donde estéis', 'En la sala de catas, junto al depósito o en la viña, desde cualquier dispositivo.'),
+            ('Consultáis el histórico', 'Cada cata queda registrada para revisarla cuando haga falta.')]),
+        banda=('Cada decisión, con su porqué', 'copas'),
+        faq_tema='la cata en bodega',
+        faq=[('¿Sirve para la cata interna o solo para concursos?',
+              'Para la cata interna: registro de lo catado, comparación de partidas y notas de cata con su fecha.'),
+             ('¿Podemos catar también aceite o destilados?',
+              'La ficha se configura según el producto. Si la bodega elabora varios, se estudia cada caso.'),
+             ('¿Podemos organizar catas con clientes o visitantes?',
+              'Sí, como experiencia participativa. Es lo que llamamos Cataris Party, dentro de catas privadas.')],
+        rel=['art-ficha', 'art-party', 'privadas', 'app'],
+        cierre=('Cuéntanos cómo catáis en la bodega',
+                'Quién cata, con qué frecuencia y qué os gustaría registrar. Te decimos cómo puede ayudarte CATARIS.')))
 
 
 def aove():
-    return _interior(
-        '/aove/', 'Almazaras y paneles', 'AOVE', 'Cataris para almazaras y paneles de aceite',
-        'El aceite se cata de otra manera y durante toda la campaña. Una aplicación de cata '
-        'configurable para tu panel.',
-        'Panel de cata de aceite con copas azules',
-        'No es una cata al año: es toda la campaña',
-        ['Un panel de aceite trabaja con atributos, defectos y medianas, y necesita un histórico '
-         'continuo de la campaña.',
-         'Con una ficha configurable, el panel trabaja con sus propios criterios y guarda cada '
-         'sesión en un solo sitio.'],
-        'Una aplicación de cata para paneles de AOVE',
-        [('oliva', 'Atributos y defectos', 'Se puede configurar una ficha con los atributos y defectos de tu panel.',
-          'Ficha de cata de aceite en pantalla'),
-         ('calc', 'Cálculo y resultados', 'Se puede estudiar el cálculo y la salida de resultados según el panel.',
-          'Resultados de una sesión de panel'),
-         ('reloj', 'Histórico de campaña', 'Se puede guardar el histórico de campaña en un solo sitio.',
-          'Muestras de aceite de la campaña'),
-         ('doc', 'Hoja de perfil', 'Se puede preparar una hoja de perfil por sesión.',
-          'Hoja de perfil de un aceite'),
-         ('escudo', 'Sin certificar', 'No certificamos: la decisión y la firma son del jefe de panel.',
-          'Jefe de panel revisando la sesión'),
-         ('tablet', 'En cualquier dispositivo', 'Los catadores puntúan desde móvil, tablet u ordenador.',
-          'Catador de aceite puntuando en tablet')],
-        ('Toda la campaña, en un solo sitio', 'Almazara durante la campaña de aceite'),
-        'Si tenéis panel, este caso nos interesa especialmente')
+    return _solucion(dict(
+        url='/software-cata-aove/', nombre='Cata de AOVE', eyebrow='Almazaras y paneles de aceite',
+        h1='Software de cata de AOVE para almazaras y paneles', img='aove',
+        title='Software de cata de AOVE para almazaras y paneles | CATARIS',
+        desc='Software de cata de aceite de oliva virgen extra: ficha configurable con atributos y '
+             'defectos, registro de sesiones e histórico de campaña para almazaras y paneles.',
+        lead='Una aplicación de cata configurable para el aceite de oliva virgen extra: atributos, defectos '
+             'y el histórico de toda la campaña en un solo sitio.',
+        cta='Cuéntanos vuestro panel',
+        intro=('El aceite se cata durante toda la campaña',
+               ['En una almazara o un panel de cata no hay una sola sesión al año. Se valoran muestras de '
+                'forma continua, con atributos positivos y defectos, y conviene poder consultar lo catado semanas después.',
+                'CATARIS permite trabajar con una ficha configurada para el panel y guardar cada sesión con '
+                'su fecha. La metodología y la decisión final siguen siendo del jefe de panel.']),
+        benef=('Beneficios para almazaras y paneles', 'Una herramienta de registro y evaluación; no sustituye al método del panel.',
+               [('oliva', 'Atributos y defectos', 'Se puede configurar una ficha con los atributos y defectos que valora vuestro panel.'),
+                ('reloj', 'Histórico de campaña', 'Cada sesión queda registrada para consultar la evolución de la campaña.'),
+                ('tablet', 'Sin hojas en papel', 'Los catadores valoran desde móvil, tablet u ordenador.'),
+                ('nariz', 'Perfil de cada aceite', 'El perfil organoléptico ayuda a describir y comparar muestras.'),
+                ('calc', 'Cálculo según el panel', 'Se puede estudiar cómo calcular y presentar resultados según vuestro método.'),
+                ('escudo', 'La firma es del panel', 'CATARIS no certifica: la decisión y la firma son del jefe de panel.')]),
+        uso=('Cómo puede utilizar CATARIS un panel de AOVE', [
+            ('Configuramos la ficha', 'Atributos, defectos y escalas según la metodología del panel.'),
+            ('El panel valora', 'Cada catador registra su valoración desde su dispositivo.'),
+            ('Revisa el jefe de panel', 'Las valoraciones quedan guardadas para su revisión y para el histórico de campaña.')]),
+        banda=('Toda la campaña, en un solo sitio', 'recursos'),
+        faq_tema='la cata de AOVE',
+        faq=[('¿Sustituye al método oficial de valoración organoléptica?',
+              'No. El método del Consejo Oleícola Internacional (COI/T.20/Doc. n.º 15) fija cómo trabaja un '
+              'panel de 8 a 12 catadores dirigido por un jefe de panel. CATARIS es una herramienta de registro '
+              'y evaluación; el método, el cálculo oficial y la firma corresponden al panel.'),
+             ('¿Sirve para concursos de aceite?',
+              'Sí, el planteamiento de los concursos de cata se aplica también al AOVE, con la ficha adaptada a sus bases.'),
+             ('¿Funciona en tablets?',
+              'La ficha funciona en móvil, tablet y ordenador, en iPhone y Android.')],
+        rel=['concursos', 'escuelas', 'bodegas', 'recursos'],
+        cierre=('¿Tenéis panel o almazara? Hablemos',
+                'Cuántos catadores sois, con qué frecuencia catáis y qué ficha usáis.')))
 
 
 def privadas():
-    return _interior(
-        '/catas-privadas/', 'Catas privadas', 'Catas privadas', 'Cataris para catas privadas y dirigidas',
-        'Una cata dirigida dura dos horas y luego casi todo se olvida. Una app de cata para que el '
-        'asistente se lleve su ficha.',
-        'Cata dirigida con un grupo pequeño',
-        'El asistente se va con recuerdos, no con una ficha',
-        ['En una cata privada se explica mucho en poco tiempo. Sin registro, quien asiste se lleva '
-         'recuerdos pero nada útil para después.',
-         'Con una aplicación de cata en el móvil, cada asistente puntúa mientras cata y conserva lo '
-         'que ha vivido.'],
-        'Una app de cata para tus catas dirigidas',
-        [('movil', 'Desde el móvil', 'Se puede puntuar desde el móvil mientras se cata.',
-          'Asistente puntuando desde el móvil'),
-         ('doc', 'Ficha para llevar', 'Se puede preparar una salida final para el asistente.',
-          'Ficha final de la cata en pantalla'),
-         ('nariz', 'Perfil organoléptico', 'Se puede apoyar la explicación con el perfil organoléptico.',
-          'Gráfico de perfil de un vino'),
-         ('lista', 'Registro del formador', 'Se puede guardar registro de las catas dirigidas para el formador.',
-          'Formador preparando la cata'),
-         ('copa', 'Cualquier producto', 'Vino, aceite, espirituosos u otro producto catable.',
-          'Mesa preparada para una cata privada'),
-         ('gente', 'Grupos pequeños', 'Pensado para catas con grupos reducidos.',
-          'Grupo de amigos en una cata')],
-        ('Que la cata no se olvide', 'Copas servidas en una cata privada'),
-        'Si haces catas privadas, hablamos')
+    party = destacado('Cataris Party', 'Una cata en la que todos participan', [
+        ('Cada invitado valora.', 'Desde su propio móvil, sin papel ni bolígrafo.'),
+        ('Se pone en común.', 'Al final se pueden comentar y comparar las valoraciones del grupo.'),
+        ('Para cualquier ocasión.', 'Bodegas, asociaciones, empresas, enoturismo o celebraciones.'),
+    ], (ENL['art-party'][0], 'Guía: cómo organizar una cata participativa'))
+    return _solucion(dict(
+        url='/catas-privadas/', nombre='Catas privadas', eyebrow='Catas privadas · Cataris Party',
+        h1='Catas privadas y eventos participativos con Cataris Party', img='party',
+        title='Catas privadas y eventos participativos: Cataris Party | CATARIS',
+        desc='Catas privadas, catas dirigidas y eventos participativos con Cataris Party: cada invitado '
+             'valora desde su móvil y la cata deja un registro.',
+        lead='Para sumilleres, formadores, bodegas y asociaciones que organizan catas dirigidas o eventos. '
+             'Con Cataris Party, cada invitado valora desde su móvil.',
+        cta='Cuéntanos tu evento',
+        intro=('Una cata dirigida dura dos horas; el recuerdo, poco más',
+               ['En una cata privada se explica mucho en poco tiempo. Sin registro, los asistentes se van con '
+                'buenas sensaciones y nada que consultar después.',
+                'Con CATARIS, cada participante puntúa y anota desde su móvil mientras cata, y la experiencia '
+                'deja un registro para quien asiste y para quien la organiza.']),
+        arriba=party,
+        benef=('Beneficios para quien organiza la cata', 'Una cata con participación real, no solo una charla con copas.',
+               [('movil', 'Participación real', 'Los invitados no solo escuchan: valoran cada vino desde su móvil.'),
+                ('doc', 'Ficha sencilla o técnica', 'La ficha se adapta al público: más sencilla para aficionados, más completa para profesionales.'),
+                ('nariz', 'Apoyo para explicar', 'El perfil organoléptico ayuda a comentar cada muestra.'),
+                ('lista', 'Registro de la cata', 'Queda constancia de lo catado para el asistente y para el formador.'),
+                ('copa', 'Cualquier producto', 'Vino, aceite, espirituosos u otros productos catables.'),
+                ('gente', 'Grupos de distinto tamaño', 'El formato se estudia según el número de participantes.')]),
+        uso=('Cómo funciona una Cataris Party', [
+            ('Eliges vinos y formato', 'Nos cuentas cuántos invitados, qué productos y qué experiencia buscas.'),
+            ('Preparamos la ficha', 'Adaptamos la ficha al público: más lúdica o más técnica.'),
+            ('Los invitados valoran', 'Cada uno puntúa desde su móvil durante la cata.'),
+            ('Ponéis en común', 'Al final se comentan y comparan las valoraciones.')]),
+        banda=('Que la cata no se olvide', 'privada'),
+        faq_tema='catas privadas y Cataris Party',
+        faq=[('¿Qué es Cataris Party?',
+              'Es la forma de usar CATARIS en catas participativas y eventos: cada invitado valora los '
+              'productos desde su móvil y la cata deja un registro.'),
+             ('¿Qué necesitan los invitados?',
+              'Su propio móvil. La ficha funciona en iPhone y Android, y también en tablet u ordenador.'),
+             ('¿Sirve para eventos de empresa o celebraciones?',
+              'Sí, el formato se adapta: catas dirigidas, eventos de empresa, enoturismo o celebraciones privadas.')],
+        rel=['art-party', 'art-ficha', 'bodegas', 'escuelas'],
+        cierre=('Cuéntanos qué cata o evento quieres organizar',
+                'Número aproximado de invitados, qué productos y la ocasión. Diseñemos la experiencia contigo.')))
+
+
+# ───────────── productos ─────────────
+
+def app_vinos():
+    return _solucion(dict(
+        url='/app-para-cata-de-vinos/', nombre='App para cata de vinos', eyebrow='Aplicación y funcionamiento',
+        h1='App para cata de vinos', img='app',
+        title='App para cata de vinos: puntúa y registra tus notas | CATARIS',
+        desc='App para cata de vinos en móvil, tablet y ordenador: ficha configurable, puntuación digital, '
+             'notas de cata, histórico y perfil organoléptico de cada vino.',
+        lead='Puntúa, anota y guarda cada vino que catas desde el móvil, la tablet o el ordenador, con la '
+             'ficha que tú decidas.',
+        cta='Descubre cómo puede ayudarte',
+        intro_eb='Cómo funciona',
+        intro=('Así funciona la aplicación de cata',
+               ['CATARIS es una aplicación de cata para móvil, tablet y ordenador, en iPhone y Android. Cada '
+                'vino se valora con una ficha configurable: fases, criterios, escalas y ponderaciones.',
+                'Lo que se cata queda registrado: puntuación, notas de cata, histórico y perfil organoléptico '
+                'de cada muestra. Sobre esa base se construye cada proyecto, desde una cata entre amigos hasta un concurso.']),
+        arriba=destacado('Lo que ya existe', 'La base de la aplicación', YA_EXISTE),
+        benef=('Qué puedes hacer con la app', 'Funciones de la base actual de la aplicación.',
+               [('doc', 'Ficha configurable', 'Elige fases, criterios, escalas y ponderaciones para tu forma de catar.'),
+                ('movil', 'En cualquier dispositivo', 'Móvil, tablet y ordenador; iPhone y Android.'),
+                ('estrella', 'Puntuación digital', 'Cada valoración se registra al momento, sin pasar nada a limpio.'),
+                ('lista', 'Notas de cata', 'Guarda tus impresiones de cada vino junto a su puntuación.'),
+                ('reloj', 'Histórico', 'Consulta lo que has catado y vuelve a cualquier vino.'),
+                ('nariz', 'Perfil organoléptico', 'Visualiza el perfil de cada muestra para comparar vinos.')]),
+        uso=('De la copa al registro, en tres pasos', [
+            ('Eliges la ficha', 'Sencilla para aficionados o técnica para profesionales.'),
+            ('Catas y puntúas', 'Fase visual, olfativa y gustativa, con tus notas.'),
+            ('Consultas y comparas', 'Tu histórico y el perfil de cada vino, cuando lo necesites.')]),
+        banda=('Tu ficha de cata, siempre a mano', 'ficha'),
+        faq_tema='la app de cata',
+        faq=[('¿Sirve para aficionados o solo para profesionales?',
+              'Para ambos. La ficha se configura: más sencilla para aficionados, más completa para catadores profesionales.'),
+             ('¿Puedo catar otros productos además de vino?',
+              'Sí. Vino, aceite, espirituosos u otros productos: lo que cambia es la ficha.'),
+             ('¿Cómo empiezo?',
+              'Cuéntanos en el formulario qué catas y con quién, y te explicamos cómo encaja CATARIS en tu caso.')],
+        rel=['art-ficha', 'escuelas', 'privadas', 'concursos'],
+        cierre=('Descubre cómo puede ayudarte CATARIS',
+                'Cuéntanos qué catas y con quién. Te explicamos cómo encaja la aplicación en tu caso.')))
+
+
+def espirituosos():
+    return _solucion(dict(
+        url='/software-cata-espirituosos/', nombre='Cata de espirituosos', eyebrow='Destilados y licores',
+        h1='Software de cata de espirituosos', img='espirituosos',
+        title='Software de cata de espirituosos y destilados | CATARIS',
+        desc='Software de cata de espirituosos: ficha configurable para destilados y licores, puntuación '
+             'digital y notas de cata para concursos, destilerías y formación.',
+        lead='Evaluación y puntuación digital para brandy, whisky, ron, ginebra, licores y otros destilados, '
+             'con una ficha adaptada a cada categoría.',
+        cta='Cuéntanos qué catáis',
+        intro=('Cada destilado pide su propia ficha',
+               ['Un brandy envejecido y una ginebra no se valoran con los mismos criterios. La graduación, la '
+                'madera o los botánicos piden fichas distintas y catadores que puedan anotar con detalle.',
+                'CATARIS permite configurar la ficha para cada categoría de espirituoso y registrar puntuaciones '
+                'y notas de cata desde móvil, tablet u ordenador.']),
+        benef=('Para quién y para qué', 'Tres situaciones habituales y lo que aporta la aplicación.',
+               [('trofeo', 'Concursos de espirituosos', 'Fichas por categoría y puntuación digital del jurado.'),
+                ('bodega', 'Destilerías y productores', 'Registro de catas internas de lotes, barricas o ensamblajes.'),
+                ('birrete', 'Formación', 'Cursos de cata de destilados con la ficha del formador.'),
+                ('doc', 'Ficha por categoría', 'Criterios y escalas configurables para cada tipo de destilado.'),
+                ('lista', 'Notas detalladas', 'Las notas de cata quedan guardadas junto a cada puntuación.'),
+                ('nariz', 'Perfil organoléptico', 'Comparar perfiles ayuda a describir cada muestra.')]),
+        uso=('Cómo se plantea una cata de espirituosos', [
+            ('Definimos las categorías', 'Qué destilados vais a catar y con qué criterios.'),
+            ('Configuramos las fichas', 'Una ficha por categoría, con sus escalas y ponderaciones.'),
+            ('Catáis y registráis', 'Cada catador puntúa y anota desde su dispositivo.')]),
+        faq_tema='la cata de espirituosos',
+        faq=[('¿Se puede usar una ficha distinta para cada destilado?',
+              'Sí, la ficha es configurable. Se define con vosotros para cada categoría.'),
+             ('¿Sirve para licores, vermuts u otras bebidas?',
+              'El planteamiento es el mismo: lo que cambia es la ficha. Cuéntanos qué productos catáis.')],
+        rel=['concursos', 'bodegas', 'escuelas', 'art-ficha'],
+        cierre=('Cuéntanos qué destilados catáis',
+                'Concurso, destilería o formación: dinos qué productos y cuántos catadores, y lo planteamos.')))
 
 
 def suite360():
-    return _interior(
-        '/cataris-suite-360/', 'Cataris Suite 360', 'Suite 360', 'Cataris Suite 360 · el certamen completo',
-        'Para concursos de varias jornadas, el software es solo una parte. Montamos el sistema en '
-        'sala y estamos allí.',
-        'Sala de un certamen con las tablets del jurado preparadas',
-        'Hay que montar sala, red y dispositivos',
-        ['En un certamen de varias jornadas hay que preparar sala, red y dispositivos, y resolver '
-         'incidencias en directo mientras el jurado cata.',
-         'Cataris Suite 360 se usó durante 4 años en International Awards Virtus.'],
-        'El certamen completo, en sala',
-        [('doc', 'Ficha según reglamento', 'Se puede definir la ficha según el reglamento del certamen.',
-          'Ficha del certamen en tablet'),
-         ('wifi', 'Red propia', 'Se puede montar equipamiento y red propia en sala.',
-          'Equipo de red montado en la sala'),
-         ('tablet', 'Dispositivos', 'Se pueden preparar los dispositivos del jurado.',
-          'Tablets del jurado cargando antes de la jornada'),
-         ('gente', 'Presencia técnica', 'Se puede cubrir presencia técnica durante las jornadas.',
-          'Técnico atendiendo una mesa del jurado'),
-         ('euro', 'A medida', 'Cada certamen se presupuesta por sede, jornadas y muestras.',
-          'Plano de la sala del certamen'),
-         ('llave', 'Servicios aparte', 'Inscripciones, fotografía y web, si se necesitan.',
-          'Organización del certamen preparando la jornada', (SERVICIOS_URL, 'Ver servicios'))],
-        ('Cuatro años en Virtus', 'Jurado de International Awards Virtus en sala'),
-        'Dinos fechas, sede y número de muestras')
+    return _solucion(dict(
+        url='/cataris-suite-360/', nombre='Cataris Suite 360', eyebrow='Sistema presencial',
+        h1='Cataris Suite 360, el certamen completo', img='sala',
+        title='Cataris Suite 360: sistema presencial para certámenes | CATARIS',
+        desc='Cataris Suite 360: sistema presencial para certámenes de cata de varias jornadas, con '
+             'equipamiento, red propia y presencia técnica en sala. Usado cuatro años en Virtus.',
+        lead='Para concursos de varias jornadas, el software es solo una parte. Montamos el sistema en sala y estamos allí.',
+        cta='Cuéntanos tu certamen',
+        intro=('Hay que montar sala, red y dispositivos',
+               ['En un certamen de varias jornadas hay que preparar sala, red y dispositivos, y resolver '
+                'incidencias en directo mientras el jurado cata.',
+                'Cataris Suite 360 se usó durante cuatro años en International Awards Virtus. No es un producto '
+                'de catálogo: se plantea según reglamento, sede y necesidades.']),
+        benef=('Qué incluye el servicio presencial', 'Cada certamen se estudia y se presupuesta a medida.',
+               [('doc', 'Ficha según reglamento', 'Se define la ficha según el reglamento del certamen.'),
+                ('wifi', 'Red propia', 'Se puede montar equipamiento y red propia en sala.'),
+                ('tablet', 'Dispositivos', 'Se pueden preparar los dispositivos del jurado.'),
+                ('gente', 'Presencia técnica', 'Se puede cubrir presencia técnica durante las jornadas.'),
+                ('euro', 'A medida', 'Se presupuesta por sede, jornadas y número de muestras.'),
+                ('llave', 'Servicios aparte', 'Inscripciones, fotografía y web, si se necesitan.', (SERVICIOS_URL, 'Ver servicios'))]),
+        uso=('Cómo se prepara un certamen con Suite 360', [
+            ('Reglamento y sede', 'Revisamos bases, fechas, sede y volumen de muestras.'),
+            ('Montaje', 'Preparamos equipamiento, red y dispositivos antes de la primera jornada.'),
+            ('Durante la cata', 'Presencia técnica en sala mientras el jurado evalúa.')]),
+        banda=('Cuatro años en Virtus', 'concursos'),
+        faq_tema='Cataris Suite 360',
+        faq=[('¿En qué se diferencia del software de cata?',
+              'El software es la aplicación con la que el jurado puntúa. Suite 360 añade el montaje en sala: '
+              'equipamiento, red propia y presencia técnica durante las jornadas.'),
+             ('¿Dónde se presta?',
+              'El servicio presencial se estudia para certámenes en España y Portugal.')],
+        rel=['concursos', 'servicios', 'web', 'art-concurso'],
+        cierre=('Dinos fechas, sede y número de muestras',
+                'Con eso te enviamos más información y condiciones para tu certamen.')))
 
 
-SERVICIOS_URL = '/servicios-concursos-de-cata/'
+# ───────────── servicios para concursos ─────────────
 
 # (fase, [(id, icono, nombre, texto)])
 SERVICIOS = [
@@ -362,33 +489,12 @@ SERVICIOS = [
    'edición siguiente.'),
  ]),
 ]
-
-WEB_URL = '/pagina-web-para-concursos-de-cata/'
-
-# Para poner la foto real: (descripción, '/img/x.webp')
-SERVICIOS_FOTO = {
- 'web-inscripciones': ('Formulario de inscripción del concurso abierto en un portátil', None),
- 'gestion-muestras': ('Muestras etiquetadas y ordenadas en la sala de recepción', None),
- 'crm': ('Pantalla con el listado de bodegas y contactos del concurso', None),
- 'fotografia-evento': ('Jurado catando en mesa durante el concurso', None),
- 'carteleria': ('Diploma y etiqueta de medalla impresos con la imagen del concurso', None),
- 'publicacion-resultados': ('Palmarés publicado en la web, visto en un móvil', None),
- 'fotografia-producto': ('Botella premiada fotografiada en estudio, fondo neutro', None),
- 'web-concurso': ('Portada de la web de un concurso de cata en ordenador y móvil', None),
-}
 SERVICIOS_MAS = {'web-inscripciones': WEB_URL, 'web-concurso': WEB_URL}
 
-
-def _srv_link(sid):
-    if sid in SERVICIOS_MAS:
-        return '<a class="srv-go" href="%s">Ver la página web para concursos &rarr;</a>' % SERVICIOS_MAS[sid]
-    return '<a class="srv-go" href="/contacto/">Solicitar este servicio &rarr;</a>'
-
-
 SERVICIOS_FAQ = [
- ('¿Tengo que usar Cataris para contratar un servicio?',
+ ('¿Tengo que usar CATARIS para contratar un servicio?',
   'No. Cada servicio es independiente del software de cata. Puedes pedir, por ejemplo, solo la '
-  'web de inscripciones o solo la fotografía del evento, uses o no Cataris para puntuar.'),
+  'web de inscripciones o solo la fotografía del evento, uses o no CATARIS para puntuar.'),
  ('¿Puedo contratar un único servicio?',
   'Sí. Los servicios para concursos de cata se solicitan por separado. Nos dices cuál necesitas '
   'y lo presupuestamos de forma individual.'),
@@ -402,88 +508,54 @@ SERVICIOS_FAQ = [
 
 
 def servicios():
-    from p_home import bloque_faq, ld_faq
+    def link(sid):
+        if sid in SERVICIOS_MAS:
+            return (SERVICIOS_MAS[sid], 'Ver la página web para concursos')
+        return ('#contacto', 'Solicitar este servicio')
     grupos = ''.join(
         '<div class="srv-group"><p class="srv-fase"><span>%02d</span>%s</p><div class="srv-grid">%s</div></div>'
-        % (i + 1, fase, ''.join(
-            '<article class="srv-card" id="%s"><div class="srv-ph">%s<div class="srv-ic">%s</div></div>'
-            '<div class="srv-bd"><h3>%s</h3><p>%s</p>%s</div></article>'
-            % (sid, foto(*SERVICIOS_FOTO[sid]), I[ic], n, t, _srv_link(sid))
-            for sid, ic, n, t in items))
+        % (i + 1, fase, ''.join(fcard(ic, n, t, link(sid), cid=sid) for sid, ic, n, t in items))
         for i, (fase, items) in enumerate(SERVICIOS))
-
+    desc = ('Servicios para concursos de cata: web de inscripciones, gestión de muestras, fotografía, '
+            'cartelería y publicación de resultados. Se solicitan por separado.')
     body = (
-        '<section class="fijo dark srv-hero"><div class="wrap">'
-        '<p class="crumb"><a href="/">Inicio</a> &rsaquo; Servicios</p>'
-        '<p class="eyebrow">Servicios para concursos de cata</p>'
-        '<h1>Servicios para concursos de cata</h1>'
-        '<p class="lead">Inscripciones, gestión de muestras, fotografía, cartelería, publicación '
-        'de resultados y web del certamen. Todo lo que rodea a la cata, para que la organización '
-        'se ocupe del concurso y no de las tareas que lo acompañan.</p>'
-        '<div class="hero-cta"><a class="btn btn-p" href="/contacto/">Solicitar información &rarr;</a></div>'
-        '</div></section>'
-
-        '<section class="fijo srv-intro"><div class="wrap srv-intro-g">'
-        '<div><p class="eyebrow">Te ayudamos</p>'
-        '<h2>¿En qué podemos ayudarte para organizar tu concurso de cata?</h2></div>'
-        '<div><p class="lead">Contamos con gran experiencia en concursos de cata. Sabemos que antes de catar hay que recoger '
-        'inscripciones, cobrar, recibir las muestras y ordenarlas, y que después hay que publicar '
-        'resultados, hacer fotos, imprimir diplomas y comunicar el palmarés.</p>'
-        '<p class="lead">Casi siempre lo hace a mano alguien que no debería estar haciéndolo. '
-        'Nuestros servicios para concursos de cata cubren esas tareas, una a una o varias a la '
-        'vez, según lo que necesite tu certamen.</p></div>'
-        '</div></section>'
-
-        '<section class="fijo srv-indep-sec"><div class="wrap"><div class="srv-indep">'
-        '<div class="srv-indep-h"><p class="eyebrow">Cómo se contratan</p>'
-        '<h2>Servicios individuales e independientes</h2></div>'
-        '<ul>'
-        '<li><b>Se solicitan por separado.</b> Pides solo el servicio que necesitas, sin paquetes '
-        'cerrados.</li>'
-        '<li><b>No dependen de Cataris.</b> No hace falta usar nuestro software de cata para '
-        'contratarlos.</li>'
-        '<li><b>Presupuesto por servicio.</b> Cada uno se estudia según el alcance de tu '
-        'concurso. Consultar condiciones.</li>'
-        '</ul></div></div></section>'
-    ) + banda_foto('Lo que rodea a la cata, resuelto',
-                   'Sala de un concurso de cata con las mesas del jurado preparadas',
-                   eyebrow='Servicios para concursos de cata') + (
-        '<section class="fijo srv-list"><div class="wrap">'
-        '<div class="srv-list-h"><p class="eyebrow">Qué hacemos</p>'
-        '<h2>Servicios para cada fase del concurso de cata</h2>'
-        '<p class="lead">Ordenados por el momento en que se necesitan. Elige uno o combina '
-        'varios.</p></div>'
-        '%s</div></section>'
-
-        '<section class="fijo dark srv-steps"><div class="wrap">'
-        '<p class="eyebrow">Cómo trabajamos</p><h2>De tu consulta al servicio hecho</h2>'
-        '<div class="pasos">'
-        '<div class="paso"><div class="n">1</div><h3>Nos cuentas tu concurso</h3>'
-        '<p>Qué servicio necesitas, fechas, sede y número aproximado de muestras.</p></div>'
-        '<div class="paso"><div class="n">2</div><h3>Te proponemos el alcance</h3>'
-        '<p>Te enviamos más información y condiciones del servicio que has pedido.</p></div>'
-        '<div class="paso"><div class="n">3</div><h3>Lo preparamos contigo</h3>'
-        '<p>Coordinamos plazos y materiales con la organización del certamen.</p></div>'
-        '</div></div></section>'
-    ) % grupos
-
-    body += bloque_faq(SERVICIOS_FAQ, 'Preguntas sobre los servicios') + contacto(
-        '¿Qué servicio necesita tu concurso?',
-        'Dinos qué servicio te interesa y cuéntanos tu concurso de cata. Te respondemos con más '
-        'información y condiciones.')
-
+        cab([('Servicios', None)], 'Servicios para concursos de cata', 'Servicios para concursos de cata',
+            'Inscripciones, gestión de muestras, fotografía, cartelería, publicación de resultados y web del '
+            'certamen. Todo lo que rodea a la cata, para que la organización se ocupe del concurso.',
+            ('#contacto', 'Solicitar información'), 'muestras')
+        + intro('Te ayudamos', '¿En qué podemos ayudarte para organizar tu concurso de cata?',
+                ['Contamos con gran experiencia en concursos de cata. Sabemos que antes de catar hay que recoger '
+                 'inscripciones, cobrar, recibir las muestras y ordenarlas, y que después hay que publicar '
+                 'resultados, hacer fotos, imprimir diplomas y comunicar el palmarés.',
+                 'Casi siempre lo hace a mano alguien que no debería estar haciéndolo. Nuestros servicios para '
+                 'concursos de cata cubren esas tareas, una a una o varias a la vez.'])
+        + destacado('Cómo se contratan', 'Servicios individuales e independientes', [
+            ('Se solicitan por separado.', 'Pides solo el servicio que necesitas, sin paquetes cerrados.'),
+            ('No dependen de CATARIS.', 'No hace falta usar nuestro software de cata para contratarlos.'),
+            ('Presupuesto por servicio.', 'Cada uno se estudia según el alcance de tu concurso.'),
+        ])
+        + banda('Lo que rodea a la cata, resuelto', 'sala', 'Servicios para concursos de cata')
+        + ('<section class="fijo srv-list"><div class="wrap"><div class="srv-list-h"><p class="eyebrow">Qué hacemos</p>'
+           '<h2>Servicios para cada fase del concurso de cata</h2><p class="lead">Ordenados por el momento en '
+           'que se necesitan. Elige uno o combina varios.</p></div>%s</div></section>' % grupos)
+        + pasos('Cómo trabajamos', 'De tu consulta al servicio hecho', [
+            ('Nos cuentas tu concurso', 'Qué servicio necesitas, fechas, sede y número aproximado de muestras.'),
+            ('Te proponemos el alcance', 'Te enviamos más información y condiciones del servicio.'),
+            ('Lo preparamos contigo', 'Coordinamos plazos y materiales con la organización del certamen.')])
+        + faq(SERVICIOS_FAQ, 'Preguntas sobre los servicios')
+        + relacionados(['art-concurso', 'concursos', 'suite', 'web'])
+        + contacto('¿Qué servicio necesita tu concurso?',
+                   'Dinos qué servicio te interesa y cuéntanos tu concurso de cata. Te respondemos con más '
+                   'información y condiciones.')
+    )
     ld = geo.grafo(
         geo.org(),
-        geo.web(SERVICIOS_URL, 'Servicios para concursos de cata',
-                'Servicios individuales para organizar un concurso de cata.',
+        geo.web(SERVICIOS_URL, 'Servicios para concursos de cata', desc,
                 [('Inicio', '/'), ('Servicios', SERVICIOS_URL)]),
         *[geo.service(n, t, SERVICIOS_URL + '#' + sid, 'Servicios para concursos de cata')
-          for _, items in SERVICIOS for sid, ic, n, t in items])
-    ld['@graph'].append(ld_faq(SERVICIOS_FAQ))
-    return page(SERVICIOS_URL, 'Servicios para concursos de cata | Cataris',
-                'Servicios para concursos de cata: web de inscripciones, gestión de muestras, '
-                'fotografía, cartelería y publicación de resultados. Se solicitan por separado.',
-                body, ld)
+          for _, items in SERVICIOS for sid, ic, n, t in items],
+        ld_faq(SERVICIOS_FAQ))
+    return page(SERVICIOS_URL, 'Servicios para concursos de cata | CATARIS', desc, body, ld, og('muestras'))
 
 
 WEB_PARTES = [
@@ -512,9 +584,9 @@ WEB_FAQ = [
   'En la opción básica, cada inscripción se guarda en una hoja de Google Sheets online que la '
   'organización puede consultar y compartir. Si se necesita más, se puede crear un CRM a medida '
   'para gestionar todas las muestras.'),
- ('¿Necesito usar Cataris para tener la web del concurso?',
+ ('¿Necesito usar CATARIS para tener la web del concurso?',
   'No. La web es un servicio independiente y se puede solicitar por separado, uses o no '
-  'Cataris para puntuar las muestras.'),
+  'CATARIS para puntuar las muestras.'),
  ('¿Cuánto cuesta?',
   'Depende de las secciones, del idioma y de cómo se gestionen las muestras. Solicita '
   'presupuesto y te enviamos más información y condiciones.'),
@@ -522,131 +594,110 @@ WEB_FAQ = [
 
 
 def web_concurso():
-    from p_home import bloque_faq, ld_faq
-    partes = ''.join(
-        '<div class="wc-part"><div class="srv-ic">%s</div><h3>%s</h3><p>%s</p></div>' % (I[ic], n, t)
-        for ic, n, t in WEB_PARTES)
-
+    from bloques import I
+    partes = ''.join('<div class="wc-part"><div class="srv-ic">%s</div><h3>%s</h3><p>%s</p></div>'
+                     % (I[ic], n, t) for ic, n, t in WEB_PARTES)
+    opcion = ('<article class="wc-opt%s"><div class="wc-opt-bd"><div class="srv-ic">%s</div>'
+              '<p class="wc-tag">%s</p><h3>%s</h3><p>%s</p><ul class="chk">%s</ul>'
+              '<a class="btn %s" href="#contacto">%s &rarr;</a></div></article>')
+    desc = ('Página web para concursos de cata: inscripciones online, fotos, documentos, fichas '
+            'de catadores y normas. Registro en Google Sheets o CRM a medida.')
     body = (
-        '<section class="fijo dark srv-hero wc-hero"><div class="wrap wc-hero-g"><div>'
-        '<p class="crumb"><a href="/">Inicio</a> &rsaquo; '
-        '<a href="%s">Servicios</a> &rsaquo; Página web</p>'
-        '<p class="eyebrow">Servicios para concursos de cata</p>'
-        '<h1>Página web para concursos de cata</h1>'
-        '<p class="lead">La web de tu certamen: inscripciones online, presentación del concurso, '
-        'fotos y documentos, fichas de los catadores y normas, todo en un mismo sitio.</p>'
-        '<div class="hero-cta"><a class="btn btn-p" href="/contacto/">Solicitar presupuesto &rarr;</a></div>'
-        '</div><div class="wc-hero-ph">%s</div></div></section>'
-    ) % (SERVICIOS_URL, foto('Web de un concurso de cata vista en ordenador y móvil', None, 'ph-foto'))
-
-    body += (
-        '<section class="fijo srv-intro"><div class="wrap srv-intro-g">'
-        '<div><p class="eyebrow">Para qué sirve</p>'
-        '<h2>Una web pensada para organizar el concurso</h2></div>'
-        '<div><p class="lead">Una página web para concursos de cata tiene dos trabajos: recoger las '
-        'inscripciones y explicar el concurso a bodegas, productores, catadores y prensa.</p>'
-        '<p class="lead">Cuando eso está en una web propia, la organización deja de responder las '
-        'mismas preguntas por correo y tiene las muestras inscritas ordenadas desde el primer día.</p>'
-        '</div></div></section>'
-
-        '<section class="fijo srv-list wc-parts-sec"><div class="wrap">'
-        '<div class="srv-list-h"><p class="eyebrow">Qué incluye</p>'
-        '<h2>Todo lo que tu concurso necesita publicar</h2>'
-        '<p class="lead">Cada sección se adapta al certamen. Puedes empezar con lo básico y '
-        'añadir el resto edición a edición.</p></div>'
-        '<div class="wc-parts">%s</div></div></section>'
-    ) % partes
-
-    body += banda_foto('Inscripciones, fotos y normas en un solo sitio',
-                       'Entrega de premios de un concurso de cata con las bodegas premiadas',
-                       eyebrow='Página web para concursos de cata')
-
-    body += (
-        '<section class="fijo wc-opts-sec"><div class="wrap">'
-        '<div class="srv-list-h"><p class="eyebrow">Gestión de las muestras</p>'
-        '<h2>¿Dónde van las inscripciones?</h2>'
-        '<p class="lead">Cada muestra inscrita en la web tiene que quedar registrada. Hay dos formas '
-        'de hacerlo, según el tamaño y las necesidades del concurso.</p></div>'
-        '<div class="wc-opts">'
-        '<article class="wc-opt"><div class="wc-opt-ph">%s</div><div class="wc-opt-bd">'
-        '<p class="wc-tag">Opción básica</p><h3>Registro en Google Sheets</h3>'
-        '<p>Cada inscripción llega a una hoja de Google Sheets online. La organización la consulta '
-        'desde cualquier dispositivo, la comparte con su equipo y la descarga cuando la necesita.</p>'
-        '<ul class="chk"><li>Sin programas que instalar</li><li>Accesible para todo el equipo</li>'
-        '<li>Exportable para preparar la cata</li></ul>'
-        '<a class="btn btn-gh" href="/contacto/">Solicitar información &rarr;</a></div></article>'
-        '<article class="wc-opt is-pro"><div class="wc-opt-ph">%s</div><div class="wc-opt-bd">'
-        '<p class="wc-tag">Opcional · a medida</p><h3>CRM de gestión de muestras</h3>'
-        '<p>Un CRM creado para tu concurso para gestionar todas las muestras: inscripción, '
-        'recepción, estado de cada una, bodegas y contactos, con el historial de ediciones.</p>'
-        '<ul class="chk"><li>Diseñado según tu forma de trabajar</li><li>Muestras, bodegas y '
-        'contactos conectados</li><li>Pensado para crecer edición a edición</li></ul>'
-        '<a class="btn btn-p" href="/contacto/">Solicitar presupuesto &rarr;</a></div></article>'
-        '</div></div></section>'
-    ) % (foto('Hoja de Google Sheets con las muestras inscritas', None, 'ph-foto'),
-         foto('Panel de un CRM con el estado de cada muestra', None, 'ph-foto'))
-
-    body += bloque_faq(WEB_FAQ, 'Preguntas sobre la web del concurso') + contacto(
-        '¿Hacemos la web de tu concurso de cata?',
-        'Cuéntanos tu certamen: qué quieres publicar y cómo gestionas hoy las inscripciones. '
-        'Te enviamos presupuesto y condiciones.')
-
+        cab([('Servicios', SERVICIOS_URL), ('Página web', None)], 'Servicios para concursos de cata',
+            'Página web para concursos de cata',
+            'La web de tu certamen: inscripciones online, presentación del concurso, fotos y documentos, '
+            'fichas de los catadores y normas, todo en un mismo sitio.',
+            ('#contacto', 'Solicitar presupuesto'), 'web')
+        + intro('Para qué sirve', 'Una web pensada para organizar el concurso',
+                ['Una página web para concursos de cata tiene dos trabajos: recoger las inscripciones y explicar '
+                 'el concurso a bodegas, productores, catadores y prensa.',
+                 'Cuando eso está en una web propia, la organización deja de responder las mismas preguntas por '
+                 'correo y tiene las muestras inscritas ordenadas desde el primer día.'])
+        + ('<section class="fijo srv-list wc-parts-sec"><div class="wrap"><div class="srv-list-h">'
+           '<p class="eyebrow">Qué incluye</p><h2>Todo lo que tu concurso necesita publicar</h2>'
+           '<p class="lead">Cada sección se adapta al certamen. Puedes empezar con lo básico y añadir el '
+           'resto edición a edición.</p></div><div class="wc-parts">%s</div></div></section>' % partes)
+        + banda('Inscripciones, fotos y normas en un solo sitio', 'sala', 'Página web para concursos de cata')
+        + ('<section class="fijo wc-opts-sec"><div class="wrap"><div class="srv-list-h">'
+           '<p class="eyebrow">Gestión de las muestras</p><h2>¿Dónde van las inscripciones?</h2>'
+           '<p class="lead">Cada muestra inscrita en la web tiene que quedar registrada. Hay dos formas de '
+           'hacerlo, según el tamaño y las necesidades del concurso.</p></div><div class="wc-opts">%s%s</div>'
+           '</div></section>' % (
+               opcion % ('', I['tabla'], 'Opción básica', 'Registro en Google Sheets',
+                         'Cada inscripción llega a una hoja de Google Sheets online. La organización la consulta '
+                         'desde cualquier dispositivo, la comparte con su equipo y la descarga cuando la necesita.',
+                         '<li>Sin programas que instalar</li><li>Accesible para todo el equipo</li>'
+                         '<li>Exportable para preparar la cata</li>', 'btn-gh', 'Solicitar información'),
+               opcion % (' is-pro', I['gente'], 'Opcional · a medida', 'CRM de gestión de muestras',
+                         'Un CRM creado para tu concurso para gestionar todas las muestras: inscripción, '
+                         'recepción, estado de cada una, bodegas y contactos, con el historial de ediciones.',
+                         '<li>Diseñado según tu forma de trabajar</li><li>Muestras, bodegas y contactos '
+                         'conectados</li><li>Pensado para crecer edición a edición</li>', 'btn-p',
+                         'Solicitar presupuesto')))
+        + faq(WEB_FAQ, 'Preguntas sobre la web del concurso')
+        + relacionados(['art-concurso', 'servicios', 'concursos', 'suite'])
+        + contacto('¿Hacemos la web de tu concurso de cata?',
+                   'Cuéntanos tu certamen: qué quieres publicar y cómo gestionas hoy las inscripciones. '
+                   'Te enviamos presupuesto y condiciones.')
+    )
     ld = geo.grafo(
         geo.org(),
-        geo.web(WEB_URL, 'Página web para concursos de cata',
-                'Web para inscripciones y presentación de concursos de cata.',
+        geo.web(WEB_URL, 'Página web para concursos de cata', desc,
                 [('Inicio', '/'), ('Servicios', SERVICIOS_URL), ('Página web', WEB_URL)]),
         geo.service('Página web para concursos de cata',
                     'Web con inscripciones online, presentación del concurso, fotos y documentos, '
                     'fichas de catadores y normas. Registro de muestras en Google Sheets o CRM a medida.',
-                    WEB_URL, 'Diseño web para concursos de cata'))
-    ld['@graph'].append(ld_faq(WEB_FAQ))
-    return page(WEB_URL, 'Página web para concursos de cata | Cataris',
-                'Página web para concursos de cata: inscripciones online, fotos, documentos, fichas '
-                'de catadores y normas. Registro en Google Sheets o CRM a medida.', body, ld)
+                    WEB_URL, 'Diseño web para concursos de cata'),
+        ld_faq(WEB_FAQ))
+    return page(WEB_URL, 'Página web para concursos de cata | CATARIS', desc, body, ld, og('web'))
 
+
+# ───────────── contacto y condiciones ─────────────
 
 def contacto_page():
+    desc = ('Solicita información sobre CATARIS: concursos, escuelas, bodegas, paneles de AOVE o catas '
+            'privadas. Teléfono, WhatsApp, correo y formulario.')
     body = (
-        '<section class="fijo dark srv-hero srv-hero-s"><div class="wrap">%s'
-        '<p class="eyebrow">Contacto</p><h1>Hablemos de tu cata</h1>'
-        '<p class="lead">Concurso, escuela, bodega, panel de aceite o cata privada. Cuéntanos qué '
-        'catáis y te respondemos con más información.</p></div></section>' % _crumbs([('Contacto', None)])
-        + contacto('Cuéntanos tu caso',
-                   'Dinos qué catáis, cuántas muestras y con qué frecuencia. Si no encaja, te lo diremos igual.')
+        cab([('Contacto', None)], 'Contacto', 'Solicita información',
+            'Concurso, escuela, bodega, panel de aceite o cata privada. Cuéntanos qué catáis y te respondemos '
+            'con más información.', ('#contacto', 'Ir al formulario'))
+        + contacto('Diseñemos una solución para tu proyecto',
+                   'Dinos qué catáis, cuántas personas participan y con qué frecuencia. Si no encaja, te lo diremos igual.')
     )
-    return page('/contacto/', 'Contacto | Cataris', 'Contacto directo con Cataris.', body, geo.grafo(geo.org()))
+    return page('/contacto/', 'Contacto: solicita información | CATARIS', desc, body,
+                geo.grafo(geo.org(), geo.web('/contacto/', 'Solicita información', desc,
+                                             [('Inicio', '/'), ('Contacto', '/contacto/')])), og('hero'))
 
 
 def condiciones():
     opciones = [
-        _fcard('tablet', 'Software de cata',
-               'La aplicación de cata con tu ficha, en móvil, tablet u ordenador.',
-               'Ficha de cata abierta en tablet y móvil'),
-        _fcard('trofeo', 'Cataris Suite 360',
-               'El sistema presencial para certámenes de varias jornadas, montado en sala.',
-               'Sala de certamen con el jurado catando', ('/cataris-suite-360/', 'Ver Suite 360')),
-        _fcard('llave', 'Servicios para concursos',
-               'Inscripciones, fotografía, cartelería y web, cada uno por separado.',
-               'Recepción de muestras de un concurso', (SERVICIOS_URL, 'Ver servicios')),
+        fcard('tablet', 'Software de cata', 'La aplicación de cata con tu ficha, en móvil, tablet u ordenador.',
+              ('/app-para-cata-de-vinos/', 'Cómo funciona')),
+        fcard('diamante', 'Cataris Suite 360', 'El sistema presencial para certámenes de varias jornadas, montado en sala.',
+              ('/cataris-suite-360/', 'Ver Suite 360')),
+        fcard('llave', 'Servicios para concursos', 'Inscripciones, fotografía, cartelería y web, cada uno por separado.',
+              (SERVICIOS_URL, 'Ver servicios')),
     ]
+    desc = ('Información y condiciones de CATARIS: cada propuesta se prepara según el tipo de cata, el '
+            'volumen de muestras y participantes y la frecuencia. Sin tarifas cerradas.')
     body = (
-        _cab([('Lo que hacemos', None)], 'Condiciones', 'Más información y condiciones',
-             'Cada caso se estudia por separado. Si buscas software, servicio presencial o apoyo técnico, '
-             'te contamos cómo enfocarlo y en qué condiciones.')
-        + _intro('Antes de hablar de precio', 'No publicamos tarifas cerradas',
-                 ['No tiene sentido dar un precio sin conocer el caso. Una clase de diez alumnos y un '
-                  'certamen de varias jornadas no se parecen en nada.',
-                  'Por eso cada propuesta se prepara a partir de lo que nos cuentas.'])
-        + _destacado('Qué necesitamos saber', 'Con esto te orientamos', [
+        cab([('Información y condiciones', None)], 'Condiciones', 'Información y condiciones',
+            'Cada caso se estudia por separado. Si buscas software, servicio presencial o apoyo técnico, te '
+            'contamos cómo enfocarlo y en qué condiciones.', ('#contacto', 'Solicitar información'))
+        + intro('Antes de hablar de precio', 'No publicamos tarifas cerradas',
+                ['No tiene sentido dar un precio sin conocer el caso. Una clase de diez alumnos y un certamen de '
+                 'varias jornadas no se parecen en nada.',
+                 'Por eso cada propuesta se prepara a partir de lo que nos cuentas.'])
+        + destacado('Qué necesitamos saber', 'Con esto te orientamos', [
             ('Producto.', 'Vino, aceite, espirituosos u otro producto catable.'),
-            ('Volumen.', 'Número aproximado de muestras y de catadores.'),
+            ('Volumen.', 'Número aproximado de muestras y de participantes.'),
             ('Frecuencia y sede.', 'Si es una cata puntual o continua, y dónde se hace.'),
         ])
-        + _lista('Lo que hacemos', 'Tres formas de trabajar con Cataris',
-                 'Puedes pedir una sola o combinarlas. Consultar condiciones.', opciones)
-        + _pasos('Cómo empezamos', 'De tu consulta a la propuesta', PASOS_CASO)
+        + lista('Lo que hacemos', 'Tres formas de trabajar con CATARIS',
+                'Puedes pedir una sola o combinarlas.', opciones)
         + contacto('Cuéntanos tu caso', 'Te respondemos con más información y condiciones según lo que necesites.')
     )
-    return page('/precios/', 'Mas informacion y condiciones | Cataris',
-                'Informacion general y condiciones segun el caso.', body, geo.grafo(geo.org()))
+    return page('/precios/', 'Información y condiciones | CATARIS', desc, body,
+                geo.grafo(geo.org(), geo.web('/precios/', 'Información y condiciones', desc,
+                                             [('Inicio', '/'), ('Información y condiciones', '/precios/')])),
+                og('copas'))
