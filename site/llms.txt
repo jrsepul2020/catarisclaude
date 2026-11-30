@@ -37,6 +37,7 @@
 - [Cómo organizar un concurso de cata de vinos](https://cataris.pro/recursos/como-organizar-concurso-cata-vinos/)
 - [Ficha de cata de vinos](https://cataris.pro/recursos/ficha-cata-vinos-criterios-puntuaciones/)
 - [Cómo organizar una cata participativa](https://cataris.pro/recursos/como-organizar-cata-vinos-participativa/)
+- [Cómo organizar una cata de AOVE](https://cataris.pro/recursos/como-organizar-cata-aove/)
 - [Información y condiciones](https://cataris.pro/precios/)
 - [Contacto](https://cataris.pro/contacto/)
 - [Demo](https://cataris.pro/demo/)
