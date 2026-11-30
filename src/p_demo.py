@@ -16,7 +16,7 @@ HEAD = '''<title>%s</title>
 <meta property="og:type" content="website"><meta property="og:url" content="%s/demo/">
 <meta property="og:site_name" content="Cataris"><meta property="og:locale" content="es_ES">
 <meta property="og:title" content="%s"><meta property="og:description" content="%s">
-<meta property="og:image" content="%s/img/og.jpg">
+<meta property="og:image" content="%s/img/og/app-vinos.jpg">
 <meta name="twitter:card" content="summary_large_image">''' % (
  TITLE, DESC, D, FAV, D, TITLE, DESC, D)
 

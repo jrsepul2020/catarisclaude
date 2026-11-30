@@ -595,19 +595,19 @@ def servicios():
 WEB_PARTES = [
  ('lista', 'Inscripciones online',
   'Las bodegas y productores se inscriben desde la propia web, con los datos de cada muestra. '
-  'Sin correos sueltos ni hojas que haya que pasar a limpio.'),
+  'Sin correos sueltos ni hojas que haya que pasar a limpio.', 'srv-web'),
  ('trofeo', 'Explicar el concurso',
   'Qué es el certamen, quién lo organiza, categorías, fechas, sede y cómo participar, '
-  'contado en una página clara para quien llega por primera vez.'),
+  'contado en una página clara para quien llega por primera vez.', 'web-explicar'),
  ('camara', 'Fotos y documentos',
   'Galerías de cada edición y documentos descargables: bases, formularios, carteles o notas '
-  'de prensa, siempre en el mismo sitio.'),
+  'de prensa, siempre en el mismo sitio.', 'srv-evento'),
  ('gente', 'Fichas de los catadores',
   'Una ficha por catador o miembro del jurado, con foto y presentación, para dar a conocer '
-  'quién valora las muestras.'),
+  'quién valora las muestras.', 'web-catadores'),
  ('doc', 'Normas del concurso',
   'Bases, reglamento y condiciones de participación publicados y fáciles de consultar antes '
-  'de inscribirse.'),
+  'de inscribirse.', 'web-normas'),
 ]
 
 WEB_FAQ = [
@@ -628,9 +628,7 @@ WEB_FAQ = [
 
 
 def web_concurso():
-    from bloques import I
-    partes = ''.join('<div class="wc-part"><div class="srv-ic">%s</div><h3>%s</h3><p>%s</p></div>'
-                     % (I[ic], n, t) for ic, n, t in WEB_PARTES)
+    partes = ''.join(fcard(ic, n, t, k=k) for ic, n, t, k in WEB_PARTES)
     from bloques import ph as _ph
     opcion = ('<article class="wc-opt%s"><div class="wc-opt-ph">%s</div><div class="wc-opt-bd">'
               '<p class="wc-tag">%s</p><h3>%s</h3><p>%s</p><ul class="chk">%s</ul>'
@@ -651,7 +649,7 @@ def web_concurso():
         + ('<section class="fijo srv-list wc-parts-sec"><div class="wrap"><div class="srv-list-h">'
            '<p class="eyebrow">Qué incluye</p><h2>Todo lo que tu concurso necesita publicar</h2>'
            '<p class="lead">Cada sección se adapta al certamen. Puedes empezar con lo básico y añadir el '
-           'resto edición a edición.</p></div><div class="wc-parts">%s</div></div></section>' % partes)
+           'resto edición a edición.</p></div><div class="srv-grid">%s</div></div></section>' % partes)
         + banda('Inscripciones, fotos y normas en un solo sitio', 'sala', 'Página web para concursos de cata')
         + ('<section class="fijo wc-opts-sec"><div class="wrap"><div class="srv-list-h">'
            '<p class="eyebrow">Gestión de las muestras</p><h2>¿Dónde van las inscripciones?</h2>'

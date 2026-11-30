@@ -198,7 +198,7 @@ def pt_precos():
             'Mais informação e condições',
             'Cada caso estuda-se à parte. Se procura software, serviço presencial ou apoio técnico, '
             'explicamos como o encarar e em que condições.',
-            cta=('#contacto', 'Pedir informação'),
+            cta=('#contacto', 'Pedir informação'), k='copas',
             home=('Início', '/pt/'))
         + intro('Antes de falar de preço', 'Não publicamos tarifas fechadas',
                 ['Não faz sentido dar um preço sem conhecer o caso. Uma aula de dez alunos e um certame '
@@ -209,6 +209,14 @@ def pt_precos():
             ('Volume.', 'Número aproximado de amostras e de provadores.'),
             ('Frequência e local.', 'Se é pontual ou contínuo, e onde se faz.'),
         ])
+        + lista('O que fazemos', 'Três formas de trabalhar com o Cataris',
+                'Pode pedir uma só ou combiná-las.',
+                [fcard('tablet', 'Software de prova', 'A aplicação de prova com a vossa ficha.',
+                       ('/app-para-cata-de-vinos/', 'Ver a app'), 'app'),
+                 fcard('diamante', 'Cataris Suite 360', 'Sistema presencial para certames de vários dias.',
+                       ('/cataris-suite-360/', 'Ver Suite 360'), 'sala'),
+                 fcard('llave', 'Serviços para concursos', 'Inscrições, fotografia, cartazaria e web.',
+                       ('/servicios-concursos-de-cata/', 'Ver serviços'), 'muestras')])
         + pasos('Como começamos', 'Do pedido à proposta', [
             ('Conta-nos a prova', 'Tipo de prova, produto e volume aproximado.'),
             ('Vemos o que encaixa', 'Com a base de software que já existe.'),
@@ -222,4 +230,4 @@ def pt_precos():
                            [('Início', '/pt/'), ('Condições', '/pt/precos/')], 'pt'))
     return page('/pt/precos/', 'Mais informação e condições | Cataris',
                 'Informação geral e condições do Cataris segundo o caso. Sem tarifas fechadas.',
-                body, ld, lang='pt')
+                body, ld, '/img/og/copas.jpg', lang='pt')

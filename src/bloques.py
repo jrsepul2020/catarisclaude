@@ -32,6 +32,9 @@ IMG = {
  'srv-producto': ('srv-foto-producto', 'Botella de vino fotografiada en estudio para la web del certamen'),
  'srv-site':     ('srv-web', 'Portátil y móvil mostrando la web de un concurso de cata junto a dos copas'),
  'srv-sheets':   ('srv-sheets', 'Portátil con la hoja de registro de las muestras inscritas'),
+ 'web-catadores':('web-catadores', 'Catador del jurado con una copa durante un concurso'),
+ 'web-normas':   ('web-normas', 'Bases y reglamento impresos del concurso junto a una copa'),
+ 'web-explicar': ('web-explicar', 'Mostrador de un concurso con el programa y la información del certamen'),
 }
 
 

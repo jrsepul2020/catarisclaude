@@ -470,9 +470,27 @@ _art(
  ])
 
 
+# Segunda foto interior por artículo (además del hero)
+_ART_FIG = {
+ '/recursos/como-organizar-concurso-cata-vinos/': 'sala',
+ '/recursos/ficha-cata-vinos-criterios-puntuaciones/': 'copas',
+ '/recursos/como-organizar-cata-vinos-participativa/': 'privada',
+ '/recursos/como-organizar-cata-aove/': 'muestras',
+}
+_CAT_FOTO = {
+ 'vinos': 'copas', 'aove': 'aove', 'profesionales': 'concursos',
+ 'participativas': 'party', 'concursos': 'muestras',
+}
+
+
 def articulo(a):
     toc = ''.join('<li><a href="#%s">%s</a></li>' % (i, h) for i, h, _ in a['secciones'])
-    cuerpo = ''.join('<section id="%s" class="art-s"><h2>%s</h2>%s</section>' % s for s in a['secciones'])
+    secs = list(a['secciones'])
+    cuerpo = ''
+    for i, s in enumerate(secs):
+        cuerpo += '<section id="%s" class="art-s"><h2>%s</h2>%s</section>' % s
+        if i == 0 and a['url'] in _ART_FIG:
+            cuerpo += '<figure class="art-fig">%s</figure>' % ph(_ART_FIG[a['url']])
     fuentes = ''.join('<li>%s</li>' % _ext(u, t) for u, t in a['fuentes'])
     body = (
         '<section class="fijo dark srv-hero art-hero"><div class="wrap wc-hero-g"><div>%s'
@@ -506,9 +524,10 @@ def hub():
              + ''.join('<button type="button" class="chip" data-f="%s" aria-pressed="false">%s <span>%d</span></button>'
                        % (c, n, sum(c in a['cats'] for a in ARTICULOS)) for c, n, _ in CATS))
     cats = ''.join(
-        '<div class="rcat" id="%s"><h3>%s</h3><p>%s</p><p class="rcat-n">%s</p></div>'
-        % (c, n, d, ('%d guía%s' % (k, 's' if k > 1 else '')) if k else
-           'Próximamente. Mientras tanto: %s.' % _a('/software-cata-aove/', 'software de cata de AOVE'))
+        '<div class="rcat" id="%s"><div class="rcat-ph">%s</div><div class="rcat-bd"><h3>%s</h3><p>%s</p>'
+        '<p class="rcat-n">%s</p></div></div>'
+        % (c, ph(_CAT_FOTO[c]), n, d, ('%d guía%s' % (k, 's' if k > 1 else '')) if k else
+           'Próximamente.')
         for c, n, d in CATS for k in [sum(c in a['cats'] for a in ARTICULOS)])
     cards = ''.join(
         '<article class="rc" data-cat="%s"><a class="rc-ph" href="%s" tabindex="-1" aria-hidden="true">%s</a>'
